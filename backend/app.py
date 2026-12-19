@@ -30,6 +30,7 @@ from ocr_utils import ocr_image, ocr_pdf, clean_ocr_text
 import usage_stats
 from datetime import date, datetime
 import generate_stats as stats_mod
+import wx_sec_check
 
 app = Flask(__name__)
 
@@ -1448,6 +1449,8 @@ def stats():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+
+wx_sec_check.init_app(app, OUTPUT_FOLDER)
 
 if __name__ == '__main__':
     debug = os.environ.get('FLASK_DEBUG', '0') == '1'
