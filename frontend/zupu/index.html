@@ -3025,7 +3025,7 @@ button { cursor: pointer; background: none; border: none; }
     genFilter: "all",
     searchQuery: "",
     selectedId: params.get("person") || "qi_han",
-    graphDepth: params.get("depth") === "2" ? 2 : 1,
+    graphDepth: params.get("depth") === "1" ? 1 : 2,
     editing: params.get("edit") === "1",
     collapsedIds: new Set(),
     phoneTreeMode: params.get("ptmode") || "drill",
@@ -4107,7 +4107,7 @@ button { cursor: pointer; background: none; border: none; }
         }
         const startY = ph / 2 - (chars.length - 1) * step / 2;
         chars.forEach((ch, i) => {
-          html += "<text x=\"" + (pw/2 - fs*0.04).toFixed(2) + "\" y=\"" + (startY + i * step).toFixed(2) + "\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"" + ink + "\" font-size=\"" + fs.toFixed(2) + "\" font-weight=\"600\" font-family=\"var(--serif)\">" + esc(ch) + "</text>";
+          html += "<text x=\"" + (pw/2).toFixed(2) + "\" y=\"" + (startY + i * step).toFixed(2) + "\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"" + ink + "\" font-size=\"" + fs.toFixed(2) + "\" font-weight=\"600\" font-family=\"var(--serif)\">" + esc(ch) + "</text>";
         });
         if (adopted.has(n.p.id)) {
           const seal = 10 / lrCam.s;
@@ -4122,8 +4122,19 @@ button { cursor: pointer; background: none; border: none; }
     };
     const clamp = () => {
       const W = L.width * lrCam.s, H = L.height * lrCam.s;
-      lrCam.tx = W <= cw ? (cw - W) / 2 : Math.min(4, Math.max(cw - W - 4, lrCam.tx));
-      lrCam.ty = H <= ch ? (ch - H) / 2 : Math.min(4, Math.max(ch - H - 4, lrCam.ty));
+      const pad = Math.max(40, Math.min(cw, ch) * 0.3);
+      if (W <= cw) {
+        const mid = (cw - W) / 2;
+        lrCam.tx = Math.min(mid + pad, Math.max(mid - pad, lrCam.tx));
+      } else {
+        lrCam.tx = Math.min(pad, Math.max(cw - W - pad, lrCam.tx));
+      }
+      if (H <= ch) {
+        const mid = (ch - H) / 2;
+        lrCam.ty = Math.min(mid + pad, Math.max(mid - pad, lrCam.ty));
+      } else {
+        lrCam.ty = Math.min(pad, Math.max(ch - H - pad, lrCam.ty));
+      }
     };
     if (lrCam.key !== key) {
       lrCam.key = key;
@@ -4141,7 +4152,7 @@ button { cursor: pointer; background: none; border: none; }
     apply();
 
     const zoomAt = (factor, cx, cy) => {
-      const ns = Math.max(lrCam.fit, Math.min(Math.max(6, lrCam.fit * 6), lrCam.s * factor));
+      const ns = Math.max(lrCam.fit * 0.7, Math.min(Math.max(6, lrCam.fit * 6), lrCam.s * factor));
       const k = ns / lrCam.s;
       lrCam.tx = cx - (cx - lrCam.tx) * k;
       lrCam.ty = cy - (cy - lrCam.ty) * k;
@@ -5225,7 +5236,7 @@ button { cursor: pointer; background: none; border: none; }
     }
 
     // Cap nodes for visual clarity
-    const nodes = [...nodeMap.values()].slice(0, 32);
+    const nodes = [...nodeMap.values()].slice(0, 56);
     const allowed = new Set(nodes.map((n) => n.id));
     const filteredEdges = edges.filter((e) => allowed.has(e.from) && allowed.has(e.to));
 
@@ -5288,9 +5299,47 @@ button { cursor: pointer; background: none; border: none; }
     `;
 
     const camLayer = svgEl.querySelector(".cam-layer");
+    // SURAN_GRAPH_HARDEN
+    svgEl.style.userSelect = "none";
+    svgEl.style.webkitUserSelect = "none";
+    svgEl.style.touchAction = "none";
+    svgEl.style.cursor = "grab";
+    svgEl.addEventListener("selectstart", (e) => e.preventDefault());
+    svgEl.addEventListener("dragstart", (e) => e.preventDefault());
+
     const graphCam = { tx: 0, ty: 0, s: 1 };
+    const svgPx = () => {
+      const b = svgEl.getBoundingClientRect();
+      const bw = Math.max(1, b.width), bh = Math.max(1, b.height);
+      return { b, sx: W / bw, sy: H / bh, bw, bh };
+    };
     const applyCam = () => {
       camLayer.setAttribute("transform", "translate(" + graphCam.tx.toFixed(1) + " " + graphCam.ty.toFixed(1) + ") scale(" + graphCam.s.toFixed(4) + ")");
+    };
+    // Keep layout center (focus person) inside the visible SVG — never allow an empty canvas.
+    const softClampGraph = (hard) => {
+      const marginX = W * 0.22;
+      const marginY = H * 0.22;
+      const minTx = marginX - cx * graphCam.s;
+      const maxTx = (W - marginX) - cx * graphCam.s;
+      const minTy = marginY - cy * graphCam.s;
+      const maxTy = (H - marginY) - cy * graphCam.s;
+      // Always hard-limit absolute overshoot so inertia cannot fling the graph off-canvas.
+      const slack = Math.min(W, H) * 0.08;
+      const hardMinTx = minTx - slack, hardMaxTx = maxTx + slack;
+      const hardMinTy = minTy - slack, hardMaxTy = maxTy + slack;
+      graphCam.tx = Math.min(hardMaxTx, Math.max(hardMinTx, graphCam.tx));
+      graphCam.ty = Math.min(hardMaxTy, Math.max(hardMinTy, graphCam.ty));
+      if (hard) {
+        graphCam.tx = Math.min(maxTx, Math.max(minTx, graphCam.tx));
+        graphCam.ty = Math.min(maxTy, Math.max(minTy, graphCam.ty));
+        panVx = 0; panVy = 0;
+      } else {
+        if (graphCam.tx < minTx) { graphCam.tx += (minTx - graphCam.tx) * 0.35; panVx *= 0.4; }
+        else if (graphCam.tx > maxTx) { graphCam.tx += (maxTx - graphCam.tx) * 0.35; panVx *= 0.4; }
+        if (graphCam.ty < minTy) { graphCam.ty += (minTy - graphCam.ty) * 0.35; panVy *= 0.4; }
+        else if (graphCam.ty > maxTy) { graphCam.ty += (maxTy - graphCam.ty) * 0.35; panVy *= 0.4; }
+      }
     };
     const edgesLayer = svgEl.querySelector(".edges-layer");
     const nodesLayer = svgEl.querySelector(".nodes-layer");
@@ -5346,6 +5395,8 @@ button { cursor: pointer; background: none; border: none; }
         rel.setAttribute("font-size", "9");
         rel.setAttribute("font-family", "PingFang SC, sans-serif");
         rel.textContent = n.relLabel.slice(0, 3);
+        rel.style.pointerEvents = "none";
+        rel.style.userSelect = "none";
         g.appendChild(rel);
       }
       const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -5357,7 +5408,16 @@ button { cursor: pointer; background: none; border: none; }
       text.setAttribute("font-weight", n.ring === 0 ? "600" : "500");
       text.setAttribute("font-family", "PingFang SC, Noto Sans CJK SC, sans-serif");
       text.textContent = n.person.name;
+      text.style.userSelect = "none";
+      text.style.webkitUserSelect = "none";
+      text.style.pointerEvents = "none";
       g.appendChild(text);
+      // Invisible larger hit target so grabbing name or dot both drag the node
+      const hit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      hit.setAttribute("r", String(Math.max(18, radius + 14)));
+      hit.setAttribute("fill", "transparent");
+      hit.style.pointerEvents = "all";
+      g.insertBefore(hit, g.firstChild);
 
       g.addEventListener("mouseenter", () => {
         hoveredId = n.id;
@@ -5369,8 +5429,11 @@ button { cursor: pointer; background: none; border: none; }
       });
       g.addEventListener("pointerdown", (ev) => {
         ev.stopPropagation();
+        ev.preventDefault();
         dragNode = n;
         dragMoved = false;
+        try { svgEl.setPointerCapture(ev.pointerId); } catch (_) {}
+        svgEl.style.cursor = "grabbing";
       });
       g.addEventListener("click", (ev) => {
         ev.stopPropagation();
@@ -5398,44 +5461,93 @@ button { cursor: pointer; background: none; border: none; }
       return { n, g };
     });
 
-    let panning = false, panLast = null;
+    let panning = false, panLast = null, panVx = 0, panVy = 0, panInertia = null, panLastT = 0;
+    const stopPanInertia = () => { if (panInertia) cancelAnimationFrame(panInertia); panInertia = null; };
+    const tickPanInertia = () => {
+      graphCam.tx += panVx; graphCam.ty += panVy;
+      panVx *= 0.92; panVy *= 0.92;
+      softClampGraph(false);
+      applyCam();
+      if (Math.hypot(panVx, panVy) > 0.15) panInertia = requestAnimationFrame(tickPanInertia);
+      else { softClampGraph(true); applyCam(); panInertia = null; }
+    };
     svgEl.addEventListener("pointerdown", (ev) => {
       if (ev.target.closest && ev.target.closest(".nodes-layer g")) return;
+      stopPanInertia();
       panning = true;
       panLast = { x: ev.clientX, y: ev.clientY };
+      panLastT = performance.now();
+      panVx = 0; panVy = 0;
       try { svgEl.setPointerCapture(ev.pointerId); } catch (_) {}
+      svgEl.style.cursor = "grabbing";
     });
     svgEl.addEventListener("pointermove", (ev) => {
       if (dragNode) {
-        const b = svgEl.getBoundingClientRect();
-        const x = (ev.clientX - b.left - graphCam.tx) / graphCam.s;
-        const y = (ev.clientY - b.top - graphCam.ty) / graphCam.s;
-        dragNode.x = Math.max(20, Math.min(W - 20, x));
-        dragNode.y = Math.max(24, Math.min(H - 24, y));
+        const { b, sx, sy } = svgPx();
+        const x = ((ev.clientX - b.left) * sx - graphCam.tx) / graphCam.s;
+        const y = ((ev.clientY - b.top) * sy - graphCam.ty) / graphCam.s;
+        const px = dragNode.x, py = dragNode.y;
+        dragNode.x = x;
+        dragNode.y = y;
         dragNode.vx = 0;
         dragNode.vy = 0;
+        // Pull connected neighbors along (Obsidian wobble)
+        const dx = dragNode.x - px, dy = dragNode.y - py;
+        edges.forEach((e) => {
+          let other = null;
+          if (e.from === dragNode.id) other = nodeById[e.to];
+          else if (e.to === dragNode.id) other = nodeById[e.from];
+          if (other && other.ring !== 0) {
+            other.vx += dx * 0.35;
+            other.vy += dy * 0.35;
+          }
+        });
         dragMoved = true;
         return;
       }
       if (!panning || !panLast) return;
-      graphCam.tx += ev.clientX - panLast.x;
-      graphCam.ty += ev.clientY - panLast.y;
+      const { sx, sy } = svgPx();
+      const dxCss = ev.clientX - panLast.x, dyCss = ev.clientY - panLast.y;
+      const dx = dxCss * sx, dy = dyCss * sy;
+      const now = performance.now();
+      const dt = Math.max(8, now - panLastT);
+      panVx = dx * (16 / dt); panVy = dy * (16 / dt);
+      graphCam.tx += dx;
+      graphCam.ty += dy;
       panLast = { x: ev.clientX, y: ev.clientY };
+      panLastT = now;
+      softClampGraph(false);
       applyCam();
     });
-    const endPan = () => { panning = false; panLast = null; dragNode = null; };
+    const endPan = () => {
+      const wasDragging = !!dragNode;
+      panning = false; panLast = null; dragNode = null;
+      svgEl.style.cursor = "grab";
+      // Reset on next tick so the click generated after a drag still sees dragMoved,
+      // but a later genuine click can open that person's wiki.
+      if (wasDragging) setTimeout(() => { dragMoved = false; }, 0);
+      else dragMoved = false;
+      if (!wasDragging && Math.hypot(panVx, panVy) > 0.4) panInertia = requestAnimationFrame(tickPanInertia);
+      else if (!wasDragging) { softClampGraph(true); applyCam(); }
+      if (!wasDragging) setTimeout(() => { stopPanInertia(); softClampGraph(true); applyCam(); }, 200);
+    };
     svgEl.addEventListener("pointerup", endPan);
     svgEl.addEventListener("pointercancel", endPan);
     svgEl.addEventListener("wheel", (ev) => {
       ev.preventDefault();
-      const b = svgEl.getBoundingClientRect();
-      const mx = ev.clientX - b.left, my = ev.clientY - b.top;
-      const factor = ev.deltaY < 0 ? 1.08 : 1 / 1.08;
-      const ns = Math.max(0.55, Math.min(2.8, graphCam.s * factor));
+      stopPanInertia();
+      const { b, sx, sy } = svgPx();
+      const mx = (ev.clientX - b.left) * sx, my = (ev.clientY - b.top) * sy;
+      let dy = ev.deltaY;
+      if (ev.deltaMode === 1) dy *= 16;
+      if (ev.deltaMode === 2) dy *= b.height;
+      const factor = Math.exp(-dy * 0.0018);
+      const ns = Math.max(0.35, Math.min(4.5, graphCam.s * factor));
       const k = ns / graphCam.s;
       graphCam.tx = mx - (mx - graphCam.tx) * k;
       graphCam.ty = my - (my - graphCam.ty) * k;
       graphCam.s = ns;
+      softClampGraph(true);
       applyCam();
     }, { passive: false });
 
@@ -5876,6 +5988,199 @@ button { cursor: pointer; background: none; border: none; }
     '</div>';
   }
 
+/* === SURAN ADVANCED CAMERA (Figma/map-grade pan-zoom) === */
+  function createAdvancedCamera(opts) {
+    const stage = opts.stage;
+    const applyTransform = opts.applyTransform;
+    const contentW = () => opts.contentW();
+    const contentH = () => opts.contentH();
+    const minScale = opts.minScale || (() => 0.2);
+    const maxScale = opts.maxScale || (() => 8);
+    const softPad = opts.softPad != null ? opts.softPad : 120;
+    const cam = { s: opts.s || 1, tx: opts.tx || 0, ty: opts.ty || 0 };
+    let vx = 0, vy = 0, inertiaRaf = null, zoomRaf = null;
+    let dragging = false, moved = false, last = null, lastT = 0;
+    let zoomTarget = null;
+
+    const stopInertia = () => { if (inertiaRaf) cancelAnimationFrame(inertiaRaf); inertiaRaf = null; };
+    const stopZoomAnim = () => { if (zoomRaf) cancelAnimationFrame(zoomRaf); zoomRaf = null; zoomTarget = null; };
+
+    const apply = () => applyTransform(cam);
+
+    // Soft bounds: NEVER force-center when content fits. Allow free pan with
+    // generous overscroll; only gently pull back if dragged too far outside.
+    const softClamp = (hard) => {
+      const aw = stage.clientWidth;
+      const ah = stage.clientHeight;
+      const W = contentW() * cam.s;
+      const H = contentH() * cam.s;
+      const pad = softPad;
+      let minX, maxX, minY, maxY;
+      if (W <= aw) {
+        minX = -pad - (W - aw) / 2;
+        maxX = pad + (aw - W) / 2 + (aw - W) / 2;
+        // allow roaming around the centered position
+        const mid = (aw - W) / 2;
+        minX = mid - Math.max(pad, aw * 0.35);
+        maxX = mid + Math.max(pad, aw * 0.35);
+      } else {
+        minX = aw - W - pad;
+        maxX = pad;
+      }
+      if (H <= ah) {
+        const mid = (ah - H) / 2;
+        minY = mid - Math.max(pad, ah * 0.35);
+        maxY = mid + Math.max(pad, ah * 0.35);
+      } else {
+        minY = ah - H - pad;
+        maxY = pad;
+      }
+      if (hard) {
+        cam.tx = Math.min(maxX, Math.max(minX, cam.tx));
+        cam.ty = Math.min(maxY, Math.max(minY, cam.ty));
+      } else {
+        // rubber-band: if outside, ease back
+        if (cam.tx < minX) cam.tx += (minX - cam.tx) * 0.18;
+        else if (cam.tx > maxX) cam.tx += (maxX - cam.tx) * 0.18;
+        if (cam.ty < minY) cam.ty += (minY - cam.ty) * 0.18;
+        else if (cam.ty > maxY) cam.ty += (maxY - cam.ty) * 0.18;
+      }
+    };
+
+    const tickInertia = () => {
+      cam.tx += vx;
+      cam.ty += vy;
+      vx *= 0.94;
+      vy *= 0.94;
+      softClamp(false);
+      apply();
+      if (Math.hypot(vx, vy) > 0.12) inertiaRaf = requestAnimationFrame(tickInertia);
+      else {
+        softClamp(true);
+        apply();
+        inertiaRaf = null;
+      }
+    };
+
+    const zoomTo = (ns, mx, my, animate) => {
+      const lo = typeof minScale === "function" ? minScale() : minScale;
+      const hi = typeof maxScale === "function" ? maxScale() : maxScale;
+      ns = Math.max(lo, Math.min(hi, ns));
+      if (!animate) {
+        const k = ns / cam.s;
+        cam.tx = mx - (mx - cam.tx) * k;
+        cam.ty = my - (my - cam.ty) * k;
+        cam.s = ns;
+        softClamp(true);
+        apply();
+        return;
+      }
+      stopZoomAnim();
+      const startS = cam.s, startTx = cam.tx, startTy = cam.ty;
+      const endS = ns;
+      const endTx = mx - (mx - startTx) * (endS / startS);
+      const endTy = my - (my - startTy) * (endS / startS);
+      const t0 = performance.now();
+      const dur = 90;
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - t, 2);
+        cam.s = startS + (endS - startS) * e;
+        cam.tx = startTx + (endTx - startTx) * e;
+        cam.ty = startTy + (endTy - startTy) * e;
+        softClamp(true);
+        apply();
+        if (t < 1) zoomRaf = requestAnimationFrame(step);
+        else zoomRaf = null;
+      };
+      zoomRaf = requestAnimationFrame(step);
+    };
+
+    // Prevent text selection while interacting
+    stage.style.userSelect = "none";
+    stage.style.webkitUserSelect = "none";
+    stage.style.touchAction = "none";
+    stage.style.cursor = "grab";
+    stage.style.overflow = "hidden";
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest && e.target.closest("button,a,input,textarea,select,[data-no-pan]")) return;
+      if (opts.ignoreTarget && opts.ignoreTarget(e.target)) return;
+      stopInertia();
+      stopZoomAnim();
+      dragging = true;
+      moved = false;
+      last = { x: e.clientX, y: e.clientY };
+      lastT = performance.now();
+      vx = 0; vy = 0;
+      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      stage.style.cursor = "grabbing";
+      e.preventDefault();
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      if (!dragging || !last) return;
+      const dx = e.clientX - last.x, dy = e.clientY - last.y;
+      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+      const now = performance.now();
+      const dt = Math.max(8, now - lastT);
+      vx = dx * (16 / dt);
+      vy = dy * (16 / dt);
+      cam.tx += dx;
+      cam.ty += dy;
+      last = { x: e.clientX, y: e.clientY };
+      lastT = now;
+      // while dragging, do not hard-snap back to center
+      softClamp(false);
+      apply();
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      last = null;
+      stage.style.cursor = "grab";
+      if (moved && Math.hypot(vx, vy) > 0.35) inertiaRaf = requestAnimationFrame(tickInertia);
+      else {
+        softClamp(true);
+        apply();
+      }
+    };
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+    stage.addEventListener("lostpointercapture", endDrag);
+
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      stopInertia();
+      const rect = stage.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      // Continuous zoom from wheel delta (pixel/line/page normalized)
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16;
+      if (e.deltaMode === 2) dy *= stage.clientHeight;
+      // exponential: ~1% per 10px trackpad, smooth for mouse notches
+      const factor = Math.exp(-dy * 0.0018);
+      zoomTo(cam.s * factor, mx, my, Math.abs(dy) > 40);
+    }, { passive: false });
+
+    // Block native drag of images/text
+    stage.addEventListener("dragstart", (e) => e.preventDefault());
+    stage.addEventListener("selectstart", (e) => e.preventDefault());
+
+    return {
+      cam,
+      apply,
+      softClamp,
+      zoomTo,
+      wasMoved: () => moved,
+      resetMoved: () => { moved = false; },
+      setScale: (s, tx, ty) => { cam.s = s; if (tx != null) cam.tx = tx; if (ty != null) cam.ty = ty; apply(); },
+      destroyHints: () => ({ dragging: () => dragging })
+    };
+  }
+
   function mountDesktopTree() {
     const stage = document.getElementById("dt-stage");
     const inner = document.getElementById("dt-inner");
@@ -5884,34 +6189,43 @@ button { cursor: pointer; background: none; border: none; }
     if (!svg) return;
     const sw = parseFloat(svg.getAttribute("width")), sh = parseFloat(svg.getAttribute("height"));
     const aw = stage.clientWidth - 8, ah = stage.clientHeight - 8;
-    const fit = Math.min(1.2, aw / sw, ah / sh);
-    // transform 平移缩放，避免 overflow:auto 一格一格跳
-    stage.style.overflow = "hidden";
-    stage.style.cursor = "grab";
-    stage.style.touchAction = "none";
+    const fit = Math.min(1.0, (aw - 48) / sw, (ah - 48) / sh) * 0.84;
+
     inner.style.width = sw + "px";
     inner.style.height = sh + "px";
     inner.style.transformOrigin = "0 0";
     inner.style.willChange = "transform";
     svg.style.width = sw + "px";
     svg.style.height = sh + "px";
-    const cam = { s: fit, tx: (aw - sw * fit) / 2, ty: (ah - sh * fit) / 2, fit };
-    let vx = 0, vy = 0, inertia = null;
-    const apply = () => {
-      inner.style.transform = "translate(" + cam.tx.toFixed(2) + "px," + cam.ty.toFixed(2) + "px) scale(" + cam.s.toFixed(4) + ")";
-    };
-    const clamp = () => {
-      const W = sw * cam.s, H = sh * cam.s;
-      const pad = 40;
-      if (W <= aw) cam.tx = (aw - W) / 2;
-      else cam.tx = Math.min(pad, Math.max(aw - W - pad, cam.tx));
-      if (H <= ah) cam.ty = (ah - H) / 2;
-      else cam.ty = Math.min(pad, Math.max(ah - H - pad, cam.ty));
-    };
-    apply();
+    svg.style.userSelect = "none";
+    svg.style.webkitUserSelect = "none";
+    svg.querySelectorAll("text, tspan").forEach((t) => {
+      t.style.userSelect = "none";
+      t.style.webkitUserSelect = "none";
+      t.style.pointerEvents = "none";
+    });
+
+    const camCtrl = createAdvancedCamera({
+      stage,
+      softPad: 160,
+      contentW: () => sw,
+      contentH: () => sh,
+      minScale: () => fit * 0.55,
+      maxScale: () => fit * 8,
+      s: fit,
+      tx: (aw - sw * fit) / 2,
+      ty: (ah - sh * fit) / 2,
+      applyTransform: (cam) => {
+        inner.style.transform =
+          "translate(" + cam.tx.toFixed(2) + "px," + cam.ty.toFixed(2) + "px) scale(" + cam.s.toFixed(4) + ")";
+      },
+    });
+    camCtrl.apply();
+
     inner.querySelectorAll("[data-dt-node]").forEach((g) => {
+      g.style.cursor = "pointer";
       g.addEventListener("click", (e) => {
-        if (moved) { e.stopPropagation(); return; }
+        if (camCtrl.wasMoved()) { e.stopPropagation(); return; }
         e.stopPropagation();
         const id = g.dataset.dtNode;
         state.dtSel = state.dtSel === id ? null : id;
@@ -5921,56 +6235,6 @@ button { cursor: pointer; background: none; border: none; }
     });
     const close = document.getElementById("dt-sel-close");
     if (close) close.onclick = (e) => { e.stopPropagation(); state.dtSel = null; render(); };
-    let dragging = false, moved = false, last = null, lastT = 0;
-    const stopInertia = () => { if (inertia) cancelAnimationFrame(inertia); inertia = null; };
-    const tickInertia = () => {
-      cam.tx += vx; cam.ty += vy; vx *= 0.92; vy *= 0.92; clamp(); apply();
-      if (Math.hypot(vx, vy) > 0.15) inertia = requestAnimationFrame(tickInertia);
-      else inertia = null;
-    };
-    stage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest && e.target.closest("button")) return;
-      stopInertia();
-      dragging = true; moved = false;
-      last = { x: e.clientX, y: e.clientY }; lastT = performance.now();
-      vx = 0; vy = 0;
-      stage.setPointerCapture(e.pointerId);
-      stage.style.cursor = "grabbing";
-    });
-    stage.addEventListener("pointermove", (e) => {
-      if (!dragging || !last) return;
-      const dx = e.clientX - last.x, dy = e.clientY - last.y;
-      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-      const now = performance.now(), dt = Math.max(8, now - lastT);
-      vx = dx * (16 / dt); vy = dy * (16 / dt);
-      cam.tx += dx; cam.ty += dy;
-      last = { x: e.clientX, y: e.clientY }; lastT = now;
-      clamp(); apply();
-    });
-    const endDrag = (e) => {
-      if (!dragging) return;
-      dragging = false; last = null;
-      stage.style.cursor = "grab";
-      if (moved && Math.hypot(vx, vy) > 0.4) inertia = requestAnimationFrame(tickInertia);
-      else if (!moved && state.dtSel && !(e.target.closest && e.target.closest("[data-dt-node]"))) {
-        state.dtSel = null; render();
-      }
-    };
-    stage.addEventListener("pointerup", endDrag);
-    stage.addEventListener("pointercancel", endDrag);
-    stage.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      stopInertia();
-      const rect = stage.getBoundingClientRect();
-      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-      const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
-      const ns = Math.max(cam.fit * 0.85, Math.min(cam.fit * 5, cam.s * factor));
-      const k = ns / cam.s;
-      cam.tx = mx - (mx - cam.tx) * k;
-      cam.ty = my - (my - cam.ty) * k;
-      cam.s = ns;
-      clamp(); apply();
-    }, { passive: false });
   }
 
   // ============ VIEW 2: OBSIDIAN WIKI GRAPH ============
@@ -6004,7 +6268,7 @@ button { cursor: pointer; background: none; border: none; }
             <span class="legend-item"><i class="legend-line" style="background:#D9534F;"></i>姻亲配偶</span>
             <span class="legend-item"><i class="legend-line" style="background:#6CA698;"></i>同胞 / 抚嗣</span>
           </div>
-          <div class="graph-hint">拖拽节点 · 点击外围切换焦点 · 点击中心或右侧 [[人名]] 进入属性页</div>
+          <div class="graph-hint">拖节点晃动亲族 · 空白处平移 · 滚轮连续缩放 · 单击他人进入其 wiki · 中心或「进入属性页」看档案</div>
         </div>
 
         <aside class="wiki-drawer">
@@ -6259,10 +6523,10 @@ button { cursor: pointer; background: none; border: none; }
           <div>
             <div style="font-size:11px;letter-spacing:0.2em;color:var(--cinnabar);margin-bottom:5px;">ARCHIVAL BOOK EDITION · 典藏成书</div>
             <h1>族谱成书与 PDF 导出</h1>
-            <p>拒绝幻灯片式平铺：按现代家谱典籍排印，含极简书封、世系总图与按人分传（左影像、右生平、下承嗣）。</p>
+            <p>按现代家谱典籍排印：书封、世系总图、世代名录与全部族人分传。PDF 覆盖本谱实录全部族人，不是样书摘页。</p>
           </div>
           <div style="display:flex;gap:10px;">
-            <a class="btn-outline" href="./suran-genealogy-book.pdf" download style="text-decoration:none;background:var(--paper-card);">下载样书 PDF</a>
+            <a class="btn-outline" href="./suran-genealogy-book.pdf" download style="text-decoration:none;background:var(--paper-card);">下载完整族谱 PDF</a>
             <button class="btn-outline" style="background:var(--cinnabar);color:#FBF8F2;border-color:var(--cinnabar);" onclick="window.print()">打印 / 另存完整 PDF</button>
           </div>
         </div>
@@ -6270,7 +6534,7 @@ button { cursor: pointer; background: none; border: none; }
         <div class="export-spreads">
           <!-- Spread 1: Cover -->
           <div class="book-page-mock">
-            <span class="book-page-tag">样页 01 · 书封</span>
+            <span class="book-page-tag">成书 01 · 书封</span>
             <div class="book-cover-inner">
               <div style="font-size:11.5px;letter-spacing:0.32em;color:var(--gold);">${esc(sb.hall)} · 家族典藏本</div>
               <div>
@@ -6286,7 +6550,7 @@ button { cursor: pointer; background: none; border: none; }
 
           <!-- Spread 2: Full Lineage Chart -->
           <div class="book-page-mock">
-            <span class="book-page-tag">样页 02 · 世系总图</span>
+            <span class="book-page-tag">成书 02 · 世系总图</span>
             <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule-strong);padding-bottom:14px;margin-bottom:24px;">
               <h2 style="font-family:var(--serif);font-size:20px;letter-spacing:0.1em;">世系总图（辈分自上而下 · 远支收拢）</h2>
               <span style="font-size:11.5px;color:var(--ink-3);">${esc(sb.hall)} · 细线连配偶与子女</span>
@@ -6296,7 +6560,7 @@ button { cursor: pointer; background: none; border: none; }
 
           <!-- Spread 3: Per-Person Editorial Page -->
           <div class="book-page-mock">
-            <span class="book-page-tag">样页 03 · 人物分传（当前：${esc(p.name)}）</span>
+            <span class="book-page-tag">成书分传预览（当前：${esc(p.name)}）</span>
             <div class="book-person-spread">
               <div>
                 <div style="aspect-ratio:4/5;border:1px solid var(--rule);background:var(--paper-deep);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;">
