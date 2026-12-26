@@ -1421,11 +1421,27 @@ button { cursor: pointer; background: none; border: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 48px;
+  gap: 36px;
   background:
     radial-gradient(circle at 50% 45%, rgba(166,130,67,0.09), transparent 55%),
     #1E1B18;
   padding: 20px;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.phone-stage-wrap .phone-context-note {
+  flex: 0 1 300px;
+  min-width: 200px;
+}
+@media (max-width: 980px) {
+  .phone-stage-wrap {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+  .phone-stage-wrap .phone-context-note {
+    max-width: 390px;
+  }
 }
 .phone-context-note {
   max-width: 310px;
@@ -1458,6 +1474,9 @@ button { cursor: pointer; background: none; border: none; }
 
 .phone-bezel {
   width: 390px;
+  min-width: 390px;
+  max-width: 390px;
+  flex: 0 0 390px;
   height: min(812px, calc(100vh - 84px));
   background: var(--paper);
   border-radius: 42px;
@@ -2929,8 +2948,8 @@ button { cursor: pointer; background: none; border: none; }
 .dt-node.outer .dt-plaque { fill: #F7EEDB; stroke: #A68243; stroke-dasharray: 2.5 1.8; }
 .dt-node.root .dt-plaque { fill: var(--cinnabar); stroke: var(--cinnabar); }
 .dt-node.founder .dt-plaque { stroke-width: 1.8; }
-.dt-name { font-family: var(--serif); font-size: 15px; fill: var(--ink); font-weight: 600; }
-.dt-node.root .dt-name { fill: #FBF8F2; font-size: 16px; }
+.dt-name { font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif; font-size: 15px; font-weight: 650; fill: #1B1815; letter-spacing: 0.02em; }
+.dt-node.root .dt-name { fill: #FBF8F2; font-size: 17px; }
 .dt-node.f .dt-name { fill: #8E2426; }
 .dt-node.lineage.m .dt-plaque, .dt-node.sel .dt-plaque { fill: var(--cinnabar); stroke: var(--cinnabar); }
 .dt-node.lineage .dt-name, .dt-node.sel .dt-name { fill: #FBF8F2; }
@@ -2958,6 +2977,145 @@ button { cursor: pointer; background: none; border: none; }
 .dt-btn { font-size: 12px; padding: 4px 10px; border: 1px solid var(--rule-strong); background: #fff; }
 .dt-btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); margin-left: auto; }
 .dt-btn.ghost { border: none; font-size: 16px; color: var(--ink-3); }
+
+
+/* Prevent text selection during graph/tree interaction */
+.wiki-obsidian-view .graph-hud,
+.wiki-obsidian-view .graph-hud *,
+.wiki-obsidian-view .graph-hud-top,
+.wiki-obsidian-view .graph-hud-top *,
+.hud-title-block,
+.hud-title-block *,
+.hud-person-name,
+.graph-canvas-wrap,
+.graph-canvas-wrap *,
+.dt-view .dt-stage,
+.dt-view .dt-stage *,
+.tt-canvas,
+.tt-canvas *,
+.lr-canvas,
+.lr-canvas * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.graph-svg text, .dt-svg text, .lr-svg text, .tt-svg text {
+  pointer-events: none;
+}
+
+/* ===== Phone 世代横带谱 ===== */
+.pb-svg { display: block; }
+.pb-band { fill: rgba(255,252,245,0.92); stroke: rgba(27,24,21,0.06); stroke-width: 1; }
+.pb-genlabel { font-family: var(--serif); font-size: 12px; fill: var(--cinnabar); font-weight: 650; letter-spacing: 0.12em; }
+.pb-chip { font-family: var(--serif); font-size: 12px; font-weight: 650; letter-spacing: 0.06em; }
+.pb-edge { fill: none; stroke: #4A4038; stroke-width: 1.6; opacity: 0.85; }
+.pb-edge.on { stroke: var(--cinnabar); stroke-width: 1.8; opacity: 0.95; }
+.pb-node .pb-pill { fill: #FBF8F2; stroke: #3A332C; stroke-width: 1.2; }
+.pb-node.f .pb-pill { fill: #FCF4F1; stroke: #B8403F; }
+.pb-node.outer .pb-pill { fill: #F7EEDB; stroke: #A68243; stroke-dasharray: 3 2; }
+.pb-node.sel .pb-pill, .pb-node.lineage .pb-pill { fill: var(--cinnabar); stroke: #1B1815; }
+.pb-name { font-family: var(--serif); font-size: 14px; font-weight: 650; fill: var(--ink); }
+.pb-node.sel .pb-name, .pb-node.lineage .pb-name { fill: #FBF8F2; }
+.pb-node.f .pb-name { fill: #8E2426; }
+.pb-node.sel.f .pb-name, .pb-node.lineage.f .pb-name { fill: #FBF8F2; }
+.pb-node.muted { opacity: 0.34; }
+.pb-node.hit .pb-pill { stroke: var(--cinnabar); stroke-width: 2.2; }
+.pb-seal { font-size: 9px; fill: var(--cinnabar); font-weight: 700; }
+.lr-genhead [data-pb-gen] { position: absolute; font-size: 11px; color: var(--cinnabar); letter-spacing: 0.14em; opacity: 0; pointer-events: none; }
+.lr-genhead [data-pb-gen].on { opacity: 0.85; }
+
+
+/* 手机全谱：图例在滚动区外，并与画布留出间隔，避免压住房支标题 */
+.lr-wrap .lr-canvas { margin-bottom: 2px; }
+.lr-wrap .tt-legend.lr-legend {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  background: #FBF8F1;
+  border-top: 1px solid rgba(27,24,21,0.10);
+  margin-top: 2px;
+  padding: 5px 4px 4px;
+}
+
+/* 手机世系图例：提示与图例同一行完整显示，不换行以免压矮画布，不裁字 */
+.lr-wrap .tt-legend.lr-legend { flex-wrap: nowrap; gap: 6px; padding-left: 6px; padding-right: 6px; }
+.lr-wrap .tt-legend.lr-legend .tt-legend-hint {
+  flex: 0 0 auto;
+  margin-left: auto;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+/* ============ PHONE BROWSER (narrow viewport opens the web page directly) ============ */
+@media (max-width: 700px) {
+  html.native-phone .platform-bar { display: none; }
+  html.native-phone .viewport-stage { height: 100vh; height: 100dvh; }
+
+  /* Login: single column, horizontal text */
+  html.native-phone .login-screen {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  html.native-phone .login-left {
+    flex: 0 0 auto;
+    padding: 30px 24px 18px;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    justify-content: flex-start;
+    gap: 22px;
+    overflow: visible;
+  }
+  html.native-phone .login-left::after { display: none; }
+  html.native-phone .login-emblem-row { gap: 14px; }
+  html.native-phone .login-badge { width: 54px; height: 54px; }
+  html.native-phone .login-emblem-row > div > div:last-child { font-size: 10px !important; letter-spacing: 0.02em; }
+  html.native-phone .login-hero { max-width: none; }
+  html.native-phone .login-kicker { margin-bottom: 10px; }
+  html.native-phone .login-title {
+    font-size: 30px;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+    writing-mode: horizontal-tb;
+  }
+  html.native-phone .login-desc { font-size: 13.5px; line-height: 1.8; max-width: none; }
+  html.native-phone .login-architecture-grid { display: none; }
+  html.native-phone .login-right {
+    flex: 0 0 auto;
+    padding: 22px 24px 36px;
+    justify-content: flex-start;
+  }
+  html.native-phone .auth-box { max-width: none; }
+  html.native-phone .auth-tabs { gap: 22px; margin-bottom: 20px; }
+  html.native-phone .auth-tab { white-space: nowrap; }
+  html.native-phone .sandbox-notice { margin-bottom: 18px; }
+
+  /* Logged in: phone lineage fills the screen, no stage note, no bezel */
+  html.native-phone .phone-stage-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  html.native-phone .phone-stage-wrap .phone-context-note { display: none; }
+  html.native-phone .phone-bezel {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 auto;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html.native-phone .wx-statusbar { display: none; }
+  html.native-phone .wx-tabbar { padding-bottom: env(safe-area-inset-bottom, 0px); height: calc(58px + env(safe-area-inset-bottom, 0px)); }
+}
 </style>
 </head>
 <body>
@@ -3036,6 +3194,17 @@ button { cursor: pointer; background: none; border: none; }
     phoneBranchMenu: false,
     phoneTreeView: "all",
   };
+
+  // Phone browser: a narrow viewport (real phone opening the web page) always shows the phone lineage UI,
+  // regardless of the URL device param. Wide screens keep the URL/device-switch behaviour.
+  const narrowMq = window.matchMedia("(max-width: 700px)");
+  function isNarrowBrowser() { return narrowMq.matches; }
+  function viewDevice() { return isNarrowBrowser() ? "phone" : state.device; }
+  function syncNarrowClass() { document.documentElement.classList.toggle("native-phone", isNarrowBrowser()); }
+  syncNarrowClass();
+  const onNarrowChange = () => { syncNarrowClass(); render(); };
+  if (narrowMq.addEventListener) narrowMq.addEventListener("change", onNarrowChange);
+  else if (narrowMq.addListener) narrowMq.addListener(onNarrowChange);
 
   // If no explicit params were passed, start at the Login screen so the user sees the full journey
   if (!params.has("view") && !params.has("screen") && !params.has("device")) {
@@ -3630,13 +3799,14 @@ button { cursor: pointer; background: none; border: none; }
       });
     })(roots);
 
-    const compact = totalLeaves > 26;
-    const leafPitch = compact ? 8.8 : 19;
-    const cousinGap = compact ? 2.2 : 6;
-    const branchGap = compact ? 5.0 : 10;
-    const rootGap = compact ? 10 : 18;
-    const markW = compact ? 6.8 : 9.0;
-    const markH = compact ? 6.4 : 10.5;
+    // Readable directory marks: structure clear, names on hubs; canvas pans vertically.
+    const compact = totalLeaves > 40;
+    const leafPitch = compact ? 14.5 : totalLeaves > 26 ? 16.5 : 19;
+    const cousinGap = compact ? 4.0 : 6;
+    const branchGap = compact ? 8.0 : 10;
+    const rootGap = compact ? 14 : 18;
+    const markW = compact ? 10.5 : 11.5;
+    const markH = compact ? 12.0 : 13.5;
 
     let cursor = 6;
     let lastParent = undefined;
@@ -3662,7 +3832,7 @@ button { cursor: pointer; background: none; border: none; }
     });
 
     const gens = [...new Set(list.map((n) => n.p.gen || 1))].sort((a, b) => a - b);
-    const width = 356;
+    const width = 390;
     const leftPad = gens.length >= 6 ? 38 : 48;
     const rightPad = 14;
     const colSpan = gens.length > 1 ? (width - leftPad - rightPad) / (gens.length - 1) : 0;
@@ -3709,6 +3879,8 @@ button { cursor: pointer; background: none; border: none; }
       } else if (g === 2 && n.children.length > 0) {
         labelSpecs.push({ n, x: n.cx, y: n.cy, kind: "hub" });
       } else if (g === 3 && n.children.length > 0) {
+        labelSpecs.push({ n, x: n.cx, y: n.cy, kind: "hub" });
+      } else if (g === 4 && n.children.length >= 3) {
         labelSpecs.push({ n, x: n.cx, y: n.cy, kind: "hub" });
       } else if (branch === "main" && n.p.id === "tai_sheng") {
         labelSpecs.push({ n, x: n.cx + 15, y: n.cy, kind: "side" });
@@ -3904,6 +4076,323 @@ button { cursor: pointer; background: none; border: none; }
     return ["", "一世", "二世", "三世", "四世", "五世", "六世", "七世", "八世", "九世"][g] || g + "世";
   }
 
+
+  /* ===== Phone 父带子分段谱：屏宽内分行、字号不缩、上下划通览 ===== */
+  function buildPhoneBandTree(branch) {
+    const graph = ttBuildFullGraph(branch);
+    const list = [];
+    const attach = (gn, parentNode, branchKey) => {
+      const myBranchKey = (gn.p.gen || 1) === 3 ? gn.p.id : branchKey;
+      const n = { p: gn.p, parent: gn.parent, parentNode, branchKey: myBranchKey, children: [], descCount: gn.descCount };
+      list.push(n);
+      n.children = gn.children.map((c) => attach(c, n, myBranchKey));
+      return n;
+    };
+    const roots = graph.roots.map((r) => attach(r, null, r.p.id));
+    list.length = 0;
+    (function walk(arr) { arr.forEach((n) => { list.push(n); walk(n.children); }); })(roots);
+    const byId = {};
+    list.forEach((n) => { byId[n.p.id] = n; });
+    const gens = [...new Set(list.map((n) => n.p.gen || 1))].sort((a, b) => a - b);
+
+    const CHAR_W = 13;
+    const PAD_X = 10;
+    const PILL_H = 28;
+    const GAP_X = 6;
+    const GAP_Y = 8;
+    const LEFT = 44;
+    const MAX_INNER_W = 248;
+    const SIDE_PAD = 12;
+    const SEG_GAP = 18;
+    const PC_GAP = 10;
+    const HEAD_H = 22;
+
+    list.forEach((n) => {
+      n.disp = ttPlaqueName(n.p);
+      n.chars = Array.from(n.disp);
+      n.w = Math.max(34, n.chars.length * CHAR_W + PAD_X);
+      n.h = PILL_H;
+      n.x = null; n.y = null;
+    });
+
+    let order = 0;
+    const bandMeta = {};
+    const sections = [];
+    const segEdges = []; // {parent, children, headY, headCx} for clear local lines
+    const genLabels = []; // {g, y} one label per placed row-group, aligned to plaques
+
+    function markBand(g, top, bottom) {
+      if (!bandMeta[g]) bandMeta[g] = { top: top, h: Math.max(36, bottom - top), rows: 1 };
+      else {
+        const b = bandMeta[g];
+        if (top < b.top) { b.h += b.top - top; b.top = top; }
+        if (bottom > b.top + b.h) b.h = bottom - b.top;
+      }
+    }
+
+    function placeRows(nodes, y0) {
+      const rows = [];
+      let cur = [];
+      let curW = 0;
+      nodes.forEach((n) => {
+        const need = n.w + (cur.length ? GAP_X : 0);
+        if (cur.length && curW + need > MAX_INNER_W) {
+          rows.push(cur);
+          cur = [n];
+          curW = n.w;
+        } else {
+          cur.push(n);
+          curW += need;
+        }
+      });
+      if (cur.length) rows.push(cur);
+      rows.forEach((row, ri) => {
+        const tw = row.reduce((s, n) => s + n.w, 0) + GAP_X * Math.max(0, row.length - 1);
+        let x = LEFT + Math.max(0, (MAX_INNER_W - tw) / 2);
+        const yy = y0 + ri * (PILL_H + GAP_Y);
+        row.forEach((n) => {
+          n.x = Math.max(LEFT, Math.min(LEFT + MAX_INNER_W - n.w, x));
+          n.y = yy;
+          n.cx = n.x + n.w / 2;
+          n.cy = n.y + n.h / 2;
+          n.bottom = n.y + n.h;
+          n._order = order++;
+          x += n.w + GAP_X;
+        });
+      });
+      const h = rows.length ? rows.length * (PILL_H + GAP_Y) - GAP_Y : 0;
+      return { rows: rows.length, h: Math.max(0, h), firstY: y0, lastBottom: y0 + Math.max(0, h) };
+    }
+
+    function sortKids(nodes) {
+      return nodes.slice().sort((a, b) =>
+        (a.p.hang || "").localeCompare(b.p.hang || "", "zh") || a.p.name.localeCompare(b.p.name, "zh")
+      );
+    }
+
+    let y = 14;
+    let lastLabelGen = null;
+
+    const labeledGens = {};
+    function addGenLabel(g, rowY) {
+      // One label per generation, aligned to that gen's first plaque row.
+      markBand(g, rowY - 6, rowY + PILL_H + 8);
+      if (labeledGens[g]) return;
+      labeledGens[g] = true;
+      lastLabelGen = g;
+      genLabels.push({ g: g, y: rowY + 16 });
+    }
+
+    // --- Segment: optional head plaque + children rows; short local edges only ---
+    function emitSegment(headNode, kids, opts) {
+      opts = opts || {};
+      const tint = opts.tint || null;
+      const sectionTop = y;
+      let headCx = null;
+      let headBottom = null;
+
+      if (opts.showHead && headNode) {
+        // Place head centered as its own row
+        const hx = LEFT + Math.max(0, (MAX_INNER_W - headNode.w) / 2);
+        headNode.x = hx;
+        headNode.y = y;
+        headNode.cx = hx + headNode.w / 2;
+        headNode.cy = y + headNode.h / 2;
+        headNode.bottom = y + headNode.h;
+        headNode._order = order++;
+        addGenLabel(headNode.p.gen || 1, y);
+        markBand(headNode.p.gen || 1, y - 4, headNode.bottom + 4);
+        headCx = headNode.cx;
+        headBottom = headNode.bottom;
+        y = headNode.bottom + PC_GAP;
+      } else if (opts.chipLabel) {
+        // Text chip header (no second plaque for an already-shown person)
+        const chipY = y;
+        sections.push({
+          type: "chip",
+          label: opts.chipLabel,
+          x: LEFT, y: chipY, w: MAX_INNER_W, h: HEAD_H,
+          bar: (tint && tint.bar) || "#A68243",
+          fill: (tint && tint.fill) || "rgba(166,130,67,0.10)",
+        });
+        headCx = LEFT + MAX_INNER_W / 2;
+        headBottom = chipY + HEAD_H;
+        y = chipY + HEAD_H + 6;
+      }
+
+      const children = sortKids(kids || []);
+      if (children.length) {
+        const g0 = children[0].p.gen || 1;
+        addGenLabel(g0, y);
+        const placed = placeRows(children, y);
+        children.forEach((c) => markBand(c.p.gen || 1, c.y - 4, c.bottom + 4));
+        if (headCx != null && headBottom != null) {
+          segEdges.push({
+            headCx: headCx,
+            headBottom: headBottom,
+            children: children.slice(),
+          });
+        }
+        y = placed.lastBottom + (opts.afterGap != null ? opts.afterGap : SEG_GAP);
+      } else if (opts.showHead) {
+        y += SEG_GAP * 0.5;
+      }
+
+      if (tint && opts.box) {
+        sections.push({
+          type: "box",
+          x: LEFT - 6, y: sectionTop - 4,
+          w: MAX_INNER_W + 12, h: y - sectionTop + 4,
+          fill: tint.fill, bar: tint.bar,
+        });
+      }
+      return y;
+    }
+
+    // 1) Root segment: 祈汉 → 二世全部
+    roots.forEach((root) => {
+      emitSegment(root, root.children, { showHead: true, afterGap: SEG_GAP });
+    });
+
+    // 2) Each gen2 with children → 三世各房起点（chip 头，二世牌留在祈汉段下）
+    const gen2nodes = list.filter((n) => (n.p.gen || 1) === 2);
+    gen2nodes.forEach((g2) => {
+      if (!g2.children.length) return;
+      emitSegment(g2, g2.children, {
+        showHead: false,
+        chipLabel: ttPlaqueName(g2.p) + (g2.p.gender === "f" ? "" : "房"),
+        afterGap: SEG_GAP,
+      });
+    });
+
+    // 3) Deep: each person at gen>=3 with children, as father+kids segments (chip if already placed)
+    const deepParents = list.filter((n) => (n.p.gen || 1) >= 3 && n.children.length);
+    // Order: by gen then by tree order
+    deepParents.sort((a, b) => {
+      const ga = a.p.gen || 1, gb = b.p.gen || 1;
+      if (ga !== gb) return ga - gb;
+      return (a._order || 0) - (b._order || 0);
+    });
+
+    let curFounder = null;
+    deepParents.forEach((par) => {
+      const founderId = par.branchKey || (par.p.gen === 3 ? par.p.id : null);
+      const tint = founderId && LR_BRANCH_TINTS[founderId]
+        ? LR_BRANCH_TINTS[founderId]
+        : { fill: "rgba(166,130,67,0.08)", bar: "#A68243" };
+
+      // Already placed as someone's child on first screen / earlier → chip header, keep first plaque
+      const already = par.x != null && par.y != null;
+      if (already) {
+        // Remember first position for the plaque; segment uses chip + local edges
+        emitSegment(par, par.children, {
+          showHead: false,
+          chipLabel: ttPlaqueName(par.p) + "之嗣",
+          tint: tint,
+          box: true,
+          afterGap: SEG_GAP,
+        });
+      } else {
+        emitSegment(par, par.children, {
+          showHead: true,
+          tint: tint,
+          box: true,
+          afterGap: SEG_GAP,
+        });
+      }
+      curFounder = founderId;
+    });
+
+    // Safety: any unplaced nodes
+    const leftovers = list.filter((n) => n.x == null || n.y == null);
+    if (leftovers.length) {
+      const byGen = {};
+      leftovers.forEach((n) => {
+        const g = n.p.gen || 1;
+        (byGen[g] || (byGen[g] = [])).push(n);
+      });
+      Object.keys(byGen).map(Number).sort((a, b) => a - b).forEach((g) => {
+        addGenLabel(g, y);
+        const placed = placeRows(sortKids(byGen[g]), y);
+        byGen[g].forEach((n) => markBand(g, n.y - 4, n.bottom + 4));
+        y = placed.lastBottom + SEG_GAP;
+      });
+    }
+
+    const boxes = sections.filter((s) => s.type === "box" || s.type === "chip");
+    const width = LEFT + MAX_INNER_W + SIDE_PAD;
+    const height = Math.ceil(y + 16);
+    return {
+      graph, list, roots, byId, gens, bandMeta, boxes, sections: boxes, genLabels, segEdges,
+      width, height,
+      adoptedChildIds: new Set(graph.links.map((l) => l.to)),
+      totalMembers: graph.members.length,
+    };
+  }
+
+  function renderPhoneBandSvg(B, q) {
+    const selId = state.ttSelected && B.byId[state.ttSelected] ? state.ttSelected : null;
+    const lin = new Set();
+    if (selId) {
+      let cur = B.byId[selId];
+      while (cur) { lin.add(cur.p.id); cur = cur.parentNode; }
+      (function down(n) { lin.add(n.p.id); n.children.forEach(down); })(B.byId[selId]);
+    }
+
+    // One gen-label set only, drawn in SVG aligned to plaque rows (no HTML overlay duplicate).
+    let bands = "";
+    (B.genLabels || []).forEach((gl) => {
+      bands += '<text class="pb-genlabel" x="8" y="' + gl.y + '">' + esc(lrGenName(gl.g)) + '</text>';
+    });
+
+    let boxes = "";
+    (B.boxes || []).forEach((b) => {
+      if (b.type === "chip") {
+        boxes += '<rect x="' + b.x.toFixed(1) + '" y="' + b.y.toFixed(1) + '" width="' + b.w.toFixed(1) + '" height="' + b.h.toFixed(1) + '" rx="6" fill="' + b.fill + '" stroke="' + b.bar + '" stroke-width="0.8"/>';
+        boxes += '<text class="pb-chip" x="' + (b.x + 10).toFixed(1) + '" y="' + (b.y + 15).toFixed(1) + '" fill="' + b.bar + '">' + esc(b.label) + '</text>';
+      } else {
+        boxes += '<rect x="' + b.x.toFixed(1) + '" y="' + b.y.toFixed(1) + '" width="' + b.w.toFixed(1) + '" height="' + b.h.toFixed(1) + '" rx="8" fill="' + b.fill + '"/>';
+      }
+    });
+
+    // Edges only within each father→children segment — no long crossing buses.
+    let edges = "";
+    (B.segEdges || []).forEach((seg) => {
+      const kids = seg.children.filter((c) => c.y != null);
+      if (!kids.length) return;
+      const childTop = Math.min(...kids.map((c) => c.y));
+      const busY = Math.round(seg.headBottom + Math.max(4, (childTop - seg.headBottom) * 0.5));
+      const xs = kids.map((c) => c.cx);
+      const hit = selId && kids.some((c) => lin.has(c.p.id));
+      const cls = hit ? "pb-edge on" : "pb-edge";
+      edges += '<path class="' + cls + '" d="M' + seg.headCx.toFixed(1) + ' ' + seg.headBottom.toFixed(1) + ' V' + busY + '"/>';
+      if (kids.length > 1) edges += '<path class="' + cls + '" d="M' + Math.min(...xs).toFixed(1) + ' ' + busY + ' H' + Math.max(...xs).toFixed(1) + '"/>';
+      kids.forEach((c) => {
+        const h2 = selId && lin.has(c.p.id);
+        edges += '<path class="' + (h2 ? "pb-edge on" : "pb-edge") + '" d="M' + c.cx.toFixed(1) + ' ' + busY + ' V' + c.y.toFixed(1) + '"/>';
+      });
+    });
+
+    let body = "";
+    B.list.forEach((n) => {
+      if (n.x == null || n.y == null) return;
+      const p = n.p;
+      const isSel = selId === p.id;
+      const inLin = selId && lin.has(p.id);
+      const hit = q ? ttMatches(p, q) : false;
+      const kind = p.kind !== "blood" ? "outer" : (p.gender === "f" ? "f" : "m");
+      const cls = ["pb-node", kind, isSel ? "sel" : "", inLin && !isSel ? "lineage" : "", selId && !inLin ? "muted" : "", hit ? "hit" : ""].filter(Boolean).join(" ");
+      body += '<g class="' + cls + '" data-pb-node="' + esc(p.id) + '" transform="translate(' + n.x.toFixed(1) + ' ' + n.y.toFixed(1) + ')">' +
+        '<rect class="pb-pill" width="' + n.w + '" height="' + n.h + '" rx="8"/>' +
+        '<text class="pb-name" x="' + (n.w / 2) + '" y="' + (n.h / 2 + 5) + '" text-anchor="middle">' + esc(n.disp) + '</text>' +
+        (B.adoptedChildIds.has(p.id) ? '<text class="pb-seal" x="' + (n.w - 4) + '" y="10">继</text>' : '') +
+        '<title>' + esc(p.name + (p.genLabel ? " · " + p.genLabel : "")) + '</title></g>';
+    });
+    return '<svg class="pb-svg" width="' + B.width + '" height="' + B.height + '" viewBox="0 0 ' + B.width + ' ' + B.height + '" xmlns="http://www.w3.org/2000/svg">' +
+      bands + '<g class="pb-boxes">' + boxes + '</g><g class="pb-edges">' + edges + '</g>' + body + '</svg>';
+  }
+
+
   function renderPhoneCompleteView() {
     const sb = currentSandbox();
     const all = peopleList();
@@ -3912,9 +4401,10 @@ button { cursor: pointer; background: none; border: none; }
     const sideCount = all.filter((x) => x.branch === "side").length;
     const q = (state.phoneSearch || "").trim();
     const branch = state.branchFilter;
-    const L = buildLRDirectoryTree(branch);
+    const L = buildPhoneBandTree(branch);
     state.lrTree = L;
-    const svg = renderLRDirectorySvg(L, q);
+    state.pbTree = L;
+    const svg = renderPhoneBandSvg(L, q);
     const hitCount = q ? L.list.filter((n) => ttMatches(n.p, q)).length : 0;
     const branchName = { main: "主干", unplaced: "待考", side: "旁支" }[branch] || "主干";
     const branchCount = { main: mainCount, unplaced: unplacedCount, side: sideCount }[branch];
@@ -3950,11 +4440,9 @@ button { cursor: pointer; background: none; border: none; }
     } else {
       stripHtml =
         '<div class="lr-strip lr-strip-idle">' +
-          '<span class="lr-strip-chain">' + esc(branchName) + ' ' + L.totalMembers + ' 位 · ' + L.gens.length + ' 世一屏全览 · 点任一记号亮承脉</span>' +
+          '<span class="lr-strip-chain">' + esc(branchName) + ' ' + L.totalMembers + ' 位 · ' + L.gens.length + ' 世横带全谱 · 姓名可读 · 点牌位亮承脉</span>' +
         '</div>';
     }
-
-    const gensHtml = L.gens.map((g) => '<span data-lr-gen="' + g + '" data-x="' + L.colX[g] + '">' + esc(lrGenName(g)) + '</span>').join("");
 
     return (
       '<div class="mp-tree-wrap tt-wrap lr-wrap">' +
@@ -3983,14 +4471,13 @@ button { cursor: pointer; background: none; border: none; }
             '</div>'
           : "") +
         stripHtml +
-        '<div class="lr-genhead" id="lr-genhead">' + gensHtml + '</div>' +
         '<div class="tt-canvas lr-canvas" id="lr-canvas" data-lr-key="' + esc(branch) + '">' +
           '<div class="tt-inner" id="lr-inner">' + svg + '</div>' +
           '<div class="lr-scrollhint" id="lr-scrollhint"></div>' +
         '</div>' +
         '<div class="tt-legend lr-legend">' +
           '<span><i class="lg-m"></i>男</span><span><i class="lg-f"></i>女</span><span><i class="lg-o"></i>外孙</span><span><i class="lr-lg-a">继</i>出继</span>' +
-          '<span class="tt-legend-hint">点记号附近即可选中 · 按住滑动挑准 · 再点近看</span>' +
+          '<span class="tt-legend-hint">滑动看七世 · 点名亮承脉 · 再点近看</span>' +
         '</div>' +
       '</div>'
     );
@@ -4041,264 +4528,179 @@ button { cursor: pointer; background: none; border: none; }
     bindViewSwitch();
     const canvas = document.getElementById("lr-canvas");
     const inner = document.getElementById("lr-inner");
-    const L = state.lrTree;
+    const L = state.lrTree || state.pbTree;
     if (!canvas || !inner || !L) return;
+    const svg = inner.querySelector("svg");
+    if (!svg) return;
+
     const cw = canvas.clientWidth, ch = canvas.clientHeight;
-    const key = canvas.dataset.lrKey;
-    const padX = 2;
-    const sW = (cw - padX * 2) / L.width;
-    const sH = (ch - 4) / L.height;
-    // 一屏完整适配：宽高同时落入可视区，不产生纵向溢出
-    const s = Math.min(sW, sH, 1.35);
+    const key = canvas.dataset.lrKey || ("pb-" + state.branchFilter);
+    const sw = L.width, sh = L.height;
+    // Width designed ~304px: keep scale ≈ 1 so plaque type stays readable; never shrink to fit denser.
+    const fit = Math.min(1, (cw - 8) / sw);
+    const readable = Math.max(0.92, fit);
+
+    inner.style.width = sw + "px";
+    inner.style.height = sh + "px";
+    inner.style.transformOrigin = "0 0";
+    inner.style.willChange = "transform";
+    svg.style.userSelect = "none";
+    svg.style.webkitUserSelect = "none";
 
     const apply = () => {
       inner.style.transform = "translate(" + lrCam.tx.toFixed(1) + "px," + lrCam.ty.toFixed(1) + "px) scale(" + lrCam.s.toFixed(4) + ")";
-      const head = document.getElementById("lr-genhead");
-      if (head) head.querySelectorAll("span").forEach((el) => {
-        const x = lrCam.tx + Number(el.dataset.x) * lrCam.s;
-        el.style.left = x.toFixed(1) + "px";
-      });
-      const hint = document.getElementById("lr-scrollhint");
-      if (hint) { hint.textContent = ""; hint.style.display = "none"; }
-      refreshLRZoomNames();
-    };
-    const refreshLRZoomNames = () => {
-      const svg = canvas.querySelector("svg.lr-svg");
-      if (!svg || !L) return;
-      let layer = svg.querySelector("g.lr-zoom-names");
-      if (!layer) {
-        layer = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        layer.setAttribute("class", "lr-zoom-names");
-        layer.setAttribute("pointer-events", "none");
-        svg.appendChild(layer);
-      }
-      const markH = L.markH || 8;
-      if (markH * lrCam.s < 14) {
-        layer.innerHTML = "";
-        svg.querySelectorAll(".lr-seal-mini").forEach((g) => { g.style.display = ""; });
-        return;
-      }
-      svg.querySelectorAll(".lr-seal-mini").forEach((g) => { g.style.display = "none"; });
-      const hubIds = new Set((L.labelSpecs || []).filter((sp) => sp.kind === "hub").map((sp) => sp.n.p.id));
-      const screenMark = markH * lrCam.s;
-      const fontPx = Math.min(20, Math.max(13, screenMark * 0.72));
-      const fs = fontPx / lrCam.s;
-      const step = fontPx * 1.18 / lrCam.s;
-      const padX = Math.max(4, fontPx * 0.32) / lrCam.s, padY = Math.max(5, fontPx * 0.36) / lrCam.s;
-      const adopted = L.adoptedChildIds || new Set();
-      let html = "";
-      L.list.forEach((n) => {
-        if (hubIds.has(n.p.id)) return;
-        const nm = ttPlaqueName(n.p);
-        const chars = Array.from(nm);
-        if (!chars.length) return;
-        const pw = Math.max(fs * 1.35 + padX * 2, (L.markW || 8) * 1.05);
-        const ph = chars.length * step + padY * 2;
-        const x = n.cx - pw / 2, y = n.cy - ph / 2;
-        const kind = n.p.kind !== "blood" ? "outer" : (n.p.gender === "f" ? "f" : "m");
-        const fill = kind === "f" ? "#FBF2ED" : kind === "outer" ? "#F8F2E4" : "#FFFDF7";
-        const stroke = kind === "f" ? "rgba(158,42,43,0.72)" : kind === "outer" ? "#A68243" : "#2C2620";
-        const ink = kind === "f" ? "#742527" : kind === "outer" ? "#6B5836" : "#1B1815";
-        const rx = kind === "m" ? (1.2 / lrCam.s) : Math.min(pw, ph) / 2;
-        html += "<g transform=\"translate(" + x.toFixed(2) + " " + y.toFixed(2) + ")\">";
-        html += "<rect width=\"" + pw.toFixed(2) + "\" height=\"" + ph.toFixed(2) + "\" rx=\"" + rx.toFixed(2) + "\" fill=\"" + fill + "\" stroke=\"" + stroke + "\" stroke-width=\"" + (1.15 / lrCam.s).toFixed(3) + "\"/>";
-        if (kind === "m" && n.p.kind === "blood") {
-          html += "<line x1=\"" + (3/lrCam.s).toFixed(2) + "\" y1=\"" + (2/lrCam.s).toFixed(2) + "\" x2=\"" + (pw - 3/lrCam.s).toFixed(2) + "\" y2=\"" + (2/lrCam.s).toFixed(2) + "\" stroke=\"" + stroke + "\" stroke-width=\"" + (2/lrCam.s).toFixed(3) + "\"/>";
-        }
-        const startY = ph / 2 - (chars.length - 1) * step / 2;
-        chars.forEach((ch, i) => {
-          html += "<text x=\"" + (pw/2).toFixed(2) + "\" y=\"" + (startY + i * step).toFixed(2) + "\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"" + ink + "\" font-size=\"" + fs.toFixed(2) + "\" font-weight=\"600\" font-family=\"var(--serif)\">" + esc(ch) + "</text>";
-        });
-        if (adopted.has(n.p.id)) {
-          const seal = 10 / lrCam.s;
-          const sx = pw + 3.5 / lrCam.s, sy = -seal * 0.55;
-          html += "<g transform=\"translate(" + sx.toFixed(2) + " " + sy.toFixed(2) + ")\">";
-          html += "<rect width=\"" + seal.toFixed(2) + "\" height=\"" + seal.toFixed(2) + "\" rx=\"" + (1.2/lrCam.s).toFixed(2) + "\" fill=\"#9E2A2B\" stroke=\"#FBF8F2\" stroke-width=\"" + (0.7/lrCam.s).toFixed(3) + "\"/>";
-          html += "<text x=\"" + (seal/2).toFixed(2) + "\" y=\"" + (seal/2 + 0.3/lrCam.s).toFixed(2) + "\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#FFFDF7\" font-size=\"" + (7.2/lrCam.s).toFixed(2) + "\" font-weight=\"700\" font-family=\"var(--serif)\">继</text></g>";
-        }
-        html += "</g>";
-      });
-      layer.innerHTML = html;
     };
     const clamp = () => {
-      const W = L.width * lrCam.s, H = L.height * lrCam.s;
-      const pad = Math.max(40, Math.min(cw, ch) * 0.3);
+      const W = sw * lrCam.s, H = sh * lrCam.s;
+      const pad = 20;
       if (W <= cw) {
         const mid = (cw - W) / 2;
-        lrCam.tx = Math.min(mid + pad, Math.max(mid - pad, lrCam.tx));
+        lrCam.tx = mid;
       } else {
         lrCam.tx = Math.min(pad, Math.max(cw - W - pad, lrCam.tx));
       }
       if (H <= ch) {
-        const mid = (ch - H) / 2;
-        lrCam.ty = Math.min(mid + pad, Math.max(mid - pad, lrCam.ty));
+        lrCam.ty = Math.max(12, (ch - H) / 2);
       } else {
         lrCam.ty = Math.min(pad, Math.max(ch - H - pad, lrCam.ty));
       }
     };
+
     if (lrCam.key !== key) {
       lrCam.key = key;
-      lrCam.s = s;
-      lrCam.fit = s;
-      lrCam.overflow = false;
+      lrCam.s = readable;
+      lrCam.fit = readable;
+      lrCam.tx = Math.max(8, (cw - sw * readable) / 2);
+      lrCam.ty = 12;
       clamp();
-    }
-    if (params.get("lrsel") && L.byId[params.get("lrsel")] && !lrState.selApplied) {
-      lrState.selApplied = true;
-      state.ttSelected = params.get("lrsel");
-      render();
-      return;
     }
     apply();
 
-    const zoomAt = (factor, cx, cy) => {
-      const ns = Math.max(lrCam.fit * 0.7, Math.min(Math.max(6, lrCam.fit * 6), lrCam.s * factor));
-      const k = ns / lrCam.s;
-      lrCam.tx = cx - (cx - lrCam.tx) * k;
-      lrCam.ty = cy - (cy - lrCam.ty) * k;
-      lrCam.s = ns;
-      lrCam.overflow = L.height * ns > ch + 1;
-      clamp();
-      apply();
-    };
-    const pointers = new Map();
-    let moved = false, lastDist = 0, downNode = null, downPt = null, multi = false, scrubbing = false, cand = null;
-    // 手指落点不必精确压中小记号：取离落点最近的族人。
-    // 同辈之间竖向只隔约 8px，所以竖向偏差权重大于横向偏差（横向一列约 47px，落在哪一世不易错）。
-    const nearestMark = (clientX, clientY) => {
-      const cr = canvas.getBoundingClientRect();
-      const px = clientX - cr.left, py = clientY - cr.top;
-      const seen = new Map();
-      canvas.querySelectorAll("[data-lr-node]").forEach((g) => {
-        const id = g.dataset.lrNode;
-        if (!L.byId[id]) return;
-        const b = g.getBoundingClientRect();
-        const cx = b.left + b.width / 2 - cr.left, cy = b.top + b.height / 2 - cr.top;
-        // 用到记号中心的距离（透明点击区上下互相重叠，按"离边缘距离"会把重叠处都算成 0）
-        const dx = Math.abs(px - cx);
-        const dy = Math.abs(py - cy);
-        const score = Math.hypot(dx * 0.8, dy * 1.6);
-        const prev = seen.get(id);
-        if (!prev || score < prev.score) seen.set(id, { id, score, d: Math.hypot(dx, dy) });
-      });
-      let best = null;
-      seen.forEach((v) => { if (!best || v.score < best.score) best = v; });
-      return best && best.d <= 30 ? best.id : null;
-    };
-    const clearCand = () => {
-      canvas.querySelectorAll(".lr-mark.cand").forEach((g) => g.classList.remove("cand"));
-      canvas.querySelectorAll(".lr-cand-tag").forEach((g) => g.remove());
-    };
-    // 滑动挑选时，候选族人旁实时浮出名签，松手前就能看清会选中谁
-    const showCandTag = (id) => {
-      const svg = canvas.querySelector("svg.lr-svg");
-      if (!svg) return;
-      svg.querySelectorAll(".lr-cand-tag").forEach((g) => g.remove());
-      if (!id || !L.byId[id]) return;
-      const g = svg.querySelector('g[data-lr-node="' + CSS.escape(id) + '"]');
-      if (!g) return;
-      const pb = (g.querySelector(".lr-plaque, .lr-hub-box") || g).getBBox();
-      const gb = g.getBBox();
-      const cx = Number(g.getAttribute("transform").match(/translate\(([-\d.]+)/)[1]) + pb.x + pb.width / 2;
-      const cy = Number(g.getAttribute("transform").match(/translate\([-\d.]+[ ,]+([-\d.]+)/)[1]) + pb.y + pb.height / 2;
-      const nm = ttPlaqueName(L.byId[id].p);
-      const tw = Array.from(nm).length * 11 + 9, th = 16;
-      let tx = cx + 10;
-      if (tx + tw > L.width - 1) tx = cx - 10 - tw;
-      const ty = Math.max(1, Math.min(L.height - th - 1, cy - th / 2));
-      const tag = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      tag.setAttribute("class", "lr-sel-tag lr-cand-tag");
-      tag.setAttribute("pointer-events", "none");
-      tag.innerHTML = '<circle class="lr-sel-ring" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6.5"/>' +
-        '<rect x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" width="' + tw + '" height="' + th + '" rx="2.5"/>' +
-        '<text x="' + (tx + tw / 2).toFixed(1) + '" y="' + (ty + th / 2 + 3.8).toFixed(1) + '" text-anchor="middle">' + esc(nm) + '</text>';
-      svg.appendChild(tag);
-    };
-    const showCand = (id) => {
-      clearCand();
-      showCandTag(id);
-      if (id) canvas.querySelectorAll('[data-lr-node="' + CSS.escape(id) + '"]').forEach((g) => g.classList.add("cand"));
-    };
-    canvas.addEventListener("pointerdown", (e) => {
-      canvas.setPointerCapture(e.pointerId);
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pointers.size === 1) {
-        moved = false; multi = false; scrubbing = false; cand = null;
-        downPt = { x: e.clientX, y: e.clientY };
-        downNode = e.target.closest("[data-lr-node]");
-      }
-      if (pointers.size === 2) {
-        multi = true;
-        const [a, b] = [...pointers.values()];
-        lastDist = Math.hypot(a.x - b.x, a.y - b.y);
-      }
-    });
-    canvas.addEventListener("pointermove", (e) => {
-      if (!pointers.has(e.pointerId)) return;
-      const prev = pointers.get(e.pointerId);
-      const cur = { x: e.clientX, y: e.clientY };
-      pointers.set(e.pointerId, cur);
-      if (pointers.size === 1) {
-        const dx = cur.x - prev.x, dy = cur.y - prev.y;
-        if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-        if (moved && lrCam.s <= lrCam.fit + 0.01 && downPt && Math.hypot(cur.x - downPt.x, cur.y - downPt.y) > 14) {
-          // 按住滑动：名签跟随离手指最近的族人，松手即选定，便于在密集的同辈里挑准
-          scrubbing = true;
-          cand = nearestMark(cur.x, cur.y) || cand;
-          showCand(cand);
-        }
-        if (moved && lrCam.s > lrCam.fit + 0.01) {
-          lrCam.tx += dx;
-          lrCam.ty += dy;
-          clamp();
-          apply();
-        }
-      } else if (pointers.size === 2) {
-        moved = true;
-        const [a, b] = [...pointers.values()];
-        const d = Math.hypot(a.x - b.x, a.y - b.y);
-        const r = canvas.getBoundingClientRect();
-        if (lastDist) zoomAt(d / lastDist, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
-        lastDist = d;
-      }
-    });
-    canvas.addEventListener("pointerup", (e) => {
-      if (!pointers.has(e.pointerId)) return;
-      pointers.delete(e.pointerId);
-      if (pointers.size > 0) return;
-      clearCand();
-      if (multi) return;
-      const travel = downPt ? Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y) : 0;
-      if (moved && lrCam.s > lrCam.fit + 0.01 && !scrubbing) return; // 放大后的拖动是平移
-      if (scrubbing) {
-        if (cand) { state.ttSelected = cand; render(); }
-        return;
-      }
-      // 轻点：即使手指略有抖动（未到拖动阈值）也算点选
-      if (moved && travel > 14) return;
-      // 相邻记号的透明点击区会互相重叠，压在谁上面不一定是最近的谁；
-      // 一律按离落点最近的族人判定，避免点在下缘时误选到下一位。
-      const id = nearestMark(e.clientX, e.clientY);
-      if (id) {
-        if (state.ttSelected === id) lrOpenClose(id);
-        else { state.ttSelected = id; render(); }
-      } else if (state.ttSelected) {
-        state.ttSelected = null;
-        render();
-      }
-    });
-    canvas.addEventListener("pointercancel", (e) => pointers.delete(e.pointerId));
-    canvas.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      if (e.ctrlKey) {
-        const r = canvas.getBoundingClientRect();
-        zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top);
-      } else if (lrCam.s > lrCam.fit + 0.01) {
-        lrCam.ty -= e.deltaY;
-        clamp();
+    // Use advanced camera for continuous pan/zoom with bounds
+    const camCtrl = createAdvancedCamera({
+      stage: canvas,
+      softPad: 36,
+      contentW: () => sw,
+      contentH: () => sh,
+      minScale: () => Math.max(0.92, fit * 0.96),
+      maxScale: () => 1.8,
+      s: lrCam.s,
+      tx: lrCam.tx,
+      ty: lrCam.ty,
+      applyTransform: (cam) => {
+        lrCam.s = cam.s; lrCam.tx = cam.tx; lrCam.ty = cam.ty;
         apply();
+      },
+    });
+    // sync initial
+    camCtrl.setScale(lrCam.s, lrCam.tx, lrCam.ty);
+
+    // Resting view: do not let the canvas edge cut a plaque or a branch title in half.
+    const snapPhoneEdges = () => {
+      // Resting view: the canvas top/bottom must fall in a gap, never through a name plaque
+      // or a branch (房名) bar. Branch bars are measured by their full rounded rect, not the
+      // label text inside, and a bar/plaque flush with the edge counts as cut.
+      // A partly visible item at the bottom is pushed fully below the edge (stop in the gap
+      // above it); at the top it is pushed fully above. Scale is never changed.
+      const EDGE = 0.75;
+      const GAP = 3;
+      const clip = () => {
+        const r = canvas.getBoundingClientRect();
+        const top = r.top + canvas.clientTop;
+        return { top, bottom: top + canvas.clientHeight };
+      };
+      const boxes = () => {
+        const els = [...inner.querySelectorAll("[data-pb-node], .pb-genlabel")];
+        inner.querySelectorAll(".pb-chip").forEach((t) => {
+          const prev = t.previousElementSibling;
+          els.push(prev && prev.tagName && prev.tagName.toLowerCase() === "rect" ? prev : t);
+        });
+        return els.map((el) => el.getBoundingClientRect()).filter((b) => b.height >= 2);
+      };
+      const state0 = () => {
+        const c = clip();
+        const bs = boxes();
+        // strokes extend ~1px past the box, so an item starting just below the edge still shows a sliver
+        const botCut = bs.filter((b) => b.top < c.bottom + 1.5 && b.bottom > c.bottom - EDGE);
+        const topCut = bs.filter((b) => b.bottom > c.top + 0.5 && b.top < c.top + EDGE);
+        return { c, bs, botCut, topCut, bad: botCut.length + topCut.length };
+      };
+      const setTy = (ty) => { lrCam.ty = ty; camCtrl.setScale(lrCam.s, lrCam.tx, lrCam.ty); };
+      // 1) Bottom edge: rest where the bottom edge falls in a gap (nearest such offset).
+      //    On some phone heights no offset clears both edges at once, so the top edge is
+      //    handled in step 2 by clipping instead of moving.
+      const st = state0();
+      if (st.botCut.length) {
+        const base = lrCam.ty;
+        let best = null;
+        for (let d = 1; d <= 260 && best == null; d++) {
+          for (const dy of [-d, d]) {
+            setTy(base + dy);
+            const moved = lrCam.ty - base;
+            const bad = state0().botCut.length;
+            setTy(base);
+            if (Math.abs(moved - dy) > 0.6) continue; // clamped away
+            if (!bad) { best = dy; break; }
+          }
+        }
+        if (best != null) setTy(base + best);
       }
-    }, { passive: false });
+      // 2) Top edge: if a plaque / branch bar / generation label is cut by the top edge,
+      //    clip the canvas just below that item, so the view starts in the gap under it.
+      //    The item stays whole and is reached by scrolling back up.
+      applyTopClip();
+    };
+    const edgeItems = () => {
+      const els = [...inner.querySelectorAll("[data-pb-node], .pb-genlabel")];
+      inner.querySelectorAll(".pb-chip").forEach((t) => {
+        const prev = t.previousElementSibling;
+        els.push(prev && prev.tagName && prev.tagName.toLowerCase() === "rect" ? prev : t);
+      });
+      return els;
+    };
+    const applyTopClip = () => {
+      canvas.style.clipPath = "";
+      const r = canvas.getBoundingClientRect();
+      const top = r.top + canvas.clientTop;
+      let cutBottom = 0;
+      edgeItems().forEach((el) => {
+        if (el.style.visibility === "hidden") return;
+        const b = el.getBoundingClientRect();
+        if (b.height < 2) return;
+        if (b.bottom > top - 1.5 && b.top < top + 0.75) cutBottom = Math.max(cutBottom, b.bottom);
+      });
+      if (cutBottom) {
+        const inset = Math.max(0, cutBottom - r.top + 3);
+        canvas.style.clipPath = "inset(" + inset.toFixed(1) + "px 0 0 0)";
+        canvas.dataset.topClip = inset.toFixed(1);
+      } else {
+        canvas.dataset.topClip = "0";
+      }
+    };
+    const clearTopClip = () => { canvas.style.clipPath = ""; };
+    canvas.addEventListener("pointerdown", clearTopClip);
+    canvas.addEventListener("wheel", clearTopClip, { passive: true });
+    const scheduleSnap = () => { setTimeout(snapPhoneEdges, 120); setTimeout(snapPhoneEdges, 700); setTimeout(snapPhoneEdges, 1400); setTimeout(snapPhoneEdges, 2200); };
+    canvas.addEventListener("pointerup", scheduleSnap);
+    canvas.addEventListener("pointercancel", scheduleSnap);
+    requestAnimationFrame(() => requestAnimationFrame(snapPhoneEdges));
+
+    inner.querySelectorAll("[data-pb-node]").forEach((g) => {
+      g.style.cursor = "pointer";
+      g.addEventListener("click", (e) => {
+        if (camCtrl.wasMoved()) { e.stopPropagation(); return; }
+        e.stopPropagation();
+        const id = g.dataset.pbNode;
+        if (state.ttSelected === id) {
+          // second tap keeps selection; use 近看 button for close view
+          state.selectedId = id;
+        } else {
+          state.ttSelected = id;
+          state.selectedId = id;
+        }
+        render();
+      });
+    });
 
     const sx = document.getElementById("lr-strip-close");
     if (sx) sx.onclick = (e) => { e.stopPropagation(); state.ttSelected = null; render(); };
@@ -5230,13 +5632,19 @@ button { cursor: pointer; background: none; border: none; }
     expand(centerId, 1);
     if (depth >= 2) {
       const ring1Ids = [...nodeMap.values()].filter((n) => n.ring === 1).map((n) => n.id);
-      for (const nid of ring1Ids.slice(0, 12)) {
+      for (const nid of ring1Ids) {
         expand(nid, 2);
       }
     }
+    if (depth >= 3) {
+      const ring2Ids = [...nodeMap.values()].filter((n) => n.ring === 2).map((n) => n.id);
+      for (const nid of ring2Ids.slice(0, 12)) {
+        expand(nid, 3);
+      }
+    }
 
-    // Cap nodes for visual clarity
-    const nodes = [...nodeMap.values()].slice(0, 56);
+    const cap = depth >= 3 ? 42 : depth >= 2 ? 36 : 16;
+    const nodes = [...nodeMap.values()].slice(0, cap);
     const allowed = new Set(nodes.map((n) => n.id));
     const filteredEdges = edges.filter((e) => allowed.has(e.from) && allowed.has(e.to));
 
@@ -5249,33 +5657,126 @@ button { cursor: pointer; background: none; border: none; }
 
     const rect = svgEl.getBoundingClientRect();
     const W = rect.width || (isPhone ? 372 : 820);
-    const H = rect.height || (isPhone ? 340 : 620);
+    const H = rect.height || (isPhone ? 420 : 620);
     const cx = W / 2;
     const cy = H / 2;
 
     const { nodes, edges } = buildNeighborhood(centerId, state.graphDepth);
-    const r1 = isPhone ? 105 : 168;
-    const r2 = isPhone ? 168 : 272;
+    const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n]));
 
-    const ring1 = nodes.filter((n) => n.ring === 1);
+    // ---- Structured seed layout (not random): parents top, spouses sides, children bottom ----
+    const parents = nodes.filter((n) => n.ring === 1 && /父|母|抚/.test(n.relLabel || ""));
+    const spouses = nodes.filter((n) => n.ring === 1 && /娶|配|继|侧|妻|夫/.test(n.relLabel || ""));
+    const children = nodes.filter((n) => n.ring === 1 && /子女|抚嗣|生/.test(n.relLabel || ""));
+    const siblings = nodes.filter((n) => n.ring === 1 && /同胞/.test(n.relLabel || ""));
+    const used = new Set([centerId, ...parents, ...spouses, ...children, ...siblings].map((n) => (typeof n === "string" ? n : n.id)));
+    const otherR1 = nodes.filter((n) => n.ring === 1 && !used.has(n.id));
     const ring2 = nodes.filter((n) => n.ring === 2);
+
+    const placeArc = (arr, a0, a1, radius) => {
+      const n = arr.length;
+      if (!n) return;
+      arr.forEach((node, i) => {
+        const t = n === 1 ? 0.5 : i / (n - 1);
+        const a = a0 + (a1 - a0) * t;
+        node.x = cx + Math.cos(a) * radius;
+        node.y = cy + Math.sin(a) * radius;
+        node.vx = 0; node.vy = 0;
+        node._baseA = a;
+        node._baseR = radius;
+      });
+    };
 
     nodes.forEach((n) => {
       if (n.ring === 0) {
-        n.x = cx;
-        n.y = cy;
-        n.vx = 0; n.vy = 0;
-      } else {
-        const angle = Math.random() * Math.PI * 2;
-        const rad = (n.ring === 1 ? (isPhone ? 70 : 110) : (isPhone ? 120 : 190)) + Math.random() * (isPhone ? 40 : 70);
-        n.x = cx + Math.cos(angle) * rad;
-        n.y = cy + Math.sin(angle) * rad;
-        n.vx = (Math.random() - 0.5) * 2;
-        n.vy = (Math.random() - 0.5) * 2;
+        n.x = cx; n.y = cy; n.vx = 0; n.vy = 0; n._baseA = 0; n._baseR = 0;
       }
     });
 
-        const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    // Spread seed to canvas proportions — Obsidian open feel, not a center clump.
+    const R1 = Math.min(W, H) * (isPhone ? 0.30 : 0.32);
+    const R1b = Math.min(W, H) * (isPhone ? 0.36 : 0.38);
+    // Narrower arcs so the net is taller than wide when the stage is near-square.
+    placeArc(parents, -Math.PI * 0.72, -Math.PI * 0.28, R1 * 1.05);
+    // Phone: keep spouse inside safe inset (avoid 何氏 clipped at right/top).
+    if (isPhone) {
+      placeArc(spouses, -Math.PI * 0.55, -Math.PI * 0.35, R1 * 0.78);
+    } else {
+      placeArc(spouses, -Math.PI * 0.10, Math.PI * 0.10, R1 * 0.88);
+    }
+    if (spouses.length > 2) {
+      spouses.forEach((node, i) => {
+        const left = i % 2 === 1;
+        const k = Math.floor(i / 2);
+        const a = left ? Math.PI - 0.16 - k * 0.2 : 0.16 + k * 0.2;
+        node.x = cx + Math.cos(a) * (R1 * (isPhone ? 0.72 : 0.9));
+        node.y = cy + Math.sin(a) * (R1 * (isPhone ? 0.55 : 0.42));
+        node._baseA = a; node._baseR = R1 * (isPhone ? 0.72 : 0.9);
+      });
+    }
+    placeArc(children, Math.PI * 0.28, Math.PI * 0.72, R1b);
+    placeArc(siblings, Math.PI * 0.92, Math.PI * 1.08, R1 * 1.2);
+    placeArc(otherR1, -Math.PI * 0.95, -Math.PI * 0.82, R1);
+
+    // Aspect-match: stretch seed bbox to canvas aspect so fitAll fills BOTH axes.
+    {
+      const xs0 = nodes.map((n) => n.x);
+      const ys0 = nodes.map((n) => n.y);
+      let minX0 = Math.min(...xs0), maxX0 = Math.max(...xs0);
+      let minY0 = Math.min(...ys0), maxY0 = Math.max(...ys0);
+      let bw0 = Math.max(60, maxX0 - minX0);
+      let bh0 = Math.max(60, maxY0 - minY0);
+      const midX0 = (minX0 + maxX0) / 2;
+      const midY0 = (minY0 + maxY0) / 2;
+      const targetAspect = W / Math.max(1, H);
+      const curAspect = bw0 / bh0;
+      if (curAspect > targetAspect * 1.02) {
+        const kY = curAspect / targetAspect;
+        nodes.forEach((n) => {
+          if (n.ring === 0) return;
+          n.y = midY0 + (n.y - midY0) * kY;
+        });
+      } else if (curAspect < targetAspect * 0.92) {
+        const kX = targetAspect / curAspect;
+        nodes.forEach((n) => {
+          if (n.ring === 0) return;
+          n.x = midX0 + (n.x - midX0) * kX;
+        });
+      }
+      // Mild vertical breath so the open view is not a flat clump — capped at 1.35×.
+      {
+        const ys = nodes.map((n) => n.y);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+        const span = Math.max(40, maxY - minY);
+        const want = Math.min(H * 0.62, span * 1.35);
+        if (span < want) {
+          const mid = (minY + maxY) / 2;
+          const k = want / span;
+          nodes.forEach((n) => {
+            if (n.ring === 0) return;
+            n.y = mid + (n.y - mid) * k;
+          });
+        }
+      }
+      nodes.forEach((n) => {
+        if (n.ring === 0) { n.x = cx; n.y = cy; n._baseR = 0; n._baseA = 0; return; }
+        n._baseR = Math.hypot(n.x - cx, n.y - cy);
+        n._baseA = Math.atan2(n.y - cy, n.x - cx);
+      });
+    }
+
+    // Ring-2: orbit near their connecting ring-1 person
+    ring2.forEach((n, i) => {
+      const link = edges.find((e) => (e.from === n.id || e.to === n.id) && (nodeById[e.from]?.ring === 1 || nodeById[e.to]?.ring === 1));
+      let anchor = null;
+      if (link) anchor = nodeById[link.from]?.ring === 1 ? nodeById[link.from] : nodeById[link.to];
+      const a = anchor ? (anchor._baseA || 0) + (i % 5 - 2) * 0.16 : (i / Math.max(1, ring2.length)) * Math.PI * 2;
+      const r = (anchor ? (anchor._baseR || R1) : R1) + Math.min(W, H) * (isPhone ? 0.10 : 0.12);
+      n.x = cx + Math.cos(a) * r;
+      n.y = cy + Math.sin(a) * r;
+      n.vx = 0; n.vy = 0;
+      n._baseA = a; n._baseR = r;
+    });
 
     const edgeColor = (type) => {
       if (type === "spouse") return "#D9534F";
@@ -5299,7 +5800,6 @@ button { cursor: pointer; background: none; border: none; }
     `;
 
     const camLayer = svgEl.querySelector(".cam-layer");
-    // SURAN_GRAPH_HARDEN
     svgEl.style.userSelect = "none";
     svgEl.style.webkitUserSelect = "none";
     svgEl.style.touchAction = "none";
@@ -5307,7 +5807,7 @@ button { cursor: pointer; background: none; border: none; }
     svgEl.addEventListener("selectstart", (e) => e.preventDefault());
     svgEl.addEventListener("dragstart", (e) => e.preventDefault());
 
-    const graphCam = { tx: 0, ty: 0, s: 1 };
+    const graphCam = { tx: 0, ty: 0, s: 1, fitS: 1 };
     const svgPx = () => {
       const b = svgEl.getBoundingClientRect();
       const bw = Math.max(1, b.width), bh = Math.max(1, b.height);
@@ -5316,31 +5816,124 @@ button { cursor: pointer; background: none; border: none; }
     const applyCam = () => {
       camLayer.setAttribute("transform", "translate(" + graphCam.tx.toFixed(1) + " " + graphCam.ty.toFixed(1) + ") scale(" + graphCam.s.toFixed(4) + ")");
     };
-    // Keep layout center (focus person) inside the visible SVG — never allow an empty canvas.
-    const softClampGraph = (hard) => {
-      const marginX = W * 0.22;
-      const marginY = H * 0.22;
-      const minTx = marginX - cx * graphCam.s;
-      const maxTx = (W - marginX) - cx * graphCam.s;
-      const minTy = marginY - cy * graphCam.s;
-      const maxTy = (H - marginY) - cy * graphCam.s;
-      // Always hard-limit absolute overshoot so inertia cannot fling the graph off-canvas.
-      const slack = Math.min(W, H) * 0.08;
-      const hardMinTx = minTx - slack, hardMaxTx = maxTx + slack;
-      const hardMinTy = minTy - slack, hardMaxTy = maxTy + slack;
-      graphCam.tx = Math.min(hardMaxTx, Math.max(hardMinTx, graphCam.tx));
-      graphCam.ty = Math.min(hardMaxTy, Math.max(hardMinTy, graphCam.ty));
-      if (hard) {
-        graphCam.tx = Math.min(maxTx, Math.max(minTx, graphCam.tx));
-        graphCam.ty = Math.min(maxTy, Math.max(minTy, graphCam.ty));
-        panVx = 0; panVy = 0;
-      } else {
-        if (graphCam.tx < minTx) { graphCam.tx += (minTx - graphCam.tx) * 0.35; panVx *= 0.4; }
-        else if (graphCam.tx > maxTx) { graphCam.tx += (maxTx - graphCam.tx) * 0.35; panVx *= 0.4; }
-        if (graphCam.ty < minTy) { graphCam.ty += (minTy - graphCam.ty) * 0.35; panVy *= 0.4; }
-        else if (graphCam.ty > maxTy) { graphCam.ty += (maxTy - graphCam.ty) * 0.35; panVy *= 0.4; }
+
+    // Force content bbox aspect toward the canvas so uniform scale fills BOTH axes.
+    const reshapeToCanvasAspect = () => {
+      const pts = nodes.filter((n) => n.ring !== 0);
+      if (pts.length < 2) return;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      pts.forEach((n) => {
+        minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+        minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+      });
+      const bw = Math.max(40, maxX - minX);
+      const bh = Math.max(40, maxY - minY);
+      const midX = (minX + maxX) / 2;
+      const midY = (minY + maxY) / 2;
+      // Mild aspect nudge only — do NOT stretch into sparse pin-dots.
+      const target = (W * 0.88) / (H * 0.72);
+      const cur = bw / bh;
+      if (cur > target * 1.03) {
+        const kY = cur / target;
+        pts.forEach((n) => {
+          n.y = midY + (n.y - midY) * kY;
+          n._baseR = Math.hypot(n.x - cx, n.y - cy);
+          n._baseA = Math.atan2(n.y - cy, n.x - cx);
+        });
+      } else if (cur < target * 0.9) {
+        const kX = target / cur;
+        pts.forEach((n) => {
+          n.x = midX + (n.x - midX) * kX;
+          n._baseR = Math.hypot(n.x - cx, n.y - cy);
+          n._baseA = Math.atan2(n.y - cy, n.x - cx);
+        });
       }
     };
+
+    // Fit all nodes (+ label room) into view with padding — keeps focus + relations on screen.
+    const fitAllNodes = (padRatio) => {
+      // Skip aggressive aspect stretch — it forces tiny pin-dot opens.
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      nodes.forEach((n) => {
+        const labelW = (n.person.name.length + 2) * (isPhone ? 8 : 9.5);
+        const labelH = 32;
+        // label placed radially outward
+        const dx = n.x - cx, dy = n.y - cy;
+        const ang = Math.atan2(dy, dx);
+        const ox = Math.cos(ang) * 20;
+        const oy = Math.sin(ang) * 20;
+        minX = Math.min(minX, n.x - 14, n.x + ox - labelW * 0.55);
+        maxX = Math.max(maxX, n.x + 14, n.x + ox + labelW * 0.55);
+        minY = Math.min(minY, n.y - 14, n.y + oy - labelH * 0.7);
+        maxY = Math.max(maxY, n.y + 14, n.y + oy + labelH * 0.7);
+      });
+      if (!isFinite(minX)) return;
+      const bw = Math.max(80, maxX - minX);
+      const bh = Math.max(80, maxY - minY);
+      const pad = Math.min(W, H) * (padRatio != null ? padRatio : 0.06);
+      const s = Math.min((W - pad * 2) / bw, (H - pad * 2) / bh, isPhone ? 1.8 : 2.2);
+      const midX = (minX + maxX) / 2;
+      const midY = (minY + maxY) / 2;
+      // Phone: keep names readable — never open at pin-dot scale after a force blow-up.
+      const floor = isPhone ? 0.95 : 0.7;
+      graphCam.s = Math.max(floor, Math.min(2.8, s));
+      graphCam.fitS = graphCam.s;
+      graphCam.tx = W / 2 - midX * graphCam.s;
+      graphCam.ty = H / 2 - midY * graphCam.s;
+      applyCam();
+    };
+
+    // Soft clamp: keep the *content bbox center* near view; never allow empty canvas.
+    const softClampGraph = (hard) => {
+      // Keep ALL nodes + labels inside the padded viewport. If zoom makes the
+      // group larger than the view, shrink toward fitS so nobody stays cropped.
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      nodes.forEach((n) => {
+        const lw = (n._labelW || 48) * 0.55;
+        const lh = (n._labelH || 22) * 0.6;
+        const lx = n.x + (n._lox || 0);
+        const ly = n.y + (n._loy || 0);
+        minX = Math.min(minX, n.x - 14, lx - lw);
+        maxX = Math.max(maxX, n.x + 14, lx + lw);
+        minY = Math.min(minY, n.y - 14, ly - lh);
+        maxY = Math.max(maxY, n.y + 14, ly + lh);
+      });
+      if (!isFinite(minX)) { minX = maxX = cx; minY = maxY = cy; }
+      const mX = hard ? 28 : 18;
+      const mY = hard ? 32 : 22;
+      const bw = Math.max(40, maxX - minX);
+      const bh = Math.max(40, maxY - minY);
+      const needS = Math.min((W - mX * 2) / bw, (H - mY * 2) / bh);
+      if (hard && graphCam.s > needS + 0.001) {
+        const midX = (minX + maxX) / 2, midY = (minY + maxY) / 2;
+        const floor = isPhone ? 0.9 : 0.55;
+        const nextS = Math.max(floor, needS);
+        graphCam.tx = W / 2 - midX * nextS;
+        graphCam.ty = H / 2 - midY * nextS;
+        graphCam.s = nextS;
+        panVx = 0; panVy = 0;
+        return;
+      }
+      const s = graphCam.s;
+      let dtx = 0, dty = 0;
+      const left = minX * s + graphCam.tx;
+      const right = maxX * s + graphCam.tx;
+      const top = minY * s + graphCam.ty;
+      const bottom = maxY * s + graphCam.ty;
+      if (right - left <= W - mX * 2) dtx = W / 2 - (left + right) / 2;
+      else {
+        if (left > mX) dtx += mX - left;
+        if (right < W - mX) dtx += (W - mX) - right;
+      }
+      if (bottom - top <= H - mY * 2) dty = H / 2 - (top + bottom) / 2;
+      else {
+        if (top > mY) dty += mY - top;
+        if (bottom < H - mY) dty += (H - mY) - bottom;
+      }
+      if (hard) { graphCam.tx += dtx; graphCam.ty += dty; panVx = 0; panVy = 0; }
+      else { graphCam.tx += dtx * 0.65; graphCam.ty += dty * 0.65; if (dtx || dty) { panVx *= 0.35; panVy *= 0.35; } }
+    };
+
     const edgesLayer = svgEl.querySelector(".edges-layer");
     const nodesLayer = svgEl.querySelector(".nodes-layer");
 
@@ -5349,10 +5942,8 @@ button { cursor: pointer; background: none; border: none; }
       path.setAttribute("fill", "none");
       path.setAttribute("stroke", edgeColor(e.type));
       path.setAttribute("stroke-width", e.type === "spouse" ? "1.6" : "1.25");
-      path.setAttribute("stroke-opacity", "0.52");
-      if (e.type === "adopt" || e.type === "sibling") {
-        path.setAttribute("stroke-dasharray", "4 4");
-      }
+      path.setAttribute("stroke-opacity", "0.55");
+      if (e.type === "adopt" || e.type === "sibling") path.setAttribute("stroke-dasharray", "4 4");
       edgesLayer.appendChild(path);
       return { e, path };
     });
@@ -5364,14 +5955,11 @@ button { cursor: pointer; background: none; border: none; }
     const nodeEls = nodes.map((n) => {
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
       g.style.cursor = "pointer";
-
-      const radius = n.ring === 0 ? (isPhone ? 6.5 : 8) : n.ring === 1 ? (isPhone ? 4.2 : 5) : (isPhone ? 3.4 : 4);
-      const strokeCol =
-        n.ring === 0 ? "#D5B06C" : n.person.kind === "inlaw" ? "#D9534F" : "rgba(245,240,230,0.45)";
+      const radius = n.ring === 0 ? (isPhone ? 11 : 14) : n.ring === 1 ? (isPhone ? 7.5 : 9.5) : (isPhone ? 6 : 7.5);
 
       if (n.ring === 0) {
         const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        halo.setAttribute("r", String(radius + 5));
+        halo.setAttribute("r", String(radius + 6));
         halo.setAttribute("fill", "rgba(213,176,108,0.16)");
         halo.setAttribute("stroke", "none");
         g.appendChild(halo);
@@ -5385,48 +5973,45 @@ button { cursor: pointer; background: none; border: none; }
       if (n.ring === 0) circle.setAttribute("filter", "url(#glow-gold)");
       g.appendChild(circle);
 
-      const labelX = radius + 7;
+      // Label group — position updated each tick to sit radially outward, with collision nudge
+      const lg = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      lg.setAttribute("class", "node-label");
+      lg.style.pointerEvents = "none";
+      lg.style.userSelect = "none";
+
       if (n.relLabel && n.ring !== 0) {
         const rel = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        rel.setAttribute("x", String(labelX));
-        rel.setAttribute("y", "-10");
-        rel.setAttribute("text-anchor", "start");
-        rel.setAttribute("fill", n.person.kind === "inlaw" ? "#E58B88" : "rgba(213,176,108,0.8)");
-        rel.setAttribute("font-size", "9");
+        rel.setAttribute("text-anchor", "middle");
+        rel.setAttribute("y", "-11");
+        rel.setAttribute("fill", n.person.kind === "inlaw" ? "#E58B88" : "rgba(213,176,108,0.85)");
+        rel.setAttribute("font-size", isPhone ? "8.5" : "9.5");
         rel.setAttribute("font-family", "PingFang SC, sans-serif");
         rel.textContent = n.relLabel.slice(0, 3);
-        rel.style.pointerEvents = "none";
-        rel.style.userSelect = "none";
-        g.appendChild(rel);
+        lg.appendChild(rel);
       }
       const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      text.setAttribute("x", String(labelX));
-      text.setAttribute("y", "0.35em");
-      text.setAttribute("text-anchor", "start");
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("y", n.relLabel && n.ring !== 0 ? "4" : "0.35em");
       text.setAttribute("fill", n.ring === 0 ? "#F5E6C8" : "#E8E0D2");
-      text.setAttribute("font-size", n.ring === 0 ? (isPhone ? "13" : "14") : (isPhone ? "11" : "12"));
+      text.setAttribute("font-size", n.ring === 0 ? (isPhone ? "18" : "20") : (isPhone ? "15.5" : "17"));
       text.setAttribute("font-weight", n.ring === 0 ? "600" : "500");
       text.setAttribute("font-family", "PingFang SC, Noto Sans CJK SC, sans-serif");
       text.textContent = n.person.name;
-      text.style.userSelect = "none";
-      text.style.webkitUserSelect = "none";
-      text.style.pointerEvents = "none";
-      g.appendChild(text);
-      // Invisible larger hit target so grabbing name or dot both drag the node
+      lg.appendChild(text);
+      g.appendChild(lg);
+      n._lg = lg;
+      n._labelW = (n.person.name.length + (n.relLabel ? 1 : 0)) * (isPhone ? 9.5 : 11.2);
+      n._labelH = n.relLabel && n.ring !== 0 ? 28 : 16;
+      n._lox = 0; n._loy = 0;
+
       const hit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      hit.setAttribute("r", String(Math.max(18, radius + 14)));
+      hit.setAttribute("r", String(Math.max(20, radius + 16)));
       hit.setAttribute("fill", "transparent");
       hit.style.pointerEvents = "all";
       g.insertBefore(hit, g.firstChild);
 
-      g.addEventListener("mouseenter", () => {
-        hoveredId = n.id;
-        updateHighlight();
-      });
-      g.addEventListener("mouseleave", () => {
-        hoveredId = null;
-        updateHighlight();
-      });
+      g.addEventListener("mouseenter", () => { hoveredId = n.id; updateHighlight(); });
+      g.addEventListener("mouseleave", () => { hoveredId = null; updateHighlight(); });
       g.addEventListener("pointerdown", (ev) => {
         ev.stopPropagation();
         ev.preventDefault();
@@ -5439,12 +6024,10 @@ button { cursor: pointer; background: none; border: none; }
         ev.stopPropagation();
         if (dragMoved) return;
         if (n.id === state.selectedId) {
-          // Clicking the focused person in wiki opens their attribute page
           state.view = "attr";
           state.editing = false;
           render();
         } else {
-          // Clicking a related person inside wiki either refocuses or opens attribute page
           state.selectedId = n.id;
           render();
         }
@@ -5469,7 +6052,7 @@ button { cursor: pointer; background: none; border: none; }
       softClampGraph(false);
       applyCam();
       if (Math.hypot(panVx, panVy) > 0.15) panInertia = requestAnimationFrame(tickPanInertia);
-      else { softClampGraph(true); applyCam(); panInertia = null; }
+      else { resolveLabelOffsets(); softClampGraph(true); applyCam(); panInertia = null; }
     };
     svgEl.addEventListener("pointerdown", (ev) => {
       if (ev.target.closest && ev.target.closest(".nodes-layer g")) return;
@@ -5491,7 +6074,6 @@ button { cursor: pointer; background: none; border: none; }
         dragNode.y = y;
         dragNode.vx = 0;
         dragNode.vy = 0;
-        // Pull connected neighbors along (Obsidian wobble)
         const dx = dragNode.x - px, dy = dragNode.y - py;
         edges.forEach((e) => {
           let other = null;
@@ -5523,13 +6105,10 @@ button { cursor: pointer; background: none; border: none; }
       const wasDragging = !!dragNode;
       panning = false; panLast = null; dragNode = null;
       svgEl.style.cursor = "grab";
-      // Reset on next tick so the click generated after a drag still sees dragMoved,
-      // but a later genuine click can open that person's wiki.
       if (wasDragging) setTimeout(() => { dragMoved = false; }, 0);
       else dragMoved = false;
       if (!wasDragging && Math.hypot(panVx, panVy) > 0.4) panInertia = requestAnimationFrame(tickPanInertia);
-      else if (!wasDragging) { softClampGraph(true); applyCam(); }
-      if (!wasDragging) setTimeout(() => { stopPanInertia(); softClampGraph(true); applyCam(); }, 200);
+      else if (!wasDragging) { resolveLabelOffsets(); softClampGraph(true); applyCam(); }
     };
     svgEl.addEventListener("pointerup", endPan);
     svgEl.addEventListener("pointercancel", endPan);
@@ -5542,11 +6121,14 @@ button { cursor: pointer; background: none; border: none; }
       if (ev.deltaMode === 1) dy *= 16;
       if (ev.deltaMode === 2) dy *= b.height;
       const factor = Math.exp(-dy * 0.0018);
-      const ns = Math.max(0.35, Math.min(4.5, graphCam.s * factor));
+      const hi = Math.max(graphCam.fitS || 1, 0.8) * 1.25;
+      const lo = Math.max(0.45, (graphCam.fitS || 1) * 0.7);
+      const ns = Math.max(lo, Math.min(hi, graphCam.s * factor));
       const k = ns / graphCam.s;
       graphCam.tx = mx - (mx - graphCam.tx) * k;
       graphCam.ty = my - (my - graphCam.ty) * k;
       graphCam.s = ns;
+      resolveLabelOffsets();
       softClampGraph(true);
       applyCam();
     }, { passive: false });
@@ -5571,8 +6153,177 @@ button { cursor: pointer; background: none; border: none; }
       });
     }
 
-    // Obsidian-style force layout: charge + link springs; drag wobbles neighbors
+    // Phone: choose each label's slot (below / above / sides / diagonals) so names
+    // do not sit on other names, relation words, or node dots. Screen-space boxes.
+    function placePhoneLabels() {
+      const s = graphCam.s || 1, tx = graphCam.tx || 0, ty = graphCam.ty || 0;
+      const rad = (n) => (n.ring === 0 ? 11 : n.ring === 1 ? 7.5 : 6);
+      const size = (n) => {
+        const w = Math.max(n.person.name.length, (n.relLabel && n.ring !== 0) ? n.relLabel.slice(0, 3).length * 0.62 : 0) * (n.ring === 0 ? 18 : 15.5) + 6;
+        const h = (n.relLabel && n.ring !== 0) ? 30 : 20;
+        return { w, h };
+      };
+      const dots = nodes.map((n) => ({ x: n.x * s + tx, y: n.y * s + ty, r: rad(n) + 3 }));
+      const placed = [];
+      const order = nodes.slice().sort((a, b) => a.ring - b.ring);
+      const hit = (A, B) => A.x0 < B.x1 && A.x1 > B.x0 && A.y0 < B.y1 && A.y1 > B.y0;
+      order.forEach((n) => {
+        const { w, h } = size(n);
+        const nx = n.x * s + tx, ny = n.y * s + ty;
+        const R = rad(n);
+        const gap = 5;
+        const cands = [];
+        const add = (dx, dy, pri) => cands.push({ dx, dy, pri });
+        const below = R + gap + h / 2 - (n.relLabel && n.ring !== 0 ? 8 : 0);
+        const above = -(R + gap + h / 2 + (n.relLabel && n.ring !== 0 ? 0 : 0));
+        [0, 1, 2].forEach((k) => {
+          const extra = k * 14;
+          add(0, below + extra, k * 2);
+          add(0, above - extra, k * 2 + 0.5);
+          add(R + gap + w / 2 + extra * 0.6, 2, 1 + k * 2);
+          add(-(R + gap + w / 2 + extra * 0.6), 2, 1.2 + k * 2);
+          add((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5, below * 0.85 + extra * 0.5, 1.5 + k * 2);
+          add(-((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5), below * 0.85 + extra * 0.5, 1.6 + k * 2);
+          add((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5, above * 0.85 - extra * 0.5, 1.7 + k * 2);
+          add(-((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5), above * 0.85 - extra * 0.5, 1.8 + k * 2);
+        });
+        if (n.ring === 0) { cands.length = 0; add(0, -22, 0); add(0, 26, 1); add(30, -18, 2); add(-30, -18, 2); }
+        let best = null;
+        cands.forEach((c) => {
+          const cxL = nx + c.dx, cyL = ny + c.dy - (n.relLabel && n.ring !== 0 ? 0 : 0);
+          const box = { x0: cxL - w / 2, x1: cxL + w / 2, y0: cyL - h / 2, y1: cyL + h / 2 };
+          let cost = c.pri;
+          placed.forEach((b) => { if (hit(box, b)) cost += 100; });
+          dots.forEach((d) => {
+            const qx = Math.max(box.x0, Math.min(d.x, box.x1)), qy = Math.max(box.y0, Math.min(d.y, box.y1));
+            if (Math.hypot(qx - d.x, qy - d.y) < d.r) cost += 40;
+          });
+          const vx0 = 0, vx1 = W, vy0 = 0, vy1 = H;
+          if (box.x0 < vx0 + 6 || box.x1 > vx1 - 6 || box.y0 < vy0 + 6 || box.y1 > vy1 - 6) cost += 400;
+          if (!best || cost < best.cost) best = { c, box, cost };
+        });
+        placed.push(best.box);
+        n._lox = best.c.dx / s;
+        n._loy = best.c.dy / s;
+      });
+    }
+
+    function resolveLabelOffsets() {
+      // Phone: park label just below/above the node (not along the spoke = edge).
+      // Desktop: short radial lift. Then separate overlaps and clamp on-screen.
+      nodes.forEach((n) => {
+        if (n.ring === 0) {
+          n._lox = 0; n._loy = -(isPhone ? 22 : 26);
+        } else if (isPhone) {
+          const preferBelow = n.y < H * 0.70;
+          n._lox = (n.x >= cx ? 1 : -1) * Math.min(10, n._labelW * 0.12);
+          n._loy = preferBelow ? (12 + Math.min(10, n._labelH * 0.35)) : -(12 + Math.min(10, n._labelH * 0.35));
+        } else {
+          const ang = Math.atan2(n.y - cy, n.x - cx);
+          const lift = 18 + Math.min(10, n._labelW * 0.06);
+          n._lox = Math.cos(ang) * lift;
+          n._loy = Math.sin(ang) * lift;
+          const maxLift = 34;
+          const d = Math.hypot(n._lox, n._loy) || 1;
+          if (d > maxLift) { n._lox *= maxLift / d; n._loy *= maxLift / d; }
+        }
+      });
+      const passes = isPhone ? 8 : 5;
+      for (let pass = 0; pass < passes; pass++) {
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i], b = nodes[j];
+            const ax = a.x + a._lox, ay = a.y + a._loy;
+            const bx = b.x + b._lox, by = b.y + b._loy;
+            const dx = bx - ax, dy = by - ay;
+            const minDx = (a._labelW + b._labelW) * (isPhone ? 0.6 : 0.55) + (isPhone ? 4 : 0);
+            const minDy = (a._labelH + b._labelH) * (isPhone ? 0.85 : 0.7) + (isPhone ? 3 : 0);
+            if (Math.abs(dx) < minDx && Math.abs(dy) < minDy) {
+              const pushX = (minDx - Math.abs(dx)) * (dx < 0 ? -1 : 1) * 0.4;
+              const pushY = (minDy - Math.abs(dy)) * (dy < 0 ? -1 : 1) * (isPhone ? 0.55 : 0.45);
+              if (a.ring !== 0) { a._lox -= pushX; a._loy -= pushY; }
+              if (b.ring !== 0) { b._lox += pushX; b._loy += pushY; }
+            }
+          }
+        }
+      }
+      // Re-cap after separation so labels stay near their nodes
+      nodes.forEach((n) => {
+        if (n.ring === 0) return;
+        const maxLift = isPhone ? 32 : 36;
+        const d = Math.hypot(n._lox, n._loy) || 1;
+        if (d > maxLift) { n._lox *= maxLift / d; n._loy *= maxLift / d; }
+      });
+      if (isPhone) {
+        nodes.forEach((n) => {
+          const lx = n.x + n._lox, ly = n.y + n._loy;
+          const halfW = (n._labelW || 40) * 0.5;
+          const pad = 10;
+          if (lx - halfW < pad) n._lox += pad - (lx - halfW);
+          if (lx + halfW > W - pad) n._lox -= (lx + halfW) - (W - pad);
+          if (ly - 8 < pad) n._loy += pad - (ly - 8);
+          if (ly + 8 > H - pad) n._loy -= (ly + 8) - (H - pad);
+          // Keep label near its node after clamp
+          const maxLift = 36;
+          const d = Math.hypot(n._lox, n._loy) || 1;
+          if (n.ring !== 0 && d > maxLift) { n._lox *= maxLift / d; n._loy *= maxLift / d; }
+        });
+      }
+      if (isPhone) placePhoneLabels();
+      nodes.forEach((n) => {
+        if (n._lg) n._lg.setAttribute("transform", "translate(" + n._lox.toFixed(1) + "," + n._loy.toFixed(1) + ")");
+      });
+    }
+
+    // Phone initial view: every node dot and every name must sit fully inside the
+    // graph viewport. Uses real screen boxes (after labels are placed), so a label
+    // parked to the side of an edge node can never be cut by the phone edge.
+    const containPhoneGraph = () => {
+      if (!isPhone) return;
+      const sr = svgEl.getBoundingClientRect();
+      if (sr.width < 10 || sr.height < 10) return;
+      const { sx, sy } = svgPx();
+      const pad = 10;
+      for (let iter = 0; iter < 4; iter++) {
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        svgEl.querySelectorAll(".nodes-layer > g, .node-label").forEach((el) => {
+          const b = el.getBoundingClientRect();
+          if (b.width < 1 || b.height < 1) return;
+          x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top);
+          x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom);
+        });
+        if (!isFinite(x0)) return;
+        const L = sr.left + pad, R = sr.right - pad, T = sr.top + pad, B = sr.bottom - pad;
+        const inside = x0 >= L - 0.5 && x1 <= R + 0.5 && y0 >= T - 0.5 && y1 <= B + 0.5;
+        if (inside) return;
+        const bw = (x1 - x0) * sx, bh = (y1 - y0) * sy;
+        const k = Math.min(1, ((R - L) * sx) / bw, ((B - T) * sy) / bh);
+        if (k < 0.999) {
+          const ns = Math.max(0.8, graphCam.s * k);
+          const kk = ns / graphCam.s;
+          // scale about the content centre, then recentre content in the viewport
+          const ccx = ((x0 + x1) / 2 - sr.left) * sx, ccy = ((y0 + y1) / 2 - sr.top) * sy;
+          graphCam.tx = ccx - (ccx - graphCam.tx) * kk;
+          graphCam.ty = ccy - (ccy - graphCam.ty) * kk;
+          graphCam.s = ns;
+          applyCam();
+          resolveLabelOffsets();
+          continue;
+        }
+        let dx = 0, dy = 0;
+        if (x0 < L) dx = L - x0; else if (x1 > R) dx = R - x1;
+        if (y0 < T) dy = T - y0; else if (y1 > B) dy = B - y1;
+        graphCam.tx += dx * sx;
+        graphCam.ty += dy * sy;
+        applyCam();
+        resolveLabelOffsets();
+      }
+    };
+
+    // Force layout: strong charge so names stay apart; springs by relation type
     let ticks = 0;
+    let didFit = false;
+    const charge = isPhone ? 5600 : 12000;
     function tick() {
       ticks++;
       for (let i = 0; i < nodes.length; i++) {
@@ -5580,9 +6331,11 @@ button { cursor: pointer; background: none; border: none; }
           const a = nodes[i], b = nodes[j];
           let dx = b.x - a.x, dy = b.y - a.y;
           let dist2 = dx * dx + dy * dy;
-          if (dist2 < 16) { dx = (Math.random() - 0.5) * 2; dy = (Math.random() - 0.5) * 2; dist2 = dx * dx + dy * dy; }
+          if (dist2 < 25) { dx = (Math.random() - 0.5) * 2; dy = (Math.random() - 0.5) * 2; dist2 = dx * dx + dy * dy; }
           const dist = Math.sqrt(dist2);
-          const force = (isPhone ? 1200 : 2200) / dist2;
+          // Extra separation when labels would overlap
+          const minDist = 36 + (a._labelW + b._labelW) * 0.15;
+          const force = charge / dist2 + (dist < minDist ? (minDist - dist) * 0.08 : 0);
           const fx = (dx / dist) * force, fy = (dy / dist) * force;
           if (a !== dragNode && a.ring !== 0) { a.vx -= fx; a.vy -= fy; }
           if (b !== dragNode && b.ring !== 0) { b.vx += fx; b.vy += fy; }
@@ -5593,31 +6346,48 @@ button { cursor: pointer; background: none; border: none; }
         if (!a || !b) return;
         const dx = b.x - a.x, dy = b.y - a.y;
         const dist = Math.max(1, Math.hypot(dx, dy));
-        const rest = e.type === "spouse" ? (isPhone ? 52 : 70) : e.type === "sibling" ? (isPhone ? 58 : 78) : (isPhone ? 72 : 100);
-        const k = e.type === "spouse" ? 0.05 : 0.03;
+        const base = Math.min(W, H);
+        const rest = e.type === "spouse" ? base * (isPhone ? 0.22 : 0.20) : e.type === "sibling" ? base * (isPhone ? 0.24 : 0.22) : base * (isPhone ? 0.30 : 0.27);
+        const k = e.type === "spouse" ? 0.045 : 0.028;
         const f = (dist - rest) * k;
         const fx = (dx / dist) * f, fy = (dy / dist) * f;
-        if (a !== dragNode) { a.vx += fx; a.vy += fy; }
-        if (b !== dragNode) { b.vx -= fx; b.vy -= fy; }
+        if (a !== dragNode && a.ring !== 0) { a.vx += fx; a.vy += fy; }
+        if (b !== dragNode && b.ring !== 0) { b.vx -= fx; b.vy -= fy; }
       });
       for (const n of nodes) {
         if (n === dragNode) continue;
-        n.vx += (cx - n.x) * 0.006;
-        n.vy += (cy - n.y) * 0.006;
-        if (n.ring === 0) { n.vx += (cx - n.x) * 0.02; n.vy += (cy - n.y) * 0.02; }
-        n.vx *= 0.88;
-        n.vy *= 0.88;
-        n.x = Math.max(36, Math.min(W - 36, n.x + n.vx));
-        n.y = Math.max(40, Math.min(H - 40, n.y + n.vy));
+        // Soft pull toward structured seed so layout stays readable
+        if (n.ring !== 0 && n._baseR) {
+          const tx = cx + Math.cos(n._baseA) * n._baseR;
+          const ty = cy + Math.sin(n._baseA) * n._baseR;
+          n.vx += (tx - n.x) * (isPhone ? 0.045 : 0.02);
+          n.vy += (ty - n.y) * (isPhone ? 0.045 : 0.02);
+        }
+        if (n.ring === 0) { n.vx += (cx - n.x) * 0.05; n.vy += (cy - n.y) * 0.05; }
+        n.vx *= 0.86;
+        n.vy *= 0.86;
+        n.x += n.vx;
+        n.y += n.vy;
+        // Hard orbit cap — prevents phone force blow-ups that shrink the camera to pin-dots.
+        if (n.ring !== 0) {
+          const maxR = Math.min(W, H) * (isPhone ? 0.42 : 0.55);
+          const dx = n.x - cx, dy = n.y - cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          if (dist > maxR) {
+            n.x = cx + (dx / dist) * maxR;
+            n.y = cy + (dy / dist) * maxR;
+            n.vx *= 0.4; n.vy *= 0.4;
+          }
+        }
       }
 
-            edgeEls.forEach(({ e, path }) => {
+      edgeEls.forEach(({ e, path }) => {
         const a = nodeById[e.from], b = nodeById[e.to];
         if (!a || !b) return;
         const mx = (a.x + b.x) / 2;
         const my = (a.y + b.y) / 2;
         const dx = b.x - a.x, dy = b.y - a.y;
-        const bend = e.type === "spouse" ? 0.08 : 0.14;
+        const bend = e.type === "spouse" ? 0.06 : 0.12;
         const qx = mx - dy * bend;
         const qy = my + dx * bend;
         path.setAttribute("d", `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
@@ -5626,10 +6396,29 @@ button { cursor: pointer; background: none; border: none; }
       nodeEls.forEach(({ n, g }) => {
         g.setAttribute("transform", `translate(${n.x.toFixed(1)}, ${n.y.toFixed(1)})`);
       });
+      if (ticks % 2 === 0) resolveLabelOffsets();
+
+      if (!didFit && ticks === 50) {
+        fitAllNodes(isPhone ? 0.08 : 0.09);
+        softClampGraph(true);
+        applyCam();
+        didFit = true;
+      }
+      if (didFit && ticks === 120) {
+        fitAllNodes(isPhone ? 0.07 : 0.08);
+        softClampGraph(true);
+        applyCam();
+      }
 
       const energy = nodes.reduce((sum, n) => sum + n.vx * n.vx + n.vy * n.vy, 0);
       if (ticks < 200 || dragNode || energy > 0.05) {
         graphAnimFrame = requestAnimationFrame(tick);
+      } else {
+        fitAllNodes(isPhone ? 0.06 : 0.07);
+        softClampGraph(true);
+        applyCam();
+        resolveLabelOffsets();
+        containPhoneGraph();
       }
     }
     tick();
@@ -5792,14 +6581,18 @@ button { cursor: pointer; background: none; border: none; }
       return n;
     };
     const roots = graph.roots.map((r) => attach(r, null, r.p.id));
+    // 全谱展开：一世至末世全部在图上，靠平滑缩放阅读；绝不藏后世。
+    list.length = 0;
+    (function walk(arr) { arr.forEach((n) => { list.push(n); walk(n.children); }); })(roots);
     let leaves = 0;
     (function cnt(arr) { arr.forEach((n) => { if (!n.children.length) leaves++; else cnt(n.children); }); })(roots);
-    const compact = leaves > 30;
-    // 节距取可读与一屏之间的折中；配合侧栏收窄与等比缩放，开局整族入画
-    const PITCH = compact ? 21 : 40;
-    const COUSIN = compact ? 3 : 10;
-    const BRANCH = compact ? 7 : 18;
-    const ROOTGAP = compact ? 24 : 40;
+    // Product rule: never crush 81 people into one screen. Plaques stay readable; pan for the rest.
+    const compact = false;
+    // Dense enough that gens 1–4 fill the open frame; plaques stay wide for readable type.
+    const PITCH = 34;
+    const COUSIN = 12;
+    const BRANCH = 22;
+    const ROOTGAP = 36;
     let cursor = 8;
     let lastParent, lastBranch;
     function place(n) {
@@ -5825,22 +6618,28 @@ button { cursor: pointer; background: none; border: none; }
       n.chars = Array.from(n.disp);
       const isRoot = !n.parent && roots.length === 1;
       n.isRoot = isRoot;
-      n.w = compact ? (isRoot ? 26 : 20) : (isRoot ? 30 : 26);
-      const step = compact ? (isRoot ? 16.5 : 15) : 17;
+      // Wide enough for vertical names to read at open zoom (~1.0).
+      n.w = isRoot ? 42 : 36;
+      const step = isRoot ? 19 : 17;
       n.step = step;
-      n.h = Math.max(compact ? 36 : 48, n.chars.length * step + (compact ? 10 : 14));
+      n.h = Math.max(66, n.chars.length * step + 18);
     });
     const gens = [...new Set(list.map((n) => n.p.gen || 1))].sort((a, b) => a - b);
     const rowTop = {}, rowH = {};
-    const GAP = compact ? 42 : 56;
-    let y = 14;
     gens.forEach((g) => {
       const inGen = list.filter((n) => (n.p.gen || 1) === g);
       rowH[g] = Math.max(...inGen.map((n) => n.h));
+    });
+    const plaqueSum = gens.reduce((acc, g) => acc + rowH[g], 0);
+    // Balanced vertical rhythm: generations readable, not a thin ribbon and not sparse voids.
+    const targetH = Math.max(Math.ceil(width * 0.42), plaqueSum + (gens.length - 1) * 72 + 48);
+    const GAP = gens.length > 1 ? Math.max(64, Math.floor((targetH - plaqueSum - 48) / (gens.length - 1))) : 72;
+    let y = 24;
+    gens.forEach((g) => {
       rowTop[g] = y;
       y += rowH[g] + GAP;
     });
-    const height = Math.ceil(y - GAP + 22);
+    const height = Math.ceil(y - GAP + 40);
     list.forEach((n) => { const g = n.p.gen || 1; n.y = rowTop[g]; n.x = n.cx - n.w / 2; n.bottom = n.y + n.h; });
     const byId = {};
     list.forEach((n) => { byId[n.p.id] = n; });
@@ -5931,7 +6730,7 @@ button { cursor: pointer; background: none; border: none; }
       txt += '</text>';
       const seal = D.adoptedChildIds.has(p.id)
         ? '<g class="dt-seal" transform="translate(' + (n.w - 5) + ' -5)"><rect width="11" height="11" rx="2"/><text x="5.5" y="8.4" text-anchor="middle">继</text></g>' : "";
-      body += '<g class="' + cls + '" data-dt-node="' + esc(p.id) + '" transform="translate(' + n.x.toFixed(1) + ' ' + n.y.toFixed(1) + ')">' +
+      body += '<g class="' + cls + '" data-dt-node="' + esc(p.id) + '" data-dt-root="' + (n.isRoot ? '1' : '0') + '" transform="translate(' + n.x.toFixed(1) + ' ' + n.y.toFixed(1) + ')">' +
         '<rect class="dt-plaque" width="' + n.w + '" height="' + n.h + '" rx="' + rx + '"/>' + txt + seal +
         '<title>' + esc(p.name + (p.genLabel ? " · " + p.genLabel : "")) + '</title></g>';
     });
@@ -5972,7 +6771,7 @@ button { cursor: pointer; background: none; border: none; }
         '<div>' +
           '<div style="font-size:11px;letter-spacing:0.2em;color:var(--gold);margin-bottom:4px;">' + esc(sb.hall) + ' · 世系目录树</div>' +
           '<h1>' + esc(sb.bookTitle) + '</h1>' +
-          '<p>' + esc(sb.subtitle) + ' · 始祖在上，同辈一排，父居中统领诸子 · 全谱 ' + D.totalMembers + ' 位 ' + gens.length + ' 世一屏相连</p>' +
+          '<p>' + esc(sb.subtitle) + ' · 始祖在上，同辈一排，父居中统领诸子 · 全谱 ' + D.totalMembers + ' 位 ' + gens.length + ' 世 · 全谱展开 · 拖移平移 · 滚轮缩放</p>' +
         '</div>' +
         '<div class="gen-ruler">' +
           '<button class="gen-pill ' + (state.genFilter === "all" ? "active" : "") + '" data-gen-filter="all">全部世代 (' + branchPeople.length + ')</button>' +
@@ -6009,6 +6808,40 @@ button { cursor: pointer; background: none; border: none; }
 
     // Soft bounds: NEVER force-center when content fits. Allow free pan with
     // generous overscroll; only gently pull back if dragged too far outside.
+    const nodeSel = opts.nodeSelector || "[data-dt-node]";
+    const declipPlaques = () => {
+      const nodes = stage.querySelectorAll(nodeSel);
+      if (!nodes.length) return;
+      const pass = () => {
+        const sr = stage.getBoundingClientRect();
+        let dx = 0, dy = 0;
+        nodes.forEach((g) => {
+          const b = g.getBoundingClientRect();
+          if (b.width < 2 || b.height < 2) return;
+          const ix = Math.max(0, Math.min(b.right, sr.right) - Math.max(b.left, sr.left));
+          const iy = Math.max(0, Math.min(b.bottom, sr.bottom) - Math.max(b.top, sr.top));
+          if (ix <= 0 || iy <= 0) return;
+          const fully = b.left >= sr.left - 1 && b.right <= sr.right + 1
+            && b.top >= sr.top - 1 && b.bottom <= sr.bottom + 1;
+          if (fully) return;
+          const ratio = (ix * iy) / Math.max(1, b.width * b.height);
+          if (ratio >= 0.92) {
+            if (b.left < sr.left) dx = Math.max(dx, sr.left + 3 - b.left);
+            if (b.right > sr.right) dx = Math.min(dx === 0 ? (sr.right - 3 - b.right) : dx, sr.right - 3 - b.right);
+            if (b.top < sr.top) dy = Math.max(dy, sr.top + 3 - b.top);
+            if (b.bottom > sr.bottom) dy = Math.min(dy === 0 ? (sr.bottom - 3 - b.bottom) : dy, sr.bottom - 3 - b.bottom);
+          } else {
+            if (b.left < sr.left && b.right > sr.left) dx = Math.min(dx, sr.left - b.right - 10);
+            if (b.right > sr.right && b.left < sr.right) dx = Math.max(dx, sr.right - b.left + 10);
+            if (b.top < sr.top && b.bottom > sr.top) dy = Math.min(dy, sr.top - b.bottom - 10);
+            if (b.bottom > sr.bottom && b.top < sr.bottom) dy = Math.max(dy, sr.bottom - b.top + 10);
+          }
+        });
+        if (dx || dy) { cam.tx += dx; cam.ty += dy; apply(); }
+      };
+      pass(); pass(); pass(); pass();
+    };
+
     const softClamp = (hard) => {
       const aw = stage.clientWidth;
       const ah = stage.clientHeight;
@@ -6017,41 +6850,85 @@ button { cursor: pointer; background: none; border: none; }
       const pad = softPad;
       let minX, maxX, minY, maxY;
       if (W <= aw) {
-        minX = -pad - (W - aw) / 2;
-        maxX = pad + (aw - W) / 2 + (aw - W) / 2;
-        // allow roaming around the centered position
         const mid = (aw - W) / 2;
-        minX = mid - Math.max(pad, aw * 0.35);
-        maxX = mid + Math.max(pad, aw * 0.35);
+        const roam = Math.min(pad * 0.5, aw * 0.06);
+        minX = mid - roam;
+        maxX = mid + roam;
       } else {
         minX = aw - W - pad;
         maxX = pad;
       }
       if (H <= ah) {
         const mid = (ah - H) / 2;
-        minY = mid - Math.max(pad, ah * 0.35);
-        maxY = mid + Math.max(pad, ah * 0.35);
+        const roam = Math.min(pad * 0.5, ah * 0.06);
+        minY = mid - roam;
+        maxY = mid + roam;
       } else {
         minY = ah - H - pad;
         maxY = pad;
       }
       if (hard) {
+        // Soft-bound first, then declip. Prefer pushing half plaques fully out/in
+        // over keeping softPad — never leave a half plaque at rest.
         cam.tx = Math.min(maxX, Math.max(minX, cam.tx));
         cam.ty = Math.min(maxY, Math.max(minY, cam.ty));
+        apply();
+        for (let pass = 0; pass < 4; pass++) {
+          declipPlaques();
+          const sr0 = stage.getBoundingClientRect();
+          const nodes0 = stage.querySelectorAll(nodeSel);
+          let any = false;
+          let half = 0;
+          nodes0.forEach((g) => {
+            const b = g.getBoundingClientRect();
+            if (b.right > sr0.left + 4 && b.left < sr0.right - 4 && b.bottom > sr0.top + 4 && b.top < sr0.bottom - 4) any = true;
+            const ix = Math.max(0, Math.min(b.right, sr0.right) - Math.max(b.left, sr0.left));
+            const iy = Math.max(0, Math.min(b.bottom, sr0.bottom) - Math.max(b.top, sr0.top));
+            if (ix > 0 && iy > 0) {
+              const fully = b.left >= sr0.left - 0.5 && b.right <= sr0.right + 0.5
+                && b.top >= sr0.top - 0.5 && b.bottom <= sr0.bottom + 0.5;
+              if (!fully) half++;
+            }
+          });
+          if (!any) {
+            cam.tx = Math.min(maxX, Math.max(minX, cam.tx));
+            cam.ty = Math.min(maxY, Math.max(minY, cam.ty));
+            apply();
+            break;
+          }
+          if (!half) break;
+          const ns = Math.max(Math.max(0.68, minScale()), cam.s * 0.965);
+          if (ns >= cam.s - 0.0001) break;
+          const mx = aw / 2, my = ah / 2;
+          const k = ns / cam.s;
+          cam.tx = mx - (mx - cam.tx) * k;
+          cam.ty = my - (my - cam.ty) * k;
+          cam.s = ns;
+          apply();
+        }
+        declipPlaques();
       } else {
-        // rubber-band: if outside, ease back
-        if (cam.tx < minX) cam.tx += (minX - cam.tx) * 0.18;
-        else if (cam.tx > maxX) cam.tx += (maxX - cam.tx) * 0.18;
-        if (cam.ty < minY) cam.ty += (minY - cam.ty) * 0.18;
-        else if (cam.ty > maxY) cam.ty += (maxY - cam.ty) * 0.18;
+        const pull = (v, lo, hi) => {
+          if (v < lo) {
+            const d = lo - v;
+            return v + d * (d > 180 ? 0.55 : 0.28);
+          }
+          if (v > hi) {
+            const d = v - hi;
+            return v - d * (d > 180 ? 0.55 : 0.28);
+          }
+          return v;
+        };
+        cam.tx = pull(cam.tx, minX, maxX);
+        cam.ty = pull(cam.ty, minY, maxY);
       }
     };
 
     const tickInertia = () => {
       cam.tx += vx;
       cam.ty += vy;
-      vx *= 0.94;
-      vy *= 0.94;
+      vx *= 0.9;
+      vy *= 0.9;
       softClamp(false);
       apply();
       if (Math.hypot(vx, vy) > 0.12) inertiaRaf = requestAnimationFrame(tickInertia);
@@ -6124,8 +7001,9 @@ button { cursor: pointer; background: none; border: none; }
       if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
       const now = performance.now();
       const dt = Math.max(8, now - lastT);
-      vx = dx * (16 / dt);
-      vy = dy * (16 / dt);
+      // Cap fling speed so a large pointer jump cannot yeet the tree off-canvas.
+      vx = Math.max(-28, Math.min(28, dx * (16 / dt)));
+      vy = Math.max(-28, Math.min(28, dy * (16 / dt)));
       cam.tx += dx;
       cam.ty += dy;
       last = { x: e.clientX, y: e.clientY };
@@ -6144,6 +7022,8 @@ button { cursor: pointer; background: none; border: none; }
       else {
         softClamp(true);
         apply();
+        // Second pass after layout settles — snap any residual half plaques.
+        requestAnimationFrame(() => { softClamp(true); apply(); });
       }
     };
     stage.addEventListener("pointerup", endDrag);
@@ -6189,7 +7069,7 @@ button { cursor: pointer; background: none; border: none; }
     if (!svg) return;
     const sw = parseFloat(svg.getAttribute("width")), sh = parseFloat(svg.getAttribute("height"));
     const aw = stage.clientWidth - 8, ah = stage.clientHeight - 8;
-    const fit = Math.min(1.0, (aw - 48) / sw, (ah - 48) / sh) * 0.84;
+    const fitAll = Math.min((aw - 48) / sw, (ah - 48) / sh);
 
     inner.style.width = sw + "px";
     inner.style.height = sh + "px";
@@ -6205,22 +7085,128 @@ button { cursor: pointer; background: none; border: none; }
       t.style.pointerEvents = "none";
     });
 
+    // Open: readable scale (~verify10 density). Show full-width near gens centered on 始祖.
+    // Far left/right may sit outside (fully), never half-cut. Deep gens below the fold.
+    const nodeBoxes = [];
+    let rootX = sw / 2;
+    svg.querySelectorAll("[data-dt-node]").forEach((g) => {
+      const tf = g.getAttribute("transform") || "";
+      const m = tf.match(/translate\(([\-\d.]+)[\s,]+([\-\d.]+)\)/);
+      if (!m) return;
+      const x = parseFloat(m[1]), y = parseFloat(m[2]);
+      const bb = g.getBBox();
+      const w = bb.width || 36, h = bb.height || 66;
+      const isRoot = g.getAttribute("data-dt-root") === "1";
+      nodeBoxes.push({ x, y, w, h, cx: x + w / 2, bottom: y + h, isRoot });
+      if (isRoot) rootX = x + w / 2;
+    });
+    const padX = 32, padY = 24;
+    const READABLE = 0.74;
+    // Near-tree band: roughly gens 1–4
+    const focusLimit = sh * 0.48;
+    let minY = Infinity, maxY = -Infinity;
+    nodeBoxes.forEach((b) => {
+      if (b.y > focusLimit) return;
+      minY = Math.min(minY, b.y);
+      maxY = Math.max(maxY, b.bottom);
+    });
+    if (!isFinite(minY)) { minY = 0; maxY = sh * 0.45; }
+    const bh = Math.max(160, maxY - minY);
+    // Prefer readable scale; only shrink if the near-band is taller than the stage.
+    let s0 = Math.min(READABLE, (ah - padY * 2) / bh);
+    if (s0 > 1.05) s0 = 1.05;
+    if (s0 < 0.62) s0 = 0.62;
+    // Horizontal: center on 始祖 so most 三世房支 sit in view at this scale.
+    let tx0 = aw / 2 - rootX * s0;
+    let ty0 = padY - minY * s0 + 4;
+    const fb = maxY * s0 + ty0;
+    if (fb > ah - padY) ty0 -= fb - (ah - padY);
+    const ft = minY * s0 + ty0;
+    if (ft < padY) ty0 += padY - ft;
+
     const camCtrl = createAdvancedCamera({
       stage,
-      softPad: 160,
+      softPad: 24,
+      nodeSelector: "[data-dt-node]",
       contentW: () => sw,
       contentH: () => sh,
-      minScale: () => fit * 0.55,
-      maxScale: () => fit * 8,
-      s: fit,
-      tx: (aw - sw * fit) / 2,
-      ty: (ah - sh * fit) / 2,
+      minScale: () => 0.68,
+      maxScale: () => Math.max(s0 * 5, 3.2),
+      s: s0,
+      tx: tx0,
+      ty: ty0,
       applyTransform: (cam) => {
         inner.style.transform =
           "translate(" + cam.tx.toFixed(2) + "px," + cam.ty.toFixed(2) + "px) scale(" + cam.s.toFixed(4) + ")";
       },
     });
+    camCtrl.softClamp(true);
     camCtrl.apply();
+    const OPEN_FLOOR = 0.68;
+    const forceClearHalves = () => {
+      const stageEl = document.getElementById("dt-stage");
+      if (!stageEl) return;
+      const sr = stageEl.getBoundingClientRect();
+      let dx = 0, dy = 0;
+      stageEl.querySelectorAll("[data-dt-node]").forEach((g) => {
+        const b = g.getBoundingClientRect();
+        const ix = Math.max(0, Math.min(b.right, sr.right) - Math.max(b.left, sr.left));
+        const iy = Math.max(0, Math.min(b.bottom, sr.bottom) - Math.max(b.top, sr.top));
+        if (ix <= 0 || iy <= 0) return;
+        const fully = b.left >= sr.left - 1 && b.right <= sr.right + 1
+          && b.top >= sr.top - 1 && b.bottom <= sr.bottom + 1;
+        if (fully) return;
+        const ratio = (ix * iy) / Math.max(1, b.width * b.height);
+        if (ratio >= 0.92) {
+          if (b.left < sr.left) dx = Math.max(dx, sr.left + 4 - b.left);
+          if (b.right > sr.right) dx = Math.min(dx === 0 ? (sr.right - 4 - b.right) : dx, sr.right - 4 - b.right);
+          if (b.top < sr.top) dy = Math.max(dy, sr.top + 4 - b.top);
+          if (b.bottom > sr.bottom) dy = Math.min(dy === 0 ? (sr.bottom - 4 - b.bottom) : dy, sr.bottom - 4 - b.bottom);
+        } else {
+          if (b.left < sr.left && b.right > sr.left) dx = Math.min(dx, sr.left - b.right - 12);
+          if (b.right > sr.right && b.left < sr.right) dx = Math.max(dx, sr.right - b.left + 12);
+          if (b.top < sr.top && b.bottom > sr.top) dy = Math.min(dy, sr.top - b.bottom - 12);
+          if (b.bottom > sr.bottom && b.top < sr.bottom) dy = Math.max(dy, sr.bottom - b.top + 12);
+        }
+      });
+      if (dx || dy) {
+        const cam = camCtrl.cam;
+        cam.tx += dx; cam.ty += dy;
+        camCtrl.apply();
+      }
+    };
+    const settleEdges = (n) => {
+      camCtrl.softClamp(true);
+      camCtrl.apply();
+      forceClearHalves();
+      forceClearHalves();
+      const stageEl = document.getElementById("dt-stage");
+      if (!stageEl || n <= 0) return;
+      const sr = stageEl.getBoundingClientRect();
+      let bad = 0;
+      stageEl.querySelectorAll("[data-dt-node]").forEach((g) => {
+        const b = g.getBoundingClientRect();
+        const ix = Math.max(0, Math.min(b.right, sr.right) - Math.max(b.left, sr.left));
+        const iy = Math.max(0, Math.min(b.bottom, sr.bottom) - Math.max(b.top, sr.top));
+        if (ix <= 0 || iy <= 0) return;
+        const fully = b.left >= sr.left - 1 && b.right <= sr.right + 1
+          && b.top >= sr.top - 1 && b.bottom <= sr.bottom + 1;
+        if (!fully) bad++;
+      });
+      if (!bad) return;
+      const cam = camCtrl.cam;
+      if (cam.s <= OPEN_FLOOR + 0.01) {
+        forceClearHalves();
+        return;
+      }
+      const mx = sr.width / 2, my = sr.height / 2;
+      const ns = Math.max(OPEN_FLOOR, cam.s * 0.97);
+      camCtrl.zoomTo(ns, mx, my, false);
+      requestAnimationFrame(() => settleEdges(n - 1));
+    };
+    requestAnimationFrame(() => settleEdges(10));
+
+
 
     inner.querySelectorAll("[data-dt-node]").forEach((g) => {
       g.style.cursor = "pointer";
@@ -6257,8 +7243,8 @@ button { cursor: pointer; background: none; border: none; }
               <div class="hud-person-name">${esc(p.name)} ${zh ? `<span style="font-size:13px;color:var(--obs-muted);font-weight:400;">· ${esc(zh)}</span>` : ""}</div>
             </div>
             <div class="hud-controls">
-              <button class="hud-btn ${state.graphDepth === 1 ? "active" : ""}" data-graph-depth="1">一跳直系</button>
-              <button class="hud-btn ${state.graphDepth === 2 ? "active" : ""}" data-graph-depth="2">二跳亲族</button>
+              <button class="hud-btn ${state.graphDepth === 2 ? "active" : ""}" data-graph-depth="2">亲族星图</button>
+              <button class="hud-btn ${state.graphDepth === 1 ? "active" : ""}" data-graph-depth="1">直系近亲</button>
               <button class="hud-btn" data-open-attr="${esc(p.id)}">进入属性页 →</button>
             </div>
           </div>
@@ -6305,12 +7291,12 @@ button { cursor: pointer; background: none; border: none; }
           ` : ""}
 
           <div>
-            <div class="wiki-section-title">关联人物 · 点击直接进入该人属性页</div>
+            <div class="wiki-section-title">关联人物 · 点击进入该人 Wiki 星图</div>
             <div class="wiki-links-group">
-              ${pars.map((x) => `<button class="wiki-backlink" data-open-attr="${esc(x.person.id)}"><span class="rel-badge">${esc(x.role)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
-              ${sps.map((x) => `<button class="wiki-backlink" data-open-attr="${esc(x.person.id)}"><span class="rel-badge">${esc(x.title)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
-              ${kids.map((c) => `<button class="wiki-backlink" data-open-attr="${esc(c.id)}"><span class="rel-badge">子女</span>[[ ${esc(c.name)} ]]</button>`).join("")}
-              ${sibs.map((s) => `<button class="wiki-backlink" data-open-attr="${esc(s.id)}"><span class="rel-badge">同胞</span>[[ ${esc(s.name)} ]]</button>`).join("")}
+              ${pars.map((x) => `<button class="wiki-backlink" data-select-wiki="${esc(x.person.id)}"><span class="rel-badge">${esc(x.role)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
+              ${sps.map((x) => `<button class="wiki-backlink" data-select-wiki="${esc(x.person.id)}"><span class="rel-badge">${esc(x.title)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
+              ${kids.map((c) => `<button class="wiki-backlink" data-select-wiki="${esc(c.id)}"><span class="rel-badge">子女</span>[[ ${esc(c.name)} ]]</button>`).join("")}
+              ${sibs.map((s) => `<button class="wiki-backlink" data-select-wiki="${esc(s.id)}"><span class="rel-badge">同胞</span>[[ ${esc(s.name)} ]]</button>`).join("")}
             </div>
           </div>
         </aside>
@@ -6621,12 +7607,12 @@ button { cursor: pointer; background: none; border: none; }
     } else if (state.view === "wiki") {
       bodyHtml = `
         <div style="height:100%;display:flex;flex-direction:column;background:#11100E;color:#F2ECE1;">
-          <div style="height:330px;position:relative;flex-shrink:0;">
-            <svg id="obsidian-svg-phone" class="graph-svg"></svg>
+          <div style="height:62%;min-height:320px;position:relative;flex-shrink:0;">
+            <svg id="obsidian-svg-phone" class="graph-svg" style="width:100%;height:100%;display:block;"></svg>
             <div style="position:absolute;top:10px;left:12px;font-size:10.5px;color:var(--obs-gold);letter-spacing:0.14em;background:rgba(17,16,14,0.75);padding:4px 8px;border:1px solid var(--obs-border);">OBSIDIAN WIKI · ${esc(p.name)}</div>
             <button style="position:absolute;top:10px;right:12px;font-size:11px;color:#141210;background:var(--obs-gold);padding:4px 10px;border-radius:2px;font-weight:600;" data-open-attr="${esc(p.id)}">属性页 →</button>
           </div>
-          <div style="flex:1;overflow-y:auto;background:rgba(23,21,18,0.96);border-top:1px solid var(--obs-border);padding:16px;">
+          <div style="flex:1;min-height:0;overflow-y:auto;background:rgba(23,21,18,0.96);border-top:1px solid var(--obs-border);padding:12px 16px;">
             <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
               <span style="font-family:var(--serif);font-size:20px;font-weight:600;">${esc(p.name)}</span>
               <span style="font-size:11.5px;color:var(--obs-muted);">${esc(p.genLabel || "")}</span>
@@ -6634,11 +7620,11 @@ button { cursor: pointer; background: none; border: none; }
             <div style="font-size:12px;color:#CFC7B8;line-height:1.7;margin-bottom:12px;">
               ${esc([p.hang, ziHaoText(p), p.birth ? "生：" + p.birth : "", p.lifespan].filter(Boolean).join(" · ") || "轻触下方人物标签进入属性与影像页")}
             </div>
-            <div style="font-size:10px;letter-spacing:0.16em;color:var(--obs-gold);margin-bottom:8px;">关联人物（点击进入属性页）</div>
+            <div style="font-size:10px;letter-spacing:0.16em;color:var(--obs-gold);margin-bottom:8px;">关联人物（点击进入 Wiki）</div>
             <div class="wiki-links-group">
-              ${pars.map((x) => `<button class="wiki-backlink" data-open-attr="${esc(x.person.id)}"><span class="rel-badge">${esc(x.role)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
-              ${sps.map((x) => `<button class="wiki-backlink" data-open-attr="${esc(x.person.id)}"><span class="rel-badge">${esc(x.title)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
-              ${kids.map((c) => `<button class="wiki-backlink" data-open-attr="${esc(c.id)}"><span class="rel-badge">子女</span>[[ ${esc(c.name)} ]]</button>`).join("")}
+              ${pars.map((x) => `<button class="wiki-backlink" data-select-wiki="${esc(x.person.id)}"><span class="rel-badge">${esc(x.role)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
+              ${sps.map((x) => `<button class="wiki-backlink" data-select-wiki="${esc(x.person.id)}"><span class="rel-badge">${esc(x.title)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
+              ${kids.map((c) => `<button class="wiki-backlink" data-select-wiki="${esc(c.id)}"><span class="rel-badge">子女</span>[[ ${esc(c.name)} ]]</button>`).join("")}
             </div>
           </div>
         </div>
@@ -6711,7 +7697,7 @@ button { cursor: pointer; background: none; border: none; }
         <div class="phone-context-note">
           <div class="seal-chop" style="margin-bottom:14px;border-color:var(--obs-gold);color:var(--obs-gold);">同源双端 · 小程序视图</div>
           <h2>夙然族谱 · 微信小程序</h2>
-          <p>手机端分「全谱」与「近看」双视：全谱以从左往右目录树一屏呈现主干全部 81 位与七世分支脉络，每人皆为独立记号，不读姓名即可一眼辨房支与承继；近看以传统「五世一图」展示竖排牌位，上下拖动时自动在边缘固定上承父辈浮签，父子脉络不断线。</p>
+          <p>手机端分「全谱」与「近看」双视：全谱以世代横带谱呈现主干全部 81 位与七世脉络，姓名横排可读，房支底色分房，上下滑动即可通览；近看以传统「五世一图」竖排牌位细读一支，点「续」另起下图，父子脉络不断线。</p>
           <p>两端共用同一份家族沙盒数据——此刻你在小程序里改资料或传照片，切回桌面网页版立即同步。</p>
           <div class="phone-sync-pill"><span class="sandbox-dot"></span>当前沙盒：${esc(sb.hall)} · ${esc(sb.account)}</div>
         </div>
@@ -6862,7 +7848,7 @@ button { cursor: pointer; background: none; border: none; }
     let stageContent = "";
     if (!state.loggedIn) {
       stageContent = renderLoginScreen();
-    } else if (state.device === "phone") {
+    } else if (viewDevice() === "phone") {
       stageContent = renderPhoneView();
     } else {
       let bodyHtml = "";
@@ -6942,17 +7928,19 @@ button { cursor: pointer; background: none; border: none; }
     `;
 
     bindEvents();
-    if (state.device === "phone" && state.view === "tree" && !lrIsComplete()) mountFiveGenCanvas();
-    else if (lrIsComplete() && state.device === "phone" && state.view === "tree") mountLRCanvas();
-    else if (state.loggedIn && state.device === "desktop" && state.view === "tree") mountDesktopTree();
+    if (viewDevice() === "phone" && state.view === "tree" && !lrIsComplete()) mountFiveGenCanvas();
+    else if (lrIsComplete() && viewDevice() === "phone" && state.view === "tree") mountLRCanvas();
+    else if (state.loggedIn && viewDevice() === "desktop" && state.view === "tree") mountDesktopTree();
     else mountPagodaCanvas();
 
     // Mount Obsidian graph if active
     if (state.loggedIn && state.view === "wiki") {
-      requestAnimationFrame(() => {
-        const svg = document.getElementById(state.device === "phone" ? "obsidian-svg-phone" : "obsidian-svg");
-        if (svg) mountObsidianGraph(svg, state.selectedId, state.device === "phone");
-      });
+      const mount = () => {
+        const svg = document.getElementById(viewDevice() === "phone" ? "obsidian-svg-phone" : "obsidian-svg");
+        if (svg) mountObsidianGraph(svg, state.selectedId, viewDevice() === "phone");
+      };
+      // Phone flex graph needs two frames for real height before force layout.
+      requestAnimationFrame(() => requestAnimationFrame(mount));
     }
   }
 
