@@ -2693,16 +2693,17 @@ button { cursor: pointer; background: none; border: none; }
 }
 .lr-mark { cursor: pointer; }
 .lr-hit { fill: transparent; }
-.lr-plaque { stroke-width: 1; }
-.lr-mark.m .lr-plaque { fill: #2C2620; stroke: #2C2620; }
-.lr-mark.m .lr-cap { stroke: rgba(255,253,247,0.0); }
-.lr-mark.f .lr-plaque { fill: #B8403F; stroke: #9E2A2B; }
-.lr-mark.outer .lr-plaque { fill: #F4E8CC; stroke: #A68243; stroke-dasharray: 2 1.4; stroke-width: 1.2; }
-.lr-mark.root .lr-plaque { fill: var(--cinnabar); stroke: var(--cinnabar); }
-.lr-mark.lineage.m .lr-plaque, .lr-mark.sel .lr-plaque { fill: var(--cinnabar); stroke: var(--cinnabar); }
-.lr-mark.lineage.f .lr-plaque { fill: var(--cinnabar); stroke: var(--cinnabar); }
+.lr-plaque { stroke-width: 1.15; }
+/* 姓名牌：浅底深字，开场可读；勿用深色块吞字 */
+.lr-mark.m .lr-plaque { fill: #FFFDF7; stroke: #2C2620; }
+.lr-mark.m .lr-cap { stroke: #2C2620; stroke-width: 2; }
+.lr-mark.f .lr-plaque { fill: #FBF2ED; stroke: #9E2A2B; }
+.lr-mark.outer .lr-plaque { fill: #F8F2E4; stroke: #A68243; stroke-dasharray: 2 1.4; stroke-width: 1.2; }
+.lr-mark.root .lr-plaque { fill: #F9E9E2; stroke: var(--cinnabar); stroke-width: 1.6; }
+.lr-mark.lineage.m .lr-plaque, .lr-mark.sel .lr-plaque { fill: #F9E9E2; stroke: var(--cinnabar); }
+.lr-mark.lineage.f .lr-plaque { fill: #F9E9E2; stroke: var(--cinnabar); }
 .lr-mark.lineage.outer .lr-plaque { fill: #F3D9CF; stroke: var(--cinnabar); stroke-dasharray: none; }
-.lr-mark.sel .lr-plaque { stroke: #FBF8F2; stroke-width: 1.6; }
+.lr-mark.sel .lr-plaque { stroke: var(--cinnabar); stroke-width: 2; }
 .lr-mark.muted { opacity: 0.42; }
 .lr-mark.dim { opacity: 0.18; }
 .lr-mark.hit .lr-plaque { stroke: var(--cinnabar); stroke-width: 2.4; }
@@ -3115,6 +3116,53 @@ button { cursor: pointer; background: none; border: none; }
   }
   html.native-phone .wx-statusbar { display: none; }
   html.native-phone .wx-tabbar { padding-bottom: env(safe-area-inset-bottom, 0px); height: calc(58px + env(safe-area-inset-bottom, 0px)); }
+}
+
+.lr-plaque-text { fill: #1B1815; font-family: "Noto Serif CJK SC", "Songti SC", serif; font-weight: 600; pointer-events: none; }
+.lr-mark.f .lr-plaque-text { fill: #742527; }
+.lr-mark.outer .lr-plaque-text { fill: #6B5836; }
+.lr-mark.root .lr-plaque-text, .lr-mark.lineage .lr-plaque-text, .lr-mark.sel .lr-plaque-text { fill: #5C1A1B; }
+.mp-topbar { padding-left: 12px; box-sizing: border-box; }
+.lr-wrap .lr-genhead { padding-left: 4px; }
+.lr-legend { padding-left: 4px; box-sizing: border-box; }
+
+/* edge clear */
+.mp-tree-wrap { padding-left: 14px !important; padding-right: 14px !important; }
+.lr-wrap .mp-topbar { padding-left: 2px; overflow: visible; }
+.lr-wrap .mp-topbar-hall { margin-left: 0; padding-left: 0; }
+.lr-genhead { overflow: visible; margin-left: 0; }
+.lr-canvas, #lr-canvas { overflow: hidden; }
+.lr-legend { padding-left: 2px; }
+
+/* topbar crush fix */
+.mp-topbar-id { flex: 0 0 auto; overflow: visible; }
+.mp-topbar-hall { flex-shrink: 0; letter-spacing: 0.06em; font-size: 11px; white-space: nowrap; }
+
+/* 全谱：选择前后保持信息条高度，避免画布位移而裁掉始祖或所选族人 */
+.lr-wrap:not(.fg-wrap) .lr-strip {
+  height: 25px;
+  min-height: 25px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.lr-wrap:not(.fg-wrap) .lr-strip-main { flex-wrap: nowrap; overflow: hidden; align-items: baseline; }
+.lr-wrap:not(.fg-wrap) .lr-strip-name,
+.lr-wrap:not(.fg-wrap) .lr-strip-gen { flex: 0 0 auto; white-space: nowrap; line-height: 1.2; }
+.lr-wrap:not(.fg-wrap) .lr-strip-main .lr-strip-chain { flex: 0 1 auto; min-width: 0; }
+.lr-wrap:not(.fg-wrap) .lr-strip-close {
+  height: 21px;
+  padding: 0 7px;
+  white-space: nowrap;
+  line-height: 19px;
+}
+.lr-wrap:not(.fg-wrap) .lr-strip-x {
+  height: 21px;
+  line-height: 21px;
+}
+.lr-wrap:not(.fg-wrap) .lr-svg .lr-sel-tag rect.lr-sel-ring {
+  fill: none;
+  stroke: var(--cinnabar);
+  stroke-width: 1.1;
 }
 </style>
 </head>
@@ -3800,13 +3848,14 @@ button { cursor: pointer; background: none; border: none; }
     })(roots);
 
     // Readable directory marks: structure clear, names on hubs; canvas pans vertically.
+    // 姓名竖牌可读：叶距加大，宁可上下拖动，也不把人缩成无字色条。
     const compact = totalLeaves > 40;
-    const leafPitch = compact ? 14.5 : totalLeaves > 26 ? 16.5 : 19;
-    const cousinGap = compact ? 4.0 : 6;
-    const branchGap = compact ? 8.0 : 10;
-    const rootGap = compact ? 14 : 18;
-    const markW = compact ? 10.5 : 11.5;
-    const markH = compact ? 12.0 : 13.5;
+    const leafPitch = compact ? 34 : totalLeaves > 26 ? 36 : 40;
+    const cousinGap = compact ? 8.0 : 10;
+    const branchGap = compact ? 14.0 : 16;
+    const rootGap = compact ? 20 : 24;
+    const markW = compact ? 14 : 15;
+    const markH = compact ? 28 : 30;
 
     let cursor = 6;
     let lastParent = undefined;
@@ -3824,7 +3873,7 @@ button { cursor: pointer; background: none; border: none; }
         return;
       }
       n.children.forEach(place);
-      n.cy = (n.children[0].cy + n.children[n.children.length - 1].cy) / 2;
+      n.cy = n.children[0].cy;
     }
     roots.forEach((r, i) => {
       if (i) { cursor += rootGap; lastParent = undefined; lastBranch = undefined; }
@@ -3833,8 +3882,8 @@ button { cursor: pointer; background: none; border: none; }
 
     const gens = [...new Set(list.map((n) => n.p.gen || 1))].sort((a, b) => a - b);
     const width = 390;
-    const leftPad = gens.length >= 6 ? 38 : 48;
-    const rightPad = 14;
+    const leftPad = gens.length >= 6 ? 52 : 58;
+    const rightPad = 18;
     const colSpan = gens.length > 1 ? (width - leftPad - rightPad) / (gens.length - 1) : 0;
     const colX = {};
     gens.forEach((g, i) => { colX[g] = leftPad + i * colSpan; });
@@ -3931,7 +3980,7 @@ button { cursor: pointer; background: none; border: none; }
     // 房支淡底分组
     let boxes = "";
     L.branchBoxes.forEach((b) => {
-      boxes += '<g class="lr-branch-box">' +
+      boxes += '<g class="lr-branch-box" data-lr-branch="' + esc(b.id) + '">' +
         '<rect x="' + b.x.toFixed(1) + '" y="' + b.y.toFixed(1) + '" width="' + b.w.toFixed(1) + '" height="' + b.h.toFixed(1) + '" rx="4" fill="' + b.fill + '"/>' +
         '<rect x="' + b.x.toFixed(1) + '" y="' + (b.y + 2).toFixed(1) + '" width="2.2" height="' + Math.max(4, b.h - 4).toFixed(1) + '" rx="1" fill="' + b.bar + '" opacity="0.65"/>' +
       '</g>';
@@ -4005,13 +4054,22 @@ button { cursor: pointer; background: none; border: none; }
           '<text class="lr-hub-text" x="' + (pw / 2) + '" y="' + (ph / 2 + 3.2).toFixed(1) + '" text-anchor="middle">' + esc(nm) + '</text>' +
           seal + '</g>';
       } else {
+        const nm = ttPlaqueName(p);
+        const chars = Array.from(nm);
+        const fs = Math.min(mw * 0.72, mh / Math.max(1, chars.length) * 0.78);
+        const step = chars.length ? mh / chars.length : mh;
+        let vt = "";
+        chars.forEach((ch, i) => {
+          const cy = (i + 0.5) * step;
+          vt += '<text class="lr-plaque-text" x="' + (mw / 2).toFixed(1) + '" y="' + cy.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="' + fs.toFixed(1) + '">' + esc(ch) + '</text>';
+        });
         const seal = L.adoptedChildIds.has(p.id)
-          ? '<g class="lr-seal lr-seal-mini" transform="translate(' + (mw + 0.6).toFixed(1) + ' -2.2)"><rect width="2.8" height="2.8" rx="0.5"/></g>'
+          ? '<g class="lr-seal" transform="translate(' + (mw + 0.8).toFixed(1) + ' -2.5)"><rect width="6" height="6" rx="1"/><text x="3" y="4.6" text-anchor="middle">继</text></g>'
           : "";
         body += '<g class="' + cls + '" data-lr-node="' + esc(p.id) + '" transform="translate(' + (n.cx - mw / 2).toFixed(1) + ' ' + (n.cy - mh / 2).toFixed(1) + ')">' +
           '<rect class="lr-hit" x="-5" y="-2.5" width="' + (mw + 10) + '" height="' + (mh + 5) + '"/>' +
           '<rect class="lr-plaque" width="' + mw + '" height="' + mh + '" rx="' + rx.toFixed(1) + '"/>' +
-          seal + '</g>';
+          vt + seal + '</g>';
       }
     });
 
@@ -4043,8 +4101,15 @@ button { cursor: pointer; background: none; border: none; }
       }
       const ring = '<circle class="lr-sel-ring" cx="' + sn.cx.toFixed(1) + '" cy="' + sn.cy.toFixed(1) + '" r="' + (named ? 0 : 6.5) + '"/>';
       if (named) {
-        // 本人已有名牌，只加圈
-        selTag = '<g class="lr-sel-tag" pointer-events="none"><circle class="lr-sel-ring" cx="' + sn.cx.toFixed(1) + '" cy="' + sn.cy.toFixed(1) + '" r="11"/></g>';
+        // 本人已有名牌：沿名牌外沿描边，避免线条穿过姓名
+        const selHub = labelHubIds.has(selId);
+        const selRoot = !sn.parent && L.roots.length === 1;
+        const sw0 = selHub ? Math.max(24, Array.from(nm).length * 9.5 + 6) : L.markW + (selRoot ? 1.2 : 0);
+        const sh0 = selHub ? 13.5 : L.markH + (selRoot ? 4.4 : 0);
+        const pad = 1.8;
+        const rounded = !selHub && (sn.p.kind !== "blood" || sn.p.gender === "f");
+        const rx0 = rounded ? sh0 / 2 + pad : 3;
+        selTag = '<g class="lr-sel-tag" pointer-events="none"><rect class="lr-sel-ring" x="' + (sn.cx - sw0 / 2 - pad).toFixed(1) + '" y="' + (sn.cy - sh0 / 2 - pad).toFixed(1) + '" width="' + (sw0 + pad * 2).toFixed(1) + '" height="' + (sh0 + pad * 2).toFixed(1) + '" rx="' + rx0.toFixed(1) + '"/></g>';
       } else {
         selTag = '<g class="lr-sel-tag" pointer-events="none">' +
           '<line x1="' + sn.cx.toFixed(1) + '" y1="' + sn.cy.toFixed(1) + '" x2="' + (side === "l" ? tx + tw : tx).toFixed(1) + '" y2="' + (ty + th / 2).toFixed(1) + '"/>' +
@@ -4055,10 +4120,10 @@ button { cursor: pointer; background: none; border: none; }
       }
     }
 
-    // 始祖与单支侧标
+    // 始祖与单支侧标：牌内已竖排姓名，不再在牌外重复画一份
     let labels = "";
     L.labelSpecs.forEach((s) => {
-      if (s.kind === "hub") return;
+      return;
       const nm = ttPlaqueName(s.n.p);
       const cls = s.kind === "root" ? "lr-svg-label root" : "lr-svg-label side";
       labels += '<text class="' + cls + '" x="' + s.x.toFixed(1) + '" y="' + (s.y + 3.5).toFixed(1) + '" text-anchor="middle" data-lr-node="' + esc(s.n.p.id) + '">' + esc(nm) + '</text>';
@@ -4396,25 +4461,26 @@ button { cursor: pointer; background: none; border: none; }
   function renderPhoneCompleteView() {
     const sb = currentSandbox();
     const all = peopleList();
-    const mainCount = all.filter((x) => x.branch === "main").length;
-    const unplacedCount = all.filter((x) => x.branch === "unplaced").length;
-    const sideCount = all.filter((x) => x.branch === "side").length;
+    const mainCount = ttBuildFullGraph("main").members.length;
+    const unplacedCount = ttBuildFullGraph("unplaced").members.length;
+    const sideCount = ttBuildFullGraph("side").members.length;
     const q = (state.phoneSearch || "").trim();
     const branch = state.branchFilter;
-    const L = buildPhoneBandTree(branch);
+    // 全谱：同世必须同一列（左右目录树），不把同辈折成上下两行。
+    const L = buildLRDirectoryTree(branch);
     state.lrTree = L;
-    state.pbTree = L;
-    const svg = renderPhoneBandSvg(L, q);
+    state.pbTree = null;
+    const svg = renderLRDirectorySvg(L, q);
     const hitCount = q ? L.list.filter((n) => ttMatches(n.p, q)).length : 0;
     const branchName = { main: "主干", unplaced: "待考", side: "旁支" }[branch] || "主干";
     const branchCount = { main: mainCount, unplaced: unplacedCount, side: sideCount }[branch];
     const searchShown = state.phoneSearchOpen || !!q;
     const branchMenuHtml = state.phoneBranchMenu
       ? '<div class="mp-branch-menu">' +
-          '<button class="mp-branch-pill ' + (branch === "main" ? "active" : "") + '" data-branch="main">主干 ' + mainCount + '</button>' +
+          '<button class="mp-branch-pill ' + (branch === "main" ? "active" : "") + '" data-branch="main">主干谱图 ' + mainCount + '</button>' +
           '<button class="mp-branch-pill ' + (branch === "unplaced" ? "active" : "") + '" data-branch="unplaced">待考 ' + unplacedCount + '</button>' +
           '<button class="mp-branch-pill ' + (branch === "side" ? "active" : "") + '" data-branch="side">旁支 ' + sideCount + '</button>' +
-          '<span class="mp-branch-menu-note">' + esc(sb.bookTitle) + ' · 实录 ' + all.length + ' 人</span>' +
+          '<span class="mp-branch-menu-note">堂号 · ' + esc(sb.hall) + ' · ' + esc(sb.bookTitle) + ' · 谱图 ' + branchCount + ' 人</span>' +
         '</div>'
       : "";
 
@@ -4440,16 +4506,18 @@ button { cursor: pointer; background: none; border: none; }
     } else {
       stripHtml =
         '<div class="lr-strip lr-strip-idle">' +
-          '<span class="lr-strip-chain">' + esc(branchName) + ' ' + L.totalMembers + ' 位 · ' + L.gens.length + ' 世横带全谱 · 姓名可读 · 点牌位亮承脉</span>' +
+          '<span class="lr-strip-chain">' + esc(branchName) + ' ' + L.totalMembers + ' 位 · ' + L.gens.length + ' 世同列 · 捏合缩放拖动 · 点记号亮承脉</span>' +
         '</div>';
     }
+
+    const gensHtml = L.gens.map((g) => '<span data-lr-gen="' + g + '" data-x="' + L.colX[g] + '">' + esc(lrGenName(g)) + '</span>').join("");
 
     return (
       '<div class="mp-tree-wrap tt-wrap lr-wrap">' +
         '<div class="mp-topbar">' +
           '<div class="mp-topbar-id">' +
-            '<span class="mp-topbar-hall">' + esc(sb.hall) + '</span>' +
-            '<span class="mp-topbar-title">世系图</span>' +
+            '<span class="mp-topbar-hall">堂号·' + esc(sb.hall) + '</span>' +
+            '' +
           '</div>' +
           '<div class="tt-seg" role="tablist">' +
             '<button class="active" data-tt-view="all">全谱</button>' +
@@ -4471,13 +4539,14 @@ button { cursor: pointer; background: none; border: none; }
             '</div>'
           : "") +
         stripHtml +
+        '<div class="lr-genhead" id="lr-genhead">' + gensHtml + '</div>' +
         '<div class="tt-canvas lr-canvas" id="lr-canvas" data-lr-key="' + esc(branch) + '">' +
           '<div class="tt-inner" id="lr-inner">' + svg + '</div>' +
           '<div class="lr-scrollhint" id="lr-scrollhint"></div>' +
         '</div>' +
         '<div class="tt-legend lr-legend">' +
           '<span><i class="lg-m"></i>男</span><span><i class="lg-f"></i>女</span><span><i class="lg-o"></i>外孙</span><span><i class="lr-lg-a">继</i>出继</span>' +
-          '<span class="tt-legend-hint">滑动看七世 · 点名亮承脉 · 再点近看</span>' +
+          '<span class="tt-legend-hint">同世一列 · 捏合缩放 · 拖动浏览 · 点记号亮承脉</span>' +
         '</div>' +
       '</div>'
     );
@@ -4493,7 +4562,16 @@ button { cursor: pointer; background: none; border: none; }
     const gP = graph.nodes[id].p.gen || 1;
     const cands = chain.filter((n) => (n.p.gen || 1) >= gP - FG_SPAN);
     const founder = cands.find((n) => (n.p.gen || 1) === 3 && n.p.gender !== "f");
-    return (founder || cands[0] || chain[0]).p.id;
+    let root = founder || cands[0] || chain[0];
+    // 若以所选之人为图首而本人在五世之内没有后人，图上只剩一块牌位，看不出血脉。
+    // 此时改以祖先为图首，让父母与兄弟姊妹同图可见；所选之人仍保持高亮。
+    const idx = chain.indexOf(root);
+    if (root.p.id === id && idx > 0) {
+      const g0 = root.p.gen || 1;
+      const hasDesc = (root.children || []).some((c) => (c.p.gen || 1) <= g0 + FG_SPAN);
+      if (!hasDesc) root = chain[idx - 1];
+    }
+    return root.p.id;
   }
 
   function lrOpenClose(id) {
@@ -4538,7 +4616,9 @@ button { cursor: pointer; background: none; border: none; }
     const sw = L.width, sh = L.height;
     // Width designed ~304px: keep scale ≈ 1 so plaque type stays readable; never shrink to fit denser.
     const fit = Math.min(1, (cw - 8) / sw);
-    const readable = Math.max(0.92, fit);
+    const markH = L.markH || 28;
+    const nameMin = 16 / markH;
+    const readable = Math.max(nameMin, Math.min(1.05, fit));
 
     inner.style.width = sw + "px";
     inner.style.height = sh + "px";
@@ -4547,8 +4627,91 @@ button { cursor: pointer; background: none; border: none; }
     svg.style.userSelect = "none";
     svg.style.webkitUserSelect = "none";
 
+    // 任意缩放下：被画布上、下、左、右边缘切开的牌位整块藏起；完整可见或完全在画布外的牌位不动。
+    // 选中描边（.lr-sel-tag）画在牌位组外：牌位被藏时必须同步藏起，否则边缘只剩一截朱红描边。
+    const hideCutPlaques = () => {
+      const cr0 = canvas.getBoundingClientRect();
+      const L0 = cr0.left + canvas.clientLeft, T0 = cr0.top + canvas.clientTop;
+      const R0 = L0 + canvas.clientWidth, B0 = T0 + canvas.clientHeight;
+      const E = 0.6;
+      const hideIfCut = (g, parts) => {
+        let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+        parts.forEach((el) => {
+          const q = el.getBoundingClientRect();
+          if (q.width < 0.5 || q.height < 0.5) return;
+          l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom);
+        });
+        if (!isFinite(l)) { g.style.visibility = ""; return false; }
+        const inside = r > L0 && l < R0 && b > T0 && t < B0;
+        const whole = l >= L0 - E && r <= R0 + E && t >= T0 - E && b <= B0 + E;
+        const hide = inside && !whole;
+        g.style.visibility = hide ? "hidden" : "";
+        return hide;
+      };
+      const hiddenIds = new Set();
+      inner.querySelectorAll("g[data-lr-node]").forEach((g) => {
+        const shape = g.querySelector(".lr-plaque, .lr-hub-box") || g;
+        if (hideIfCut(g, [shape, ...g.querySelectorAll(".lr-seal")])) {
+          const id = g.getAttribute("data-lr-node");
+          if (id) hiddenIds.add(id);
+        }
+      });
+      // 房支淡底/左边色条：被边缘切开时整块隐藏，避免底部露出半截朱红竖条
+      inner.querySelectorAll("g[data-lr-branch]").forEach((g) => {
+        hideIfCut(g, [...g.querySelectorAll("rect")]);
+      });
+      inner.querySelectorAll("g.lr-sel-tag").forEach((g) => {
+        if (g.classList.contains("lr-cand-tag")) return;
+        if (state.ttSelected && hiddenIds.has(state.ttSelected)) {
+          g.style.visibility = "hidden";
+          return;
+        }
+        const parts = [...g.querySelectorAll(".lr-sel-ring, rect, circle, text, line")];
+        hideIfCut(g, parts.length ? parts : [g]);
+      });
+    };
     const apply = () => {
       inner.style.transform = "translate(" + lrCam.tx.toFixed(1) + "px," + lrCam.ty.toFixed(1) + "px) scale(" + lrCam.s.toFixed(4) + ")";
+      hideCutPlaques();
+      const head = document.getElementById("lr-genhead");
+      if (head) {
+        const spans = [...head.querySelectorAll("span")];
+        const placed = [];
+        const minGap = 30;
+        spans.forEach((el) => {
+          const x = lrCam.tx + Number(el.dataset.x) * lrCam.s;
+          el.style.left = x.toFixed(1) + "px";
+          const clash = placed.some((px) => Math.abs(px - x) < minGap);
+          if (clash) {
+            el.style.opacity = "0";
+            el.style.visibility = "hidden";
+          } else {
+            el.style.opacity = "1";
+            el.style.visibility = "visible";
+            placed.push(x);
+          }
+          // 世次标签只要被画布左/右边缘切到一点就整块隐藏；完整在画布内的不动。
+          if (el.style.visibility !== "hidden") {
+            const hw = (el.offsetWidth || 21) / 2;
+            const cvw = canvas.clientWidth;
+            if (x - hw < 0.5 || x + hw > cvw - 0.5) {
+              el.style.opacity = "0";
+              el.style.visibility = "hidden";
+            }
+          }
+        });
+        const vis = spans.filter((el) => el.style.visibility !== "hidden");
+        if (vis.length >= 3) {
+          const a = parseFloat(vis[0].style.left), b = parseFloat(vis[1].style.left);
+          if (b - a < minGap) {
+            spans.forEach((el, i) => {
+              const keep = i === 0 || i === spans.length - 1;
+              el.style.opacity = keep ? "1" : "0";
+              el.style.visibility = keep ? "visible" : "hidden";
+            });
+          }
+        }
+      }
     };
     const clamp = () => {
       const W = sw * lrCam.s, H = sh * lrCam.s;
@@ -4580,10 +4743,12 @@ button { cursor: pointer; background: none; border: none; }
     const camCtrl = createAdvancedCamera({
       stage: canvas,
       softPad: 36,
+      pinch: true, // 手机全谱：双指捏合缩放
+      nodeSelector: "[data-lr-node]", // 停稳后把半截牌位推入/推出，不要用桌面树的 data-dt-node
       contentW: () => sw,
       contentH: () => sh,
-      minScale: () => Math.max(0.92, fit * 0.96),
-      maxScale: () => 1.8,
+      minScale: () => Math.max(0.35, fit * 0.45), // 可缩到总览；开场仍用可读比例
+      maxScale: () => 2.2,
       s: lrCam.s,
       tx: lrCam.tx,
       ty: lrCam.ty,
@@ -4610,7 +4775,7 @@ button { cursor: pointer; background: none; border: none; }
         return { top, bottom: top + canvas.clientHeight };
       };
       const boxes = () => {
-        const els = [...inner.querySelectorAll("[data-pb-node], .pb-genlabel")];
+        const els = [...inner.querySelectorAll("[data-pb-node], [data-lr-node], .pb-genlabel")];
         inner.querySelectorAll(".pb-chip").forEach((t) => {
           const prev = t.previousElementSibling;
           els.push(prev && prev.tagName && prev.tagName.toLowerCase() === "rect" ? prev : t);
@@ -4651,7 +4816,7 @@ button { cursor: pointer; background: none; border: none; }
       applyTopClip();
     };
     const edgeItems = () => {
-      const els = [...inner.querySelectorAll("[data-pb-node], .pb-genlabel")];
+      const els = [...inner.querySelectorAll("[data-pb-node], [data-lr-node], .pb-genlabel")];
       inner.querySelectorAll(".pb-chip").forEach((t) => {
         const prev = t.previousElementSibling;
         els.push(prev && prev.tagName && prev.tagName.toLowerCase() === "rect" ? prev : t);
@@ -4701,6 +4866,67 @@ button { cursor: pointer; background: none; border: none; }
         render();
       });
     });
+
+    // 全谱：鼠标的 click 会因 setPointerCapture 落在画布上，因此记住按下时的人物。
+    const lrNodes = inner.querySelectorAll("[data-lr-node]");
+    if (lrNodes.length) {
+      lrNodes.forEach((g) => {
+        if (getComputedStyle(g).pointerEvents !== "none") g.style.cursor = "pointer";
+      });
+      const lrNodeOf = (target) => {
+        const n = target && target.closest ? target.closest("[data-lr-node]") : null;
+        return n && inner.contains(n) ? n : null;
+      };
+      const lrPointers = new Set();
+      let lrTap = null;
+      canvas.addEventListener("pointerdown", (e) => {
+        if (e.isPrimary || lrPointers.size === 0) {
+          lrPointers.clear();
+          lrPointers.add(e.pointerId);
+          const n = lrNodeOf(e.target);
+          lrTap = {
+            id: n && n.style.visibility !== "hidden" ? n.getAttribute("data-lr-node") : null,
+            x: e.clientX,
+            y: e.clientY,
+            canceled: e.button !== 0,
+          };
+        } else {
+          lrPointers.add(e.pointerId);
+          if (lrTap) lrTap.canceled = true;
+        }
+      }, true);
+      canvas.addEventListener("pointermove", (e) => {
+        if (lrTap && lrPointers.has(e.pointerId) && Math.hypot(e.clientX - lrTap.x, e.clientY - lrTap.y) > 8) {
+          lrTap.canceled = true;
+        }
+      }, true);
+      const finishLRPointer = (e) => {
+        lrPointers.delete(e.pointerId);
+        if (lrTap) {
+          if (e.type === "pointercancel" || Math.hypot(e.clientX - lrTap.x, e.clientY - lrTap.y) > 8) lrTap.canceled = true;
+        }
+      };
+      canvas.addEventListener("pointerup", finishLRPointer, true);
+      canvas.addEventListener("pointercancel", finishLRPointer, true);
+      canvas.addEventListener("click", (e) => {
+        const direct = lrNodeOf(e.target);
+        const tap = lrTap;
+        lrTap = null;
+        if (e.target.closest && e.target.closest("button,a,input,[data-pb-node]")) return;
+        const id = tap ? tap.id : (direct ? direct.getAttribute("data-lr-node") : null);
+        if (!id) return;
+        e.stopPropagation();
+        if (camCtrl.wasMoved() || (tap && tap.canceled)) return;
+        if (!state.lrTree || !state.lrTree.byId[id]) return;
+        if (state.ttSelected === id) {
+          state.ttSelected = null;
+        } else {
+          state.ttSelected = id;
+          state.selectedId = id;
+        }
+        render();
+      });
+    }
 
     const sx = document.getElementById("lr-strip-close");
     if (sx) sx.onclick = (e) => { e.stopPropagation(); state.ttSelected = null; render(); };
@@ -4782,6 +5008,15 @@ button { cursor: pointer; background: none; border: none; }
     });
     const byId = {};
     list.forEach((n) => { byId[n.p.id] = n; });
+    // 所选之人没有后人而以父母为图首时：父母牌位原本位于全部子女的中点，往往远在屏幕之外。
+    // 只把图首（父母）挪到与所选之人同一高度，使开图即见父母与相邻兄弟姊妹；其他人的位置不动。
+    {
+      const selN = state.ttSelected && byId[state.ttSelected];
+      if (selN && selN !== root && selN.parentNode === root && !selN.children.length && root.children.length > 1) {
+        root.cy = selN.cy;
+        root.alignedToSel = true;
+      }
+    }
     const adoptedChildIds = new Set(graph.links.map((l) => l.to));
     const hasCont = list.some((n) => n.cont > 0);
     const width = 16 + (gens.length - 1) * FG_COL + FG_W / 2 + (hasCont ? 46 : 14);
@@ -4861,7 +5096,7 @@ button { cursor: pointer; background: none; border: none; }
   function renderPhoneFiveGenView() {
     const sb = currentSandbox();
     const all = peopleList();
-    const counts = { main: all.filter((x) => x.branch === "main").length, unplaced: all.filter((x) => x.branch === "unplaced").length, side: all.filter((x) => x.branch === "side").length };
+    const counts = { main: ttBuildFullGraph("main").members.length, unplaced: ttBuildFullGraph("unplaced").members.length, side: ttBuildFullGraph("side").members.length };
     const q = (state.phoneSearch || "").trim();
     const branch = state.branchFilter;
     const F = buildFiveGen(branch);
@@ -4903,7 +5138,7 @@ button { cursor: pointer; background: none; border: none; }
     return (
       '<div class="mp-tree-wrap tt-wrap lr-wrap fg-wrap">' +
         '<div class="mp-topbar">' +
-          '<div class="mp-topbar-id"><span class="mp-topbar-hall">' + esc(sb.hall) + '</span><span class="mp-topbar-title">世系图</span></div>' +
+          '<div class="mp-topbar-id"><span class="mp-topbar-hall">堂号·' + esc(sb.hall) + '</span></div>' +
           '<div class="tt-seg" role="tablist"><button data-tt-view="all">全谱</button><button class="active" data-tt-view="close">近看</button></div>' +
           '<div class="mp-topbar-spacer"></div>' +
           (q ? '<span class="tt-hit-count">' + hitCount + '</span>' : "") +
@@ -4922,10 +5157,7 @@ button { cursor: pointer; background: none; border: none; }
         '<div class="tt-canvas lr-canvas fg-canvas" id="fg-canvas" data-fg-key="' + esc(branch + ":" + (F ? F.rootId : "")) + '">' +
           '<div class="tt-inner" id="fg-inner">' + (F ? renderFiveGenSvg(F, q) : "") + '</div>' +
           '<div class="fg-sticky-layer" id="fg-sticky-layer"></div>' +
-          '<div class="tt-tools fg-tools">' +
-            '<button data-fg-zoom="in" aria-label="放大">＋</button>' +
-            '<button data-fg-zoom="out" aria-label="缩小">－</button>' +
-          '</div>' +
+          '<!-- pinch/drag zoom only -->' +
         '</div>' +
         '<div class="tt-legend lr-legend">' +
           '<span><i class="lg-m"></i>男</span><span><i class="lg-f"></i>女</span><span><i class="lg-o"></i>外孙</span><span><i class="lr-lg-a">继</i>出继</span>' +
@@ -5236,8 +5468,8 @@ button { cursor: pointer; background: none; border: none; }
       '<div class="mp-tree-wrap tt-wrap">' +
         '<div class="mp-topbar">' +
           '<div class="mp-topbar-id">' +
-            '<span class="mp-topbar-hall">' + esc(sb.hall) + '</span>' +
-            '<span class="mp-topbar-title">世系图</span>' +
+            '<span class="mp-topbar-hall">堂号·' + esc(sb.hall) + '</span>' +
+            '' +
           '</div>' +
           '<div class="tt-seg" role="tablist">' +
             '<button data-tt-view="all">全谱</button>' +
@@ -5265,11 +5497,7 @@ button { cursor: pointer; background: none; border: none; }
         '<div class="tt-canvas ' + (ttState.overview ? "tt-overview" : "") + '" id="tt-canvas" data-tt-key="' + esc(branch) + '">' +
           '<div class="tt-genrail" id="tt-genrail">' + labels.map((l) => '<span data-tt-gen="' + l.g + '" data-y="' + l.y + '">' + esc(l.text) + '</span>').join("") + '</div>' +
           '<div class="tt-inner" id="tt-inner">' + svg + '</div>' +
-          '<div class="tt-tools">' +
-            '<button data-tt-zoom="in" aria-label="放大">＋</button>' +
-            '<button data-tt-zoom="out" aria-label="缩小">－</button>' +
-            '<button data-tt-reset="1" class="tt-fit" title="恢复三世初览">复原</button>' +
-          '</div>' +
+'' +
           overviewBarHtml +
           detailHtml +
         '</div>' +
@@ -5689,7 +5917,7 @@ button { cursor: pointer; background: none; border: none; }
 
     nodes.forEach((n) => {
       if (n.ring === 0) {
-        n.x = cx; n.y = cy; n.vx = 0; n.vy = 0; n._baseA = 0; n._baseR = 0;
+        n.x = cx; n.y = cy; n.vx = 0; n.vy = 0; if (n._phase == null) n._phase = (nodes.indexOf(n) * 1.7) % (Math.PI * 2); n._baseA = 0; n._baseR = 0;
       }
     });
 
@@ -5718,65 +5946,74 @@ button { cursor: pointer; background: none; border: none; }
     placeArc(siblings, Math.PI * 0.92, Math.PI * 1.08, R1 * 1.2);
     placeArc(otherR1, -Math.PI * 0.95, -Math.PI * 0.82, R1);
 
-    // Aspect-match: stretch seed bbox to canvas aspect so fitAll fills BOTH axes.
-    {
-      const xs0 = nodes.map((n) => n.x);
-      const ys0 = nodes.map((n) => n.y);
-      let minX0 = Math.min(...xs0), maxX0 = Math.max(...xs0);
-      let minY0 = Math.min(...ys0), maxY0 = Math.max(...ys0);
-      let bw0 = Math.max(60, maxX0 - minX0);
-      let bh0 = Math.max(60, maxY0 - minY0);
-      const midX0 = (minX0 + maxX0) / 2;
-      const midY0 = (minY0 + maxY0) / 2;
-      const targetAspect = W / Math.max(1, H);
-      const curAspect = bw0 / bh0;
-      if (curAspect > targetAspect * 1.02) {
-        const kY = curAspect / targetAspect;
-        nodes.forEach((n) => {
-          if (n.ring === 0) return;
-          n.y = midY0 + (n.y - midY0) * kY;
-        });
-      } else if (curAspect < targetAspect * 0.92) {
-        const kX = targetAspect / curAspect;
-        nodes.forEach((n) => {
-          if (n.ring === 0) return;
-          n.x = midX0 + (n.x - midX0) * kX;
-        });
-      }
-      // Mild vertical breath so the open view is not a flat clump — capped at 1.35×.
-      {
-        const ys = nodes.map((n) => n.y);
-        const minY = Math.min(...ys), maxY = Math.max(...ys);
-        const span = Math.max(40, maxY - minY);
-        const want = Math.min(H * 0.62, span * 1.35);
-        if (span < want) {
-          const mid = (minY + maxY) / 2;
-          const k = want / span;
-          nodes.forEach((n) => {
-            if (n.ring === 0) return;
-            n.y = mid + (n.y - mid) * k;
-          });
-        }
-      }
-      nodes.forEach((n) => {
-        if (n.ring === 0) { n.x = cx; n.y = cy; n._baseR = 0; n._baseA = 0; return; }
-        n._baseR = Math.hypot(n.x - cx, n.y - cy);
-        n._baseA = Math.atan2(n.y - cy, n.x - cx);
-      });
-    }
+    // No anisotropic stretch: keep the radial seed circular.
+    nodes.forEach((n) => {
+      if (n.ring === 0) { n.x = cx; n.y = cy; n._baseR = 0; n._baseA = 0; return; }
+      n._baseR = Math.hypot(n.x - cx, n.y - cy);
+      n._baseA = Math.atan2(n.y - cy, n.x - cx);
+    });
 
     // Ring-2: orbit near their connecting ring-1 person
-    ring2.forEach((n, i) => {
+    const ring2Groups = new Map();
+    ring2.forEach((n) => {
       const link = edges.find((e) => (e.from === n.id || e.to === n.id) && (nodeById[e.from]?.ring === 1 || nodeById[e.to]?.ring === 1));
       let anchor = null;
       if (link) anchor = nodeById[link.from]?.ring === 1 ? nodeById[link.from] : nodeById[link.to];
-      const a = anchor ? (anchor._baseA || 0) + (i % 5 - 2) * 0.16 : (i / Math.max(1, ring2.length)) * Math.PI * 2;
-      const r = (anchor ? (anchor._baseR || R1) : R1) + Math.min(W, H) * (isPhone ? 0.10 : 0.12);
-      n.x = cx + Math.cos(a) * r;
-      n.y = cy + Math.sin(a) * r;
-      n.vx = 0; n.vy = 0;
-      n._baseA = a; n._baseR = r;
+      const key = anchor ? anchor.id : "_";
+      if (!ring2Groups.has(key)) ring2Groups.set(key, { anchor, list: [] });
+      ring2Groups.get(key).list.push(n);
     });
+    ring2Groups.forEach((grp) => {
+      const anchor = grp.anchor;
+      const list = grp.list;
+      const baseA = anchor ? (anchor._baseA || 0) : Math.PI / 2;
+      const baseR = (anchor ? (anchor._baseR || R1) : R1) + Math.min(W, H) * (isPhone ? 0.16 : 0.12);
+      const spread = Math.min(1.15, 0.28 * Math.max(1, list.length - 1));
+      list.forEach((n, i) => {
+        const t = list.length === 1 ? 0 : (i / (list.length - 1) - 0.5);
+        const a = baseA + t * spread * 2;
+        const r = baseR + (i % 2) * (isPhone ? 18 : 10);
+        n.x = cx + Math.cos(a) * r;
+        n.y = cy + Math.sin(a) * r;
+        n.vx = 0; n.vy = 0;
+        n._baseA = a; n._baseR = r;
+      });
+    });
+
+    // Phone: radial layout around the focused person (roughly circular), no vertical stretch.
+    if (isPhone) {
+      const put = (n, a, r) => {
+        n.x = cx + Math.cos(a) * r; n.y = cy + Math.sin(a) * r * 2.0; n.vx = 0; n.vy = 0;
+        n._baseA = a; n._baseR = r;
+      };
+      const base = Math.min(W, H);
+      const r1 = nodes.filter((n) => n.ring === 1);
+      const N1 = Math.max(1, r1.length);
+      // ring-1 evenly around the circle, starting at the top
+      const order = [...parents, ...spouses, ...siblings, ...children, ...otherR1].filter((n, i, arr) => r1.includes(n) && arr.indexOf(n) === i);
+      r1.forEach((n) => { if (!order.includes(n)) order.push(n); });
+      order.forEach((n, i) => put(n, -Math.PI / 2 + (i / N1) * Math.PI * 2, base * 0.30));
+      const groups = new Map();
+      ring2.forEach((n) => {
+        const link = edges.find((e) => (e.from === n.id || e.to === n.id) && (nodeById[e.from]?.ring === 1 || nodeById[e.to]?.ring === 1));
+        const anchor = link ? (nodeById[link.from]?.ring === 1 ? nodeById[link.from] : nodeById[link.to]) : null;
+        const key = anchor ? anchor.id : "_";
+        if (!groups.has(key)) groups.set(key, { anchor, list: [] });
+        groups.get(key).list.push(n);
+      });
+      const glist = [...groups.values()].sort((g1, g2) => (g1.anchor ? g1.anchor._baseA : 0) - (g2.anchor ? g2.anchor._baseA : 0));
+      glist.forEach((grp) => {
+        const baseA = grp.anchor ? grp.anchor._baseA : Math.PI / 2;
+        const list = grp.list;
+        const sector = (Math.PI * 2) / N1;
+        list.forEach((n, i) => {
+          const t = list.length === 1 ? 0 : (i / (list.length - 1) - 0.5);
+          const a = baseA + t * sector * 0.9;
+          const r = base * (0.50 + (i % 2) * 0.05);
+          put(n, a, r);
+        });
+      });
+    }
 
     const edgeColor = (type) => {
       if (type === "spouse") return "#D9534F";
@@ -5787,6 +6024,13 @@ button { cursor: pointer; background: none; border: none; }
     svgEl.setAttribute("viewBox", "0 0 " + W + " " + H);
     svgEl.innerHTML = `
       <defs>
+        <filter id="focus-name-halo" x="-40%" y="-60%" width="180%" height="220%" color-interpolation-filters="sRGB">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="3.2" result="fat"/>
+          <feGaussianBlur in="fat" stdDeviation="0.9" result="soft"/>
+          <feFlood flood-color="#11100E" flood-opacity="1" result="ink"/>
+          <feComposite in="ink" in2="soft" operator="in" result="halo"/>
+          <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
         <filter id="glow-gold" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="3" result="blur"/>
           <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -5880,6 +6124,7 @@ button { cursor: pointer; background: none; border: none; }
       graphCam.fitS = graphCam.s;
       graphCam.tx = W / 2 - midX * graphCam.s;
       graphCam.ty = H / 2 - midY * graphCam.s;
+      // Phone: keep the graph vertically centred (ty already centres midY).
       applyCam();
     };
 
@@ -5955,23 +6200,33 @@ button { cursor: pointer; background: none; border: none; }
     const nodeEls = nodes.map((n) => {
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
       g.style.cursor = "pointer";
-      const radius = n.ring === 0 ? (isPhone ? 11 : 14) : n.ring === 1 ? (isPhone ? 7.5 : 9.5) : (isPhone ? 6 : 7.5);
+      // Obsidian-like depth: focus large/bright, ring-1 clear, ring-2 smaller/softer
+      const radius = n.ring === 0 ? (isPhone ? 14.5 : 22) : n.ring === 1 ? (isPhone ? 7.8 : 9.2) : (isPhone ? 3.6 : 3.8);
 
       if (n.ring === 0) {
         const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        halo.setAttribute("r", String(radius + 6));
-        halo.setAttribute("fill", "rgba(213,176,108,0.16)");
+        halo.setAttribute("r", String(radius + (isPhone ? 8 : 11)));
+        halo.setAttribute("fill", "rgba(213,176,108,0.22)");
         halo.setAttribute("stroke", "none");
         g.appendChild(halo);
+        const halo2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        halo2.setAttribute("r", String(radius + (isPhone ? 14 : 18)));
+        halo2.setAttribute("fill", "rgba(213,176,108,0.08)");
+        halo2.setAttribute("stroke", "none");
+        g.appendChild(halo2);
       }
 
       const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
       circle.setAttribute("r", String(radius));
-      circle.setAttribute("fill", n.ring === 0 ? "#D5B06C" : (n.person.kind === "inlaw" ? "#D9534F" : "#C8BDA8"));
+      const fill = n.ring === 0 ? "#D5B06C"
+        : (n.person.kind === "inlaw" ? (n.ring === 2 ? "#B85A57" : "#D9534F")
+        : (n.ring === 2 ? "#8A8074" : "#C8BDA8"));
+      circle.setAttribute("fill", fill);
       circle.setAttribute("stroke", n.ring === 0 ? "#F5E6C8" : "none");
-      circle.setAttribute("stroke-width", n.ring === 0 ? "1.4" : "0");
+      circle.setAttribute("stroke-width", n.ring === 0 ? "1.6" : "0");
       if (n.ring === 0) circle.setAttribute("filter", "url(#glow-gold)");
       g.appendChild(circle);
+      g.setAttribute("opacity", n.ring === 0 ? "1" : n.ring === 1 ? "0.97" : (isPhone ? "0.86" : "0.74"));
 
       // Label group — position updated each tick to sit radially outward, with collision nudge
       const lg = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -5982,9 +6237,9 @@ button { cursor: pointer; background: none; border: none; }
       if (n.relLabel && n.ring !== 0) {
         const rel = document.createElementNS("http://www.w3.org/2000/svg", "text");
         rel.setAttribute("text-anchor", "middle");
-        rel.setAttribute("y", "-11");
-        rel.setAttribute("fill", n.person.kind === "inlaw" ? "#E58B88" : "rgba(213,176,108,0.85)");
-        rel.setAttribute("font-size", isPhone ? "8.5" : "9.5");
+        rel.setAttribute("y", n.ring === 2 ? "-9" : "-11");
+        rel.setAttribute("fill", n.person.kind === "inlaw" ? (n.ring === 2 ? (isPhone ? "#E08A86" : "#D98A86") : "#E58B88") : (n.ring === 2 ? (isPhone ? "rgba(213,176,108,0.82)" : "rgba(213,176,108,0.80)") : "rgba(213,176,108,0.85)"));
+        rel.setAttribute("font-size", n.ring === 2 ? (isPhone ? "7" : "8") : (isPhone ? "8.5" : "9.5"));
         rel.setAttribute("font-family", "PingFang SC, sans-serif");
         rel.textContent = n.relLabel.slice(0, 3);
         lg.appendChild(rel);
@@ -5992,13 +6247,24 @@ button { cursor: pointer; background: none; border: none; }
       const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
       text.setAttribute("text-anchor", "middle");
       text.setAttribute("y", n.relLabel && n.ring !== 0 ? "4" : "0.35em");
-      text.setAttribute("fill", n.ring === 0 ? "#F5E6C8" : "#E8E0D2");
-      text.setAttribute("font-size", n.ring === 0 ? (isPhone ? "18" : "20") : (isPhone ? "15.5" : "17"));
-      text.setAttribute("font-weight", n.ring === 0 ? "600" : "500");
+      text.setAttribute("fill", n.ring === 0 ? "#F5E6C8" : n.ring === 2 ? (isPhone ? "#DDD5C8" : "#D2C9BA") : "#E8E0D2");
+      text.setAttribute("font-size", n.ring === 0 ? (isPhone ? "20" : "24") : n.ring === 1 ? (isPhone ? "14" : "15") : (isPhone ? "10.5" : "11"));
+      text.setAttribute("font-weight", n.ring === 0 ? "600" : n.ring === 1 ? "500" : "400");
       text.setAttribute("font-family", "PingFang SC, Noto Sans CJK SC, sans-serif");
+      text.setAttribute("paint-order", "stroke");
+      text.setAttribute("stroke", "#11100E");
+      text.setAttribute("stroke-width", n.ring === 2 ? "2.0" : n.ring === 0 ? "3.6" : "3.0");
+      text.setAttribute("stroke-linejoin", "round");
       text.textContent = n.person.name;
       lg.appendChild(text);
       g.appendChild(lg);
+      if (n.ring === 0) {
+        // 焦点名：深色柔光衬底随字形扩张，填住笔画间空隙，关系线在字边即止；整组稍后移到最上层
+        lg.setAttribute("class", "node-label focus-label");
+        text.setAttribute("filter", "url(#focus-name-halo)");
+        n._focusLabel = true;
+      }
+      n._g = g;
       n._lg = lg;
       n._labelW = (n.person.name.length + (n.relLabel ? 1 : 0)) * (isPhone ? 9.5 : 11.2);
       n._labelH = n.relLabel && n.ring !== 0 ? 28 : 16;
@@ -6041,6 +6307,20 @@ button { cursor: pointer; background: none; border: none; }
       });
 
       nodesLayer.appendChild(g);
+      if (n._focusLabel) {
+        let top = svgEl.querySelector(".cam-layer > .focus-label-layer");
+        if (!top) {
+          top = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          top.setAttribute("class", "focus-label-layer");
+          top.style.pointerEvents = "none";
+          svgEl.querySelector(".cam-layer").appendChild(top);
+        }
+        const hold = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        hold.setAttribute("class", "focus-label-hold");
+        top.appendChild(hold);
+        hold.appendChild(lg);
+        n._lgHold = hold;
+      }
       return { n, g };
     });
 
@@ -6120,9 +6400,9 @@ button { cursor: pointer; background: none; border: none; }
       let dy = ev.deltaY;
       if (ev.deltaMode === 1) dy *= 16;
       if (ev.deltaMode === 2) dy *= b.height;
-      const factor = Math.exp(-dy * 0.0018);
-      const hi = Math.max(graphCam.fitS || 1, 0.8) * 1.25;
-      const lo = Math.max(0.45, (graphCam.fitS || 1) * 0.7);
+      const factor = Math.exp(-dy * 0.0036);
+      const hi = Math.max(graphCam.fitS || 1, 0.8) * (isPhone ? 1.35 : 2.4);
+      const lo = Math.max(isPhone ? 0.45 : 0.35, (graphCam.fitS || 1) * (isPhone ? 0.65 : 0.45));
       const ns = Math.max(lo, Math.min(hi, graphCam.s * factor));
       const k = ns / graphCam.s;
       graphCam.tx = mx - (mx - graphCam.tx) * k;
@@ -6187,7 +6467,7 @@ button { cursor: pointer; background: none; border: none; }
           add((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5, above * 0.85 - extra * 0.5, 1.7 + k * 2);
           add(-((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5), above * 0.85 - extra * 0.5, 1.8 + k * 2);
         });
-        if (n.ring === 0) { cands.length = 0; add(0, -22, 0); add(0, 26, 1); add(30, -18, 2); add(-30, -18, 2); }
+        if (n.ring === 0) { cands.length = 0; add(0, (14.5 + 14) * s + 6 + 12, 0); } // 焦点名固定在金点与外光晕下方
         let best = null;
         cands.forEach((c) => {
           const cxL = nx + c.dx, cyL = ny + c.dy - (n.relLabel && n.ring !== 0 ? 0 : 0);
@@ -6213,7 +6493,7 @@ button { cursor: pointer; background: none; border: none; }
       // Desktop: short radial lift. Then separate overlaps and clamp on-screen.
       nodes.forEach((n) => {
         if (n.ring === 0) {
-          n._lox = 0; n._loy = -(isPhone ? 22 : 26);
+          n._lox = 0; n._loy = isPhone ? -22 : 70; // 桌面焦点名放在金点与外光晕（r=40）下方，留出间隙
         } else if (isPhone) {
           const preferBelow = n.y < H * 0.70;
           n._lox = (n.x >= cx ? 1 : -1) * Math.min(10, n._labelW * 0.12);
@@ -6272,6 +6552,17 @@ button { cursor: pointer; background: none; border: none; }
       if (isPhone) placePhoneLabels();
       nodes.forEach((n) => {
         if (n._lg) n._lg.setAttribute("transform", "translate(" + n._lox.toFixed(1) + "," + n._loy.toFixed(1) + ")");
+        if (n._lgHold && n._lgHold.parentNode) {
+          const host = n._g;
+          const base = (host && host.getAttribute("transform")) || n._lgHold.getAttribute("data-base") || "";
+          if (host) n._lgHold.setAttribute("data-base", base);
+          n._lgHold.setAttribute("transform", base);
+          if (host) {
+            const op = host.getAttribute("opacity");
+            if (op != null) n._lgHold.setAttribute("opacity", op); else n._lgHold.removeAttribute("opacity");
+            n._lgHold.style.visibility = host.style.visibility || "";
+          }
+        }
       });
     }
 
@@ -6323,6 +6614,7 @@ button { cursor: pointer; background: none; border: none; }
     // Force layout: strong charge so names stay apart; springs by relation type
     let ticks = 0;
     let didFit = false;
+    let phoneKy = 1;
     const charge = isPhone ? 5600 : 12000;
     function tick() {
       ticks++;
@@ -6331,7 +6623,7 @@ button { cursor: pointer; background: none; border: none; }
           const a = nodes[i], b = nodes[j];
           let dx = b.x - a.x, dy = b.y - a.y;
           let dist2 = dx * dx + dy * dy;
-          if (dist2 < 25) { dx = (Math.random() - 0.5) * 2; dy = (Math.random() - 0.5) * 2; dist2 = dx * dx + dy * dy; }
+          if (dist2 < 36) { dist2 = 36; if (!dx && !dy) { dx = 0.01; dy = 0.01; } }
           const dist = Math.sqrt(dist2);
           // Extra separation when labels would overlap
           const minDist = 36 + (a._labelW + b._labelW) * 0.15;
@@ -6356,27 +6648,42 @@ button { cursor: pointer; background: none; border: none; }
       });
       for (const n of nodes) {
         if (n === dragNode) continue;
-        // Soft pull toward structured seed so layout stays readable
+        // Soft pull + ethereal drift (飘渺): slow float, never hard-snaps
         if (n.ring !== 0 && n._baseR) {
-          const tx = cx + Math.cos(n._baseA) * n._baseR;
-          const ty = cy + Math.sin(n._baseA) * n._baseR;
-          n.vx += (tx - n.x) * (isPhone ? 0.045 : 0.02);
-          n.vy += (ty - n.y) * (isPhone ? 0.045 : 0.02);
+          const phase = n._phase != null ? n._phase : 0;
+          const ang = n._baseA + Math.sin(ticks * 0.0075 + phase) * 0.020;
+          const rr = n._baseR * (1 + Math.sin(ticks * 0.0055 + phase * 1.7) * 0.007);
+          const tx = cx + Math.cos(ang) * rr;
+          const ty = cy + Math.sin(ang) * rr * (isPhone ? 2.0 : 1);
+          n.vx += (tx - n.x) * (isPhone ? 0.030 : 0.010);
+          n.vy += (ty - n.y) * (isPhone ? 0.055 : 0.010);
         }
-        if (n.ring === 0) { n.vx += (cx - n.x) * 0.05; n.vy += (cy - n.y) * 0.05; }
-        n.vx *= 0.86;
-        n.vy *= 0.86;
+        if (n.ring === 0) { n.vx += (cx - n.x) * 0.04; n.vy += (cy - n.y) * 0.04; }
+        n.vx *= 0.94;
+        n.vy *= 0.94;
         n.x += n.vx;
         n.y += n.vy;
         // Hard orbit cap — prevents phone force blow-ups that shrink the camera to pin-dots.
         if (n.ring !== 0) {
-          const maxR = Math.min(W, H) * (isPhone ? 0.42 : 0.55);
           const dx = n.x - cx, dy = n.y - cy;
-          const dist = Math.hypot(dx, dy) || 1;
-          if (dist > maxR) {
-            n.x = cx + (dx / dist) * maxR;
-            n.y = cy + (dy / dist) * maxR;
-            n.vx *= 0.4; n.vy *= 0.4;
+          if (isPhone) {
+            const rx = Math.min(W, H) * 0.56, ry = rx * 2.0;
+            const k = Math.hypot(dx / rx, dy / ry);
+            if (k > 1) {
+              const tx = cx + dx / k, ty = cy + dy / k;
+              n.x += (tx - n.x) * 0.35;
+              n.y += (ty - n.y) * 0.35;
+              n.vx *= 0.75; n.vy *= 0.75;
+            }
+          } else {
+            const maxR = Math.min(W, H) * 0.55;
+            const dist = Math.hypot(dx, dy) || 1;
+            if (dist > maxR) {
+              const pull = 0.35;
+              n.x = n.x + (cx + (dx / dist) * maxR - n.x) * pull;
+              n.y = n.y + (cy + (dy / dist) * maxR - n.y) * pull;
+              n.vx *= 0.75; n.vy *= 0.75;
+            }
           }
         }
       }
@@ -6398,28 +6705,35 @@ button { cursor: pointer; background: none; border: none; }
       });
       if (ticks % 2 === 0) resolveLabelOffsets();
 
-      if (!didFit && ticks === 50) {
+      // One gentle early fit only — repeated refits at 120/210 looked like jumps.
+      if (!didFit && ticks === 36) {
         fitAllNodes(isPhone ? 0.08 : 0.09);
         softClampGraph(true);
         applyCam();
+        resolveLabelOffsets();
+        if (isPhone) containPhoneGraph();
+        if (isPhone) {
+          // Centre the settled graph (dots + names) vertically so spare room is split
+          // above and below instead of one large empty band.
+          const sr = svgEl.getBoundingClientRect();
+          if (sr.height > 10) {
+            const { sy } = svgPx();
+            let y0 = Infinity, y1 = -Infinity;
+            svgEl.querySelectorAll(".nodes-layer > g, .node-label").forEach((el) => {
+              const b = el.getBoundingClientRect();
+              if (b.width < 1 || b.height < 1) return;
+              y0 = Math.min(y0, b.top); y1 = Math.max(y1, b.bottom);
+            });
+            if (isFinite(y0)) {
+              const dy = (sr.top + sr.bottom) / 2 - (y0 + y1) / 2;
+              graphCam.ty += dy * sy;
+              applyCam();
+            }
+          }
+        }
         didFit = true;
       }
-      if (didFit && ticks === 120) {
-        fitAllNodes(isPhone ? 0.07 : 0.08);
-        softClampGraph(true);
-        applyCam();
-      }
-
-      const energy = nodes.reduce((sum, n) => sum + n.vx * n.vx + n.vy * n.vy, 0);
-      if (ticks < 200 || dragNode || energy > 0.05) {
-        graphAnimFrame = requestAnimationFrame(tick);
-      } else {
-        fitAllNodes(isPhone ? 0.06 : 0.07);
-        softClampGraph(true);
-        applyCam();
-        resolveLabelOffsets();
-        containPhoneGraph();
-      }
+      graphAnimFrame = requestAnimationFrame(tick);
     }
     tick();
   }
@@ -6500,7 +6814,7 @@ button { cursor: pointer; background: none; border: none; }
       <div class="tree-canvas-view">
         <div class="tree-header-band">
           <div>
-            <div style="font-size:11px;letter-spacing:0.2em;color:var(--gold);margin-bottom:6px;">${esc(sb.hall)} · 世系目录树</div>
+            <div style="font-size:11px;letter-spacing:0.2em;color:var(--gold);margin-bottom:6px;">堂号·${esc(sb.hall)} · 世系目录树</div>
             <h1>${esc(sb.bookTitle)}</h1>
             <p>${esc(sb.subtitle)} · 点击任意族人进入 Obsidian 风格 Wiki 关系星图</p>
           </div>
@@ -6800,6 +7114,15 @@ button { cursor: pointer; background: none; border: none; }
     let vx = 0, vy = 0, inertiaRaf = null, zoomRaf = null;
     let dragging = false, moved = false, last = null, lastT = 0;
     let zoomTarget = null;
+    // 双指捏合（仅手机全谱开启）：连续跟随两指距离，两指中点下的内容保持在中点下。
+    const pinchOn = !!opts.pinch;
+    const pinchPts = new Map();
+    let pinching = false, pinchUsed = false, pinchDist = 0, pinchMid = null, dragPointer = null;
+    const pinchInfo = () => {
+      const [a, b] = [...pinchPts.values()];
+      const rect = stage.getBoundingClientRect();
+      return { dist: Math.hypot(a.x - b.x, a.y - b.y), mid: { x: (a.x + b.x) / 2 - rect.left, y: (a.y + b.y) / 2 - rect.top } };
+    };
 
     const stopInertia = () => { if (inertiaRaf) cancelAnimationFrame(inertiaRaf); inertiaRaf = null; };
     const stopZoomAnim = () => { if (zoomRaf) cancelAnimationFrame(zoomRaf); zoomRaf = null; zoomTarget = null; };
@@ -6985,6 +7308,25 @@ button { cursor: pointer; background: none; border: none; }
       if (opts.ignoreTarget && opts.ignoreTarget(e.target)) return;
       stopInertia();
       stopZoomAnim();
+      if (pinchOn) {
+        if (e.isPrimary || pinchPts.size === 0) { pinchPts.clear(); pinching = false; pinchUsed = false; }
+        pinchPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        if (pinchPts.size >= 2) {
+          pinching = true;
+          pinchUsed = true;
+          dragging = false;
+          last = null;
+          moved = true;
+          vx = 0; vy = 0;
+          const info = pinchInfo();
+          pinchDist = info.dist;
+          pinchMid = info.mid;
+          e.preventDefault();
+          return;
+        }
+        dragPointer = e.pointerId;
+      }
       dragging = true;
       moved = false;
       last = { x: e.clientX, y: e.clientY };
@@ -6996,6 +7338,28 @@ button { cursor: pointer; background: none; border: none; }
     });
 
     stage.addEventListener("pointermove", (e) => {
+      if (pinchOn && pinchPts.has(e.pointerId)) {
+        pinchPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pinching) {
+          if (pinchPts.size >= 2 && pinchDist > 0 && pinchMid) {
+            const info = pinchInfo();
+            const lo = typeof minScale === "function" ? minScale() : minScale;
+            const hi = typeof maxScale === "function" ? maxScale() : maxScale;
+            const ns = Math.max(lo, Math.min(hi, cam.s * (info.dist / pinchDist)));
+            const k = ns / cam.s;
+            cam.tx = info.mid.x - (pinchMid.x - cam.tx) * k;
+            cam.ty = info.mid.y - (pinchMid.y - cam.ty) * k;
+            cam.s = ns;
+            pinchDist = info.dist;
+            pinchMid = info.mid;
+            moved = true;
+            softClamp(false);
+            apply();
+          }
+          return;
+        }
+        if (e.pointerId !== dragPointer) return;
+      }
       if (!dragging || !last) return;
       const dx = e.clientX - last.x, dy = e.clientY - last.y;
       if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
@@ -7013,7 +7377,35 @@ button { cursor: pointer; background: none; border: none; }
       apply();
     });
 
-    const endDrag = () => {
+    const endDrag = (e) => {
+      if (pinchOn && e && e.pointerId != null && pinchPts.has(e.pointerId)) {
+        pinchPts.delete(e.pointerId);
+        if (pinching) {
+          moved = true;
+          vx = 0; vy = 0;
+          if (pinchPts.size >= 2) {
+            const info = pinchInfo();
+            pinchDist = info.dist; pinchMid = info.mid;
+            return;
+          }
+          pinching = false;
+          if (pinchPts.size === 1 && e.type !== "pointercancel") {
+            const [pid, pt] = [...pinchPts.entries()][0];
+            dragPointer = pid;
+            dragging = true;
+            last = { x: pt.x, y: pt.y };
+            lastT = performance.now();
+            return;
+          }
+          dragging = false;
+          last = null;
+          stage.style.cursor = "grab";
+          softClamp(true);
+          apply();
+          return;
+        }
+        if (e.type === "lostpointercapture" && pinchPts.size > 0) return;
+      }
       if (!dragging) return;
       dragging = false;
       last = null;
@@ -7040,9 +7432,10 @@ button { cursor: pointer; background: none; border: none; }
       let dy = e.deltaY;
       if (e.deltaMode === 1) dy *= 16;
       if (e.deltaMode === 2) dy *= stage.clientHeight;
-      // exponential: ~1% per 10px trackpad, smooth for mouse notches
-      const factor = Math.exp(-dy * 0.0018);
-      zoomTo(cam.s * factor, mx, my, Math.abs(dy) > 40);
+      // Continuous zoom: trackpad pixels and mouse notches both apply immediately
+      // (no 90ms tween per notch — that felt stepped / not nimble)
+      const factor = Math.exp(-dy * 0.0036);
+      zoomTo(cam.s * factor, mx, my, false);
     }, { passive: false });
 
     // Block native drag of images/text
@@ -7054,7 +7447,7 @@ button { cursor: pointer; background: none; border: none; }
       apply,
       softClamp,
       zoomTo,
-      wasMoved: () => moved,
+      wasMoved: () => moved || (pinchOn && pinchUsed),
       resetMoved: () => { moved = false; },
       setScale: (s, tx, ty) => { cam.s = s; if (tx != null) cam.tx = tx; if (ty != null) cam.ty = ty; apply(); },
       destroyHints: () => ({ dragging: () => dragging })
@@ -7101,7 +7494,7 @@ button { cursor: pointer; background: none; border: none; }
       if (isRoot) rootX = x + w / 2;
     });
     const padX = 32, padY = 24;
-    const READABLE = 0.74;
+    const READABLE = 0.68;
     // Near-tree band: roughly gens 1–4
     const focusLimit = sh * 0.48;
     let minY = Infinity, maxY = -Infinity;
@@ -7126,12 +7519,12 @@ button { cursor: pointer; background: none; border: none; }
 
     const camCtrl = createAdvancedCamera({
       stage,
-      softPad: 24,
+      softPad: 36,
       nodeSelector: "[data-dt-node]",
       contentW: () => sw,
       contentH: () => sh,
-      minScale: () => 0.68,
-      maxScale: () => Math.max(s0 * 5, 3.2),
+      minScale: () => 0.42,
+      maxScale: () => Math.max(s0 * 5.5, 3.6),
       s: s0,
       tx: tx0,
       ty: ty0,
@@ -7142,31 +7535,43 @@ button { cursor: pointer; background: none; border: none; }
     });
     camCtrl.softClamp(true);
     camCtrl.apply();
-    const OPEN_FLOOR = 0.68;
+    const OPEN_FLOOR = 0.52;
     const forceClearHalves = () => {
       const stageEl = document.getElementById("dt-stage");
       if (!stageEl) return;
       const sr = stageEl.getBoundingClientRect();
+      const M = 8;
       let dx = 0, dy = 0;
-      stageEl.querySelectorAll("[data-dt-node]").forEach((g) => {
+      const items = [...stageEl.querySelectorAll("[data-dt-node]")];
+      items.forEach((g) => {
         const b = g.getBoundingClientRect();
         const ix = Math.max(0, Math.min(b.right, sr.right) - Math.max(b.left, sr.left));
         const iy = Math.max(0, Math.min(b.bottom, sr.bottom) - Math.max(b.top, sr.top));
         if (ix <= 0 || iy <= 0) return;
-        const fully = b.left >= sr.left - 1 && b.right <= sr.right + 1
-          && b.top >= sr.top - 1 && b.bottom <= sr.bottom + 1;
-        if (fully) return;
+        const slicedR = b.left < sr.right - 0.4 && b.right > sr.right - M;
+        const slicedL = b.right > sr.left + 0.4 && b.left < sr.left + M;
+        const slicedB = b.top < sr.bottom - 0.4 && b.bottom > sr.bottom - M;
+        const slicedT = b.bottom > sr.top + 0.4 && b.top < sr.top + M;
+        if (!slicedR && !slicedL && !slicedB && !slicedT) return;
         const ratio = (ix * iy) / Math.max(1, b.width * b.height);
-        if (ratio >= 0.92) {
-          if (b.left < sr.left) dx = Math.max(dx, sr.left + 4 - b.left);
-          if (b.right > sr.right) dx = Math.min(dx === 0 ? (sr.right - 4 - b.right) : dx, sr.right - 4 - b.right);
-          if (b.top < sr.top) dy = Math.max(dy, sr.top + 4 - b.top);
-          if (b.bottom > sr.bottom) dy = Math.min(dy === 0 ? (sr.bottom - 4 - b.bottom) : dy, sr.bottom - 4 - b.bottom);
+        const mostlyIn = ratio >= 0.55 && b.right <= sr.right + 1 && b.left >= sr.left - 1 && b.bottom <= sr.bottom + 1 && b.top >= sr.top - 1;
+        if (mostlyIn || ratio >= 0.72) {
+          if (slicedL) dx = Math.max(dx, sr.left + M - b.left);
+          if (slicedR) dx = Math.min(dx === 0 ? (sr.right - M - b.right) : dx, sr.right - M - b.right);
+          if (slicedT) dy = Math.max(dy, sr.top + M - b.top);
+          if (slicedB) dy = Math.min(dy === 0 ? (sr.bottom - M - b.bottom) : dy, sr.bottom - M - b.bottom);
         } else {
-          if (b.left < sr.left && b.right > sr.left) dx = Math.min(dx, sr.left - b.right - 12);
-          if (b.right > sr.right && b.left < sr.right) dx = Math.max(dx, sr.right - b.left + 12);
-          if (b.top < sr.top && b.bottom > sr.top) dy = Math.min(dy, sr.top - b.bottom - 12);
-          if (b.bottom > sr.bottom && b.top < sr.bottom) dy = Math.max(dy, sr.bottom - b.top + 12);
+          if (b.left < sr.left && b.right > sr.left) dx = Math.min(dx, sr.left - b.right - M);
+          if (b.right > sr.right && b.left < sr.right) dx = Math.max(dx, sr.right - b.left + M);
+          if (b.top < sr.top && b.bottom > sr.top) dy = Math.min(dy, sr.top - b.bottom - M);
+          if (b.bottom > sr.bottom && b.top < sr.bottom) dy = Math.max(dy, sr.bottom - b.top + M);
+          // fully inside but too close to an edge: nudge inward so the plaque is not flush
+          if (b.left >= sr.left && b.right <= sr.right && b.top >= sr.top && b.bottom <= sr.bottom) {
+            if (slicedR) dx = Math.min(dx === 0 ? (sr.right - M - b.right) : dx, sr.right - M - b.right);
+            if (slicedL) dx = Math.max(dx, sr.left + M - b.left);
+            if (slicedB) dy = Math.min(dy === 0 ? (sr.bottom - M - b.bottom) : dy, sr.bottom - M - b.bottom);
+            if (slicedT) dy = Math.max(dy, sr.top + M - b.top);
+          }
         }
       });
       if (dx || dy) {
@@ -7606,30 +8011,22 @@ button { cursor: pointer; background: none; border: none; }
       bodyHtml = renderPhoneTreeView();
     } else if (state.view === "wiki") {
       bodyHtml = `
-        <div style="height:100%;display:flex;flex-direction:column;background:#11100E;color:#F2ECE1;">
-          <div style="height:62%;min-height:320px;position:relative;flex-shrink:0;">
+        <div style="height:100%;display:flex;flex-direction:column;background:#11100E;color:#F2ECE1;position:relative;">
+          <div style="flex:1;min-height:0;position:relative;">
             <svg id="obsidian-svg-phone" class="graph-svg" style="width:100%;height:100%;display:block;"></svg>
-            <div style="position:absolute;top:10px;left:12px;font-size:10.5px;color:var(--obs-gold);letter-spacing:0.14em;background:rgba(17,16,14,0.75);padding:4px 8px;border:1px solid var(--obs-border);">OBSIDIAN WIKI · ${esc(p.name)}</div>
-            <button style="position:absolute;top:10px;right:12px;font-size:11px;color:#141210;background:var(--obs-gold);padding:4px 10px;border-radius:2px;font-weight:600;" data-open-attr="${esc(p.id)}">属性页 →</button>
-          </div>
-          <div style="flex:1;min-height:0;overflow-y:auto;background:rgba(23,21,18,0.96);border-top:1px solid var(--obs-border);padding:12px 16px;">
-            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
-              <span style="font-family:var(--serif);font-size:20px;font-weight:600;">${esc(p.name)}</span>
-              <span style="font-size:11.5px;color:var(--obs-muted);">${esc(p.genLabel || "")}</span>
+            <div style="position:absolute;top:10px;left:12px;right:12px;display:flex;align-items:center;gap:8px;pointer-events:none;">
+              <div style="font-size:12px;color:var(--obs-gold);letter-spacing:0.12em;background:rgba(17,16,14,0.8);padding:5px 8px;border:1px solid var(--obs-border);white-space:nowrap;">星图 · ${esc(p.name)}</div>
+              <div style="display:flex;gap:6px;pointer-events:auto;margin-left:auto;">
+                <button class="hud-btn ${state.graphDepth === 2 ? "active" : ""}" data-graph-depth="2" style="pointer-events:auto;">亲族星图</button>
+                <button class="hud-btn ${state.graphDepth === 1 ? "active" : ""}" data-graph-depth="1" style="pointer-events:auto;">直系近亲</button>
+              </div>
             </div>
-            <div style="font-size:12px;color:#CFC7B8;line-height:1.7;margin-bottom:12px;">
-              ${esc([p.hang, ziHaoText(p), p.birth ? "生：" + p.birth : "", p.lifespan].filter(Boolean).join(" · ") || "轻触下方人物标签进入属性与影像页")}
-            </div>
-            <div style="font-size:10px;letter-spacing:0.16em;color:var(--obs-gold);margin-bottom:8px;">关联人物（点击进入 Wiki）</div>
-            <div class="wiki-links-group">
-              ${pars.map((x) => `<button class="wiki-backlink" data-select-wiki="${esc(x.person.id)}"><span class="rel-badge">${esc(x.role)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
-              ${sps.map((x) => `<button class="wiki-backlink" data-select-wiki="${esc(x.person.id)}"><span class="rel-badge">${esc(x.title)}</span>[[ ${esc(x.person.name)} ]]</button>`).join("")}
-              ${kids.map((c) => `<button class="wiki-backlink" data-select-wiki="${esc(c.id)}"><span class="rel-badge">子女</span>[[ ${esc(c.name)} ]]</button>`).join("")}
-            </div>
+            <button style="position:absolute;top:48px;right:12px;font-size:11px;color:#141210;background:var(--obs-gold);padding:4px 10px;border-radius:2px;font-weight:600;" data-open-attr="${esc(p.id)}">属性页 →</button>
+            
           </div>
         </div>
       `;
-    } else if (state.view === "attr") {
+} else if (state.view === "attr") {
       bodyHtml = `
         <div style="padding:16px 16px 28px;">
           <div style="display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:16px;">
@@ -7794,7 +8191,7 @@ button { cursor: pointer; background: none; border: none; }
                         (b) => `
                         <div class="sandbox-card" data-enter-sandbox="${esc(b.id)}">
                           <div>
-                            <div class="sandbox-card-name">${esc(b.hall)} · ${esc(b.bookTitle)}</div>
+                            <div class="sandbox-card-name">堂号·${esc(b.hall)} · 《${esc(b.bookTitle)}》</div>
                             <div class="sandbox-card-meta">账号：${esc(b.account)} · 实录 ${b.people.length} 人</div>
                           </div>
                           <span style="color:var(--cinnabar);font-size:12px;">进入 →</span>
@@ -7864,7 +8261,7 @@ button { cursor: pointer; background: none; border: none; }
               <div class="book-meta-row">
                 <img src="${BADGE_URI}" alt="badge"/>
                 <div>
-                  <div class="book-title">${esc(sb.hall)} · 夙然族谱</div>
+                  <div class="book-title">堂号·${esc(sb.hall)} · 夙然族谱</div>
                   <div class="book-sub">${esc(sb.bookTitle)}</div>
                 </div>
               </div>
@@ -8073,6 +8470,10 @@ button { cursor: pointer; background: none; border: none; }
           treeEl.innerHTML = renderSidebarTree();
           bindTreeRowClicks();
 
+        }
+      };
+    }
+
     // Keep the ancestor trail scrolled so the current person stays in view
     const crumbRail = document.querySelector(".mp-trail .mp-crumb-rail");
     if (crumbRail) crumbRail.scrollLeft = crumbRail.scrollWidth;
@@ -8149,9 +8550,6 @@ button { cursor: pointer; background: none; border: none; }
         render();
       };
     });
-        }
-      };
-    }
 
     document.querySelectorAll("[data-branch]").forEach((btn) => {
       btn.onclick = () => {
