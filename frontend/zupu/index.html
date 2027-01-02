@@ -3164,6 +3164,91 @@ button { cursor: pointer; background: none; border: none; }
   stroke: var(--cinnabar);
   stroke-width: 1.1;
 }
+
+
+/* r37: desktop star-map HUD buttons stay on one line */
+.hud-controls { flex-shrink: 0; }
+.hud-controls .hud-btn, .hud-btn { white-space: nowrap; flex-shrink: 0; }
+
+/* 与小程序一致的族谱纸面牌位 */
+/* ===== 牌位重设计：暖象牙实心纸牌 ===== */
+.tt-shadow{ fill: #6B5436; fill-opacity: 0.17; stroke: none; }
+.lr-shadow{ fill: #6B5436; fill-opacity: 0.18; stroke: none; }
+.tt-mark{ fill: #A68243; stroke: none; }
+.lr-markdot{ fill: #A68243; stroke: none; }
+.tt-node.f .tt-mark{ fill: #B5645A; }
+.lr-mark.f .lr-markdot{ fill: #B5645A; }
+.tt-node.outer .tt-mark{ fill: #9A7A3C; }
+.lr-mark.outer .lr-markdot{ fill: #9A7A3C; }
+.tt-plaque{ stroke-width: 0.75; }
+.tt-node.m .tt-plaque{ fill: #FBF3E1; stroke: rgba(92,72,48,0.62); }
+.tt-node.f .tt-plaque{ fill: #F8E9E1; stroke: rgba(150,92,82,0.6); }
+.tt-node.outer .tt-plaque{ fill: #F1E7CB; stroke: rgba(150,118,60,0.66); stroke-dasharray: none; }
+.tt-node.root .tt-plaque{ fill: #FBF1DC; stroke: rgba(158,42,43,0.78); stroke-width: 0.9; }
+.tt-node.root .tt-mark{ fill: #9E2A2B; }
+.tt-node.lineage .tt-plaque{ fill: #F8E8DC; stroke: rgba(158,42,43,0.62); stroke-width: 0.85; }
+.tt-node.sel .tt-plaque{ fill: #F5DCD0; stroke: rgba(158,42,43,0.85); stroke-width: 1.05; }
+.tt-node.hit .tt-plaque{ fill: #F4D6C9; stroke: rgba(158,42,43,0.9); stroke-width: 1.1; }
+.tt-node.sel .tt-mark, .tt-node.hit .tt-mark, .tt-node.lineage .tt-mark{ fill: #9E2A2B; }
+.tt-node.sel .tt-name, .tt-node.hit .tt-name, .tt-node.lineage .tt-name{ fill: #6E1F20; }
+.tt-overview .tt-plaque{ stroke-width: 0.9; }
+.tt-overview .tt-node.root .tt-plaque{ stroke-width: 1.1; }
+.tt-edges path{ stroke: rgba(104,82,56,0.78); stroke-width: 1.35; }
+.tt-edges-active path{ stroke-width: 1.9; }
+.lr-plaque{ stroke-width: 0.7; }
+.lr-mark.m .lr-plaque{ fill: #FBF3E1; stroke: rgba(92,72,48,0.66); }
+.lr-mark.f .lr-plaque{ fill: #F8E9E1; stroke: rgba(150,92,82,0.62); }
+.lr-mark.outer .lr-plaque{ fill: #F1E7CB; stroke: rgba(150,118,60,0.68); stroke-dasharray: none; stroke-width: 0.75; }
+.lr-mark.root .lr-plaque{ fill: #FBF1DC; stroke: rgba(158,42,43,0.8); stroke-width: 0.9; }
+.lr-mark.root .lr-markdot{ fill: #9E2A2B; }
+.lr-mark.lineage.m .lr-plaque, .lr-mark.lineage.f .lr-plaque{ fill: #F8E8DC; stroke: rgba(158,42,43,0.62); stroke-width: 0.8; }
+.lr-mark.lineage.outer .lr-plaque{ fill: #F6E2D2; stroke: rgba(158,42,43,0.62); stroke-width: 0.8; }
+.lr-mark.sel .lr-plaque{ fill: #F5DCD0; stroke: rgba(158,42,43,0.88); stroke-width: 1; }
+.lr-mark.hit .lr-plaque{ fill: #F4D6C9; stroke: rgba(158,42,43,0.9); stroke-width: 1.05; }
+.lr-mark.cand .lr-plaque, .lr-mark.cand .lr-hub-box{ stroke: rgba(158,42,43,0.9); stroke-width: 1.1; }
+.lr-mark.sel .lr-markdot, .lr-mark.hit .lr-markdot, .lr-mark.lineage .lr-markdot{ fill: #9E2A2B; }
+.lr-mark.root .lr-plaque-text, .lr-mark.lineage .lr-plaque-text, .lr-mark.sel .lr-plaque-text{ fill: #6E1F20; }
+.lr-hub-box{ fill: #FBF3E1; stroke: rgba(92,72,48,0.66); stroke-width: 0.7; }
+.lr-mark.hub.sel .lr-hub-box, .lr-mark.hub.lineage .lr-hub-box{ fill: #F5DCD0; stroke: rgba(158,42,43,0.85); stroke-width: 1; }
+.lr-edges path{ stroke: rgba(104,82,56,0.8); stroke-width: 1.2; }
+.lr-edges-active path{ stroke-width: 1.8; }
+
+/* 网页世系目录树：与小程序一致的纸面牌位 */
+.dt-shadow{ fill:#6B5436; fill-opacity:.17; stroke:none; pointer-events:none; }
+.dt-mark{ fill:#A68243; stroke:none; pointer-events:none; }
+.dt-plaque{ stroke-width:.9; }
+.dt-node.m .dt-plaque{ fill:#FBF3E1; stroke:rgba(92,72,48,.62); }
+.dt-node.f .dt-plaque{ fill:#F8E9E1; stroke:rgba(150,92,82,.6); }
+.dt-node.outer .dt-plaque{ fill:#F1E7CB; stroke:rgba(150,118,60,.66); stroke-dasharray:none; }
+.dt-node.f .dt-mark{ fill:#B5645A; }
+.dt-node.outer .dt-mark{ fill:#9A7A3C; }
+.dt-node.founder .dt-plaque{ stroke-width:1.05; }
+.dt-node.root .dt-plaque{ fill:#FBF1DC; stroke:rgba(158,42,43,.78); stroke-width:1.1; }
+.dt-node.root .dt-mark{ fill:#9E2A2B; }
+.dt-node.f .dt-name{ fill:#742527; }
+.dt-node.outer .dt-name{ fill:#6B5836; }
+.dt-node.root .dt-name{ fill:#6E1F20; }
+.dt-node.lineage .dt-plaque{ fill:#F8E8DC; stroke:rgba(158,42,43,.62); stroke-width:1; stroke-dasharray:none; }
+.dt-node.lineage.outer .dt-plaque{ fill:#F6E2D2; }
+.dt-node.sel .dt-plaque{ fill:#F5DCD0; stroke:rgba(158,42,43,.88); stroke-width:1.3; stroke-dasharray:none; }
+.dt-node.hit .dt-plaque{ fill:#F4D6C9; stroke:rgba(158,42,43,.9); stroke-width:1.35; stroke-dasharray:none; }
+.dt-node.sel .dt-mark,.dt-node.hit .dt-mark,.dt-node.lineage .dt-mark{ fill:#9E2A2B; }
+.dt-node.sel .dt-name,.dt-node.hit .dt-name,.dt-node.lineage .dt-name{ fill:#6E1F20; }
+.dt-edges path{ stroke:rgba(104,82,56,.78); stroke-width:1.35; }
+.dt-edges-active path{ stroke-width:1.9; }
+.dt-legend .dt-lg{ border:1px solid rgba(92,72,48,.62); background:#FBF3E1; border-radius:2px; }
+.dt-legend .dt-lg.f{ border-color:rgba(150,92,82,.6); background:#F8E9E1; border-radius:2px; }
+.dt-legend .dt-lg.o{ border-color:rgba(150,118,60,.66); background:#F1E7CB; border-style:solid; border-radius:2px; }
+.dt-legend .dt-lg.a{ background:var(--gold); border-color:var(--gold); }
+.tt-legend .lg-m{ border:1px solid rgba(92,72,48,.62); background:#FBF3E1; border-radius:2px; }
+.tt-legend .lg-f{ border:1px solid rgba(150,92,82,.6); background:#F8E9E1; border-radius:2px; }
+.tt-legend .lg-o{ border:1px solid rgba(150,118,60,.66); background:#F1E7CB; border-radius:2px; }
+
+/* 投影使用滤镜，保持原有牌位边界、搜索居中与缩放 */
+.dt-plaque{ filter:drop-shadow(1px 2px 0 rgba(107,84,54,.17)); }
+.tt-node .tt-plaque{ filter:drop-shadow(.8px 1.6px 0 rgba(107,84,54,.17)); }
+.tt-node.fg-node .tt-plaque{ filter:drop-shadow(.9px 1.8px 0 rgba(107,84,54,.17)); }
+.lr-plaque,.lr-hub-box{ filter:drop-shadow(.6px 1.1px 0 rgba(107,84,54,.18)); }
 </style>
 </head>
 <body>
@@ -3511,6 +3596,41 @@ button { cursor: pointer; background: none; border: none; }
     return hay.includes(q);
   }
 
+
+  // 搜索定位：多个命中时优先姓名完全相同，其次姓名以查询开头，其次姓名包含，再次字号/排行/世代。
+  function searchBestMatch(list, q) {
+    if (!q) return null;
+    let best = null, bestScore = Infinity;
+    list.forEach((n, i) => {
+      const p = n.p || n;
+      if (!ttMatches(p, q)) return;
+      const name = String(p.name || "");
+      let sc;
+      if (name === q) sc = 0;
+      else if (name.startsWith(q)) sc = 1;
+      else if (name.includes(q)) sc = 2;
+      else sc = 3;
+      if (sc < bestScore) { bestScore = sc; best = { id: p.id, node: n, index: i }; }
+    });
+    return best;
+  }
+
+  // 象牙牌竖排姓名：给顶端穿孔留出一条空带，y 按 alphabetic 基线给出（与小程序一致）。
+  function plaqueGlyphLayout(mw, mh, count, holeCy, holeR, fsMax) {
+    const n = Math.max(1, count);
+    const ASC = 0.90, DESC_MID = 0.52;
+    const topSafe = holeCy + holeR + Math.max(1.3, mh * 0.045);
+    const botSafe = mh - Math.max(1.2, mh * 0.04);
+    const avail = botSafe - topSafe;
+    const k = ASC + DESC_MID + (n - 1) * 1.06;
+    const fs = Math.max(3, Math.min(fsMax, avail / k));
+    const first = topSafe + ASC * fs;
+    const last = botSafe - DESC_MID * fs;
+    const ys = [];
+    for (let i = 0; i < n; i++) ys.push(n === 1 ? (first + last) / 2 : first + (last - first) * i / (n - 1));
+    return { fs, ys };
+  }
+
   function ttPlaqueName(p) {
     const name = String(p.name || "");
     if (name.length > 4) {
@@ -3732,7 +3852,7 @@ button { cursor: pointer; background: none; border: none; }
         q ? (ttMatches(p, q) ? "hit" : "dim") : "",
       ].filter(Boolean).join(" ");
 
-      const rx = p.gender === "f" ? 12 : (n.isRoot ? 3 : 2);
+      const rx = p.gender === "f" ? 3 : (n.isRoot ? 3 : 2.5);
       const charStep = n.isRoot ? 17 : 15;
       const textBlockH = (n.chars.length - 1) * charStep;
       const startY = n.h / 2 - textBlockH / 2 + 4.5;
@@ -3765,7 +3885,7 @@ button { cursor: pointer; background: none; border: none; }
 
       body += '<g class="' + cls + '" data-tt-node="' + esc(p.id) + '" transform="translate(' + n.x.toFixed(1) + ' ' + n.y.toFixed(1) + ')">' +
         '<rect class="tt-plaque" width="' + n.w + '" height="' + n.h + '" rx="' + rx + '"/>' +
-        rootDoubleFrame + topCap + textSvg + adoptSeal + rootSpouseSvg +
+        rootDoubleFrame + '<circle class="tt-mark" cx="' + (n.w / 2) + '" cy="4.2" r="1.7"/>' + textSvg + adoptSeal + rootSpouseSvg +
       '</g>';
 
       // 可展开支系胶囊（位于折叠牌位正下方，清晰标示下辖子孙人数）
@@ -4039,7 +4159,7 @@ button { cursor: pointer; background: none; border: none; }
 
       const mw = isRoot ? L.markW + 1.2 : L.markW;
       const mh = isRoot ? L.markH + 4.4 : L.markH;
-      const rx = kindCls === "m" ? (isRoot ? 1.5 : 1.1) : mh / 2;
+      const rx = Math.min(2.2, mw * 0.16);
 
       if (isHub) {
         const nm = ttPlaqueName(p);
@@ -4056,12 +4176,11 @@ button { cursor: pointer; background: none; border: none; }
       } else {
         const nm = ttPlaqueName(p);
         const chars = Array.from(nm);
-        const fs = Math.min(mw * 0.72, mh / Math.max(1, chars.length) * 0.78);
-        const step = chars.length ? mh / chars.length : mh;
+        const lay = plaqueGlyphLayout(mw, mh, chars.length, Math.min(3.2, mh * 0.11), Math.min(1.25, mw * 0.085), Math.min(mw * 0.72, mh / Math.max(1, chars.length) * 0.78));
+        const fs = lay.fs;
         let vt = "";
         chars.forEach((ch, i) => {
-          const cy = (i + 0.5) * step;
-          vt += '<text class="lr-plaque-text" x="' + (mw / 2).toFixed(1) + '" y="' + cy.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="' + fs.toFixed(1) + '">' + esc(ch) + '</text>';
+          vt += '<text class="lr-plaque-text" x="' + (mw / 2).toFixed(1) + '" y="' + lay.ys[i].toFixed(2) + '" text-anchor="middle" dominant-baseline="alphabetic" font-size="' + fs.toFixed(1) + '">' + esc(ch) + '</text>';
         });
         const seal = L.adoptedChildIds.has(p.id)
           ? '<g class="lr-seal" transform="translate(' + (mw + 0.8).toFixed(1) + ' -2.5)"><rect width="6" height="6" rx="1"/><text x="3" y="4.6" text-anchor="middle">继</text></g>'
@@ -4069,6 +4188,7 @@ button { cursor: pointer; background: none; border: none; }
         body += '<g class="' + cls + '" data-lr-node="' + esc(p.id) + '" transform="translate(' + (n.cx - mw / 2).toFixed(1) + ' ' + (n.cy - mh / 2).toFixed(1) + ')">' +
           '<rect class="lr-hit" x="-5" y="-2.5" width="' + (mw + 10) + '" height="' + (mh + 5) + '"/>' +
           '<rect class="lr-plaque" width="' + mw + '" height="' + mh + '" rx="' + rx.toFixed(1) + '"/>' +
+          '<circle class="lr-markdot" cx="' + (mw / 2).toFixed(1) + '" cy="' + Math.min(3.2, mh * 0.11).toFixed(1) + '" r="' + Math.min(1.25, mw * 0.085).toFixed(2) + '"/>' +
           vt + seal + '</g>';
       }
     });
@@ -4523,12 +4643,12 @@ button { cursor: pointer; background: none; border: none; }
             '<button class="active" data-tt-view="all">全谱</button>' +
             '<button data-tt-view="close">近看</button>' +
           '</div>' +
+          '<button class="mp-search-toggle ' + (searchShown ? "active" : "") + '" id="phone-search-toggle" aria-label="搜索族人">⌕</button>' +
           '<div class="mp-topbar-spacer"></div>' +
           (q ? '<span class="tt-hit-count">' + hitCount + '</span>' : "") +
           '<button class="mp-branch-toggle ' + (branch !== "main" ? "filtered" : "") + (state.phoneBranchMenu ? " open" : "") + '" id="phone-branch-toggle">' +
             '<span>' + branchName + ' ' + branchCount + '</span><span class="caret">▾</span>' +
           '</button>' +
-          '<button class="mp-search-toggle ' + (searchShown ? "active" : "") + '" id="phone-search-toggle" aria-label="搜索族人">⌕</button>' +
         '</div>' +
         branchMenuHtml +
         (searchShown
@@ -4600,6 +4720,58 @@ button { cursor: pointer; background: none; border: none; }
         }
       };
     });
+  }
+
+  let lrPhoneCamCtrl = null;
+  let phoneSearchCentered = "";
+  let phoneSearchHold = false;
+  // 手机世系（网页里的小程序预览）：搜索后把最佳命中平移到画布正中，保持当前缩放。
+  function centerPhoneSearchHit() {
+    const q = (state.phoneSearch || "").trim();
+    if (!q) { phoneSearchCentered = ""; phoneSearchHold = false; return; }
+    const all = lrIsComplete();
+    const T = all ? state.lrTree : state.fgTree;
+    if (!T || !T.list) return;
+    const best = searchBestMatch(T.list, q);
+    if (!best) return;
+    const sel = all ? "[data-lr-node]" : "[data-fg-node]";
+    const canvas = document.querySelector(all ? ".lr-canvas" : ".fg-canvas") || document.querySelector(".tt-canvas");
+    if (!canvas) return;
+    const g = [...canvas.querySelectorAll(sel)].find((el) => (el.getAttribute("data-lr-node") || el.getAttribute("data-fg-node")) === best.id);
+    if (!g) return;
+    const key = (all ? "all|" : "close|") + q + "|" + best.id;
+    if (key === phoneSearchCentered) return;
+    const cr = canvas.getBoundingClientRect();
+    const r = g.getBoundingClientRect();
+    let dx = (cr.left + cr.width / 2) - (r.left + r.width / 2);
+    let dy = (cr.top + cr.height / 2) - (r.top + r.height / 2);
+    // 不够凸显时放大到标准可读尺寸；已经更大则保持，绝不缩小。
+    // 全谱牌位本身矮（约 28px），标准需约 2.6 才像桌面近看那样可读；近看牌位大，1.0 即可。
+    const std = all ? 2.6 : 1.0;
+    if (all) {
+      if (!lrPhoneCamCtrl) return;
+      const cam = lrPhoneCamCtrl.cam;
+      if (cam.s < std - 0.001) {
+        lrPhoneCamCtrl.setScale(std, cam.tx, cam.ty);
+        const r2 = g.getBoundingClientRect();
+        dx = (cr.left + cr.width / 2) - (r2.left + r2.width / 2);
+        dy = (cr.top + cr.height / 2) - (r2.top + r2.height / 2);
+      }
+      lrPhoneCamCtrl.setScale(cam.s, cam.tx + dx, cam.ty + dy);
+    } else {
+      const inner = canvas.querySelector("#fg-inner") || g.closest("[style*='transform']");
+      if (fgCam.s < std - 0.001) {
+        fgCam.s = std;
+        if (inner) inner.style.transform = "translate(" + fgCam.tx.toFixed(1) + "px," + fgCam.ty.toFixed(1) + "px) scale(" + fgCam.s.toFixed(4) + ")";
+        const r2 = g.getBoundingClientRect();
+        dx = (cr.left + cr.width / 2) - (r2.left + r2.width / 2);
+        dy = (cr.top + cr.height / 2) - (r2.top + r2.height / 2);
+      }
+      fgCam.tx += dx; fgCam.ty += dy;
+      if (inner) inner.style.transform = "translate(" + fgCam.tx.toFixed(1) + "px," + fgCam.ty.toFixed(1) + "px) scale(" + fgCam.s.toFixed(4) + ")";
+    }
+    phoneSearchCentered = key;
+    phoneSearchHold = true;
   }
 
   function mountLRCanvas() {
@@ -4676,41 +4848,28 @@ button { cursor: pointer; background: none; border: none; }
       const head = document.getElementById("lr-genhead");
       if (head) {
         const spans = [...head.querySelectorAll("span")];
-        const placed = [];
-        const minGap = 30;
-        spans.forEach((el) => {
+        const cvw = canvas.clientWidth;
+        const items = spans.map((el) => {
+          const g = Number(el.dataset.lrGen || el.dataset.g || 0);
           const x = lrCam.tx + Number(el.dataset.x) * lrCam.s;
-          el.style.left = x.toFixed(1) + "px";
-          const clash = placed.some((px) => Math.abs(px - x) < minGap);
-          if (clash) {
-            el.style.opacity = "0";
-            el.style.visibility = "hidden";
-          } else {
-            el.style.opacity = "1";
-            el.style.visibility = "visible";
-            placed.push(x);
-          }
-          // 世次标签只要被画布左/右边缘切到一点就整块隐藏；完整在画布内的不动。
-          if (el.style.visibility !== "hidden") {
-            const hw = (el.offsetWidth || 21) / 2;
-            const cvw = canvas.clientWidth;
-            if (x - hw < 0.5 || x + hw > cvw - 0.5) {
-              el.style.opacity = "0";
-              el.style.visibility = "hidden";
-            }
-          }
+          const hw = (el.offsetWidth || 21) / 2;
+          return { el, g, x, hw };
         });
-        const vis = spans.filter((el) => el.style.visibility !== "hidden");
-        if (vis.length >= 3) {
-          const a = parseFloat(vis[0].style.left), b = parseFloat(vis[1].style.left);
-          if (b - a < minGap) {
-            spans.forEach((el, i) => {
-              const keep = i === 0 || i === spans.length - 1;
-              el.style.opacity = keep ? "1" : "0";
-              el.style.visibility = keep ? "visible" : "hidden";
-            });
-          }
+        let needTwo = false;
+        const ordered = items.slice().sort((a, b) => a.x - b.x);
+        for (let i = 1; i < ordered.length; i++) {
+          if (ordered[i].x - ordered[i - 1].x < 30) { needTwo = true; break; }
         }
+        items.forEach((it) => {
+          const row = needTwo ? (it.g % 2 === 0 ? 1 : 0) : 0;
+          const off = (it.x + it.hw < -1) || (it.x - it.hw > cvw + 1);
+          it.el.style.left = it.x.toFixed(1) + "px";
+          it.el.style.top = (4 + row * 14) + "px";
+          it.el.style.opacity = off ? "0" : "1";
+          it.el.style.visibility = off ? "hidden" : "visible";
+        });
+        head.style.height = ((needTwo ? 2 : 1) * 16 + 8) + "px";
+        head.style.paddingTop = "4px";
       }
     };
     const clamp = () => {
@@ -4747,7 +4906,7 @@ button { cursor: pointer; background: none; border: none; }
       nodeSelector: "[data-lr-node]", // 停稳后把半截牌位推入/推出，不要用桌面树的 data-dt-node
       contentW: () => sw,
       contentH: () => sh,
-      minScale: () => Math.max(0.35, fit * 0.45), // 可缩到总览；开场仍用可读比例
+      minScale: () => Math.max(0.35, fit * 0.45), // readable overview ~0.41; pan for the rest
       maxScale: () => 2.2,
       s: lrCam.s,
       tx: lrCam.tx,
@@ -4758,10 +4917,12 @@ button { cursor: pointer; background: none; border: none; }
       },
     });
     // sync initial
+    lrPhoneCamCtrl = camCtrl;
     camCtrl.setScale(lrCam.s, lrCam.tx, lrCam.ty);
 
     // Resting view: do not let the canvas edge cut a plaque or a branch title in half.
     const snapPhoneEdges = () => {
+      if (phoneSearchHold) return;
       // Resting view: the canvas top/bottom must fall in a gap, never through a name plaque
       // or a branch (房名) bar. Branch bars are measured by their full rounded rect, not the
       // label text inside, and a bar/plaque flush with the edge counts as cut.
@@ -4843,6 +5004,7 @@ button { cursor: pointer; background: none; border: none; }
       }
     };
     const clearTopClip = () => { canvas.style.clipPath = ""; };
+    canvas.addEventListener("pointerdown", () => { phoneSearchHold = false; });
     canvas.addEventListener("pointerdown", clearTopClip);
     canvas.addEventListener("wheel", clearTopClip, { passive: true });
     const scheduleSnap = () => { setTimeout(snapPhoneEdges, 120); setTimeout(snapPhoneEdges, 700); setTimeout(snapPhoneEdges, 1400); setTimeout(snapPhoneEdges, 2200); };
@@ -5079,7 +5241,8 @@ button { cursor: pointer; background: none; border: none; }
         : "";
       const cap = p.gender !== "f" && p.kind === "blood" ? '<line class="tt-cap" x1="3" y1="2" x2="' + (n.w - 3) + '" y2="2"/>' : "";
       body += '<g class="' + cls + '" data-fg-node="' + esc(p.id) + '" transform="translate(' + (n.cx - n.w / 2).toFixed(1) + ' ' + (n.cy - n.h / 2).toFixed(1) + ')">' +
-        '<rect class="tt-plaque" width="' + n.w + '" height="' + n.h + '" rx="' + (p.gender === "f" ? 12 : 2) + '"/>' + cap + text + seal + '</g>';
+        '<rect class="tt-plaque" width="' + n.w + '" height="' + n.h + '" rx="3"/>' +
+        '<circle class="tt-mark" cx="' + (n.w / 2) + '" cy="4.6" r="1.8"/>' + text + seal + '</g>';
       if (n.cont > 0) {
         const x = n.cx + n.w / 2;
         conts += '<g class="fg-cont" data-fg-cont="' + esc(p.id) + '">' +
@@ -5140,11 +5303,11 @@ button { cursor: pointer; background: none; border: none; }
         '<div class="mp-topbar">' +
           '<div class="mp-topbar-id"><span class="mp-topbar-hall">堂号·' + esc(sb.hall) + '</span></div>' +
           '<div class="tt-seg" role="tablist"><button data-tt-view="all">全谱</button><button class="active" data-tt-view="close">近看</button></div>' +
+          '<button class="mp-search-toggle ' + (searchShown ? "active" : "") + '" id="phone-search-toggle" aria-label="搜索族人">⌕</button>' +
           '<div class="mp-topbar-spacer"></div>' +
           (q ? '<span class="tt-hit-count">' + hitCount + '</span>' : "") +
           '<button class="mp-branch-toggle ' + (branch !== "main" ? "filtered" : "") + (state.phoneBranchMenu ? " open" : "") + '" id="phone-branch-toggle">' +
             '<span>' + branchName + ' ' + counts[branch] + '</span><span class="caret">▾</span></button>' +
-          '<button class="mp-search-toggle ' + (searchShown ? "active" : "") + '" id="phone-search-toggle" aria-label="搜索族人">⌕</button>' +
         '</div>' +
         branchMenuHtml +
         (searchShown
@@ -5874,10 +6037,443 @@ button { cursor: pointer; background: none; border: none; }
     const cap = depth >= 3 ? 42 : depth >= 2 ? 36 : 16;
     const nodes = [...nodeMap.values()].slice(0, cap);
     const allowed = new Set(nodes.map((n) => n.id));
-    const filteredEdges = edges.filter((e) => allowed.has(e.from) && allowed.has(e.to));
+    const by = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    // Local wiki graph: focus links + spouses + ring1↔ring2 spokes. Drop parent→sibling blood fans.
+    const filteredEdges = edges.filter((e) => {
+      if (!allowed.has(e.from) || !allowed.has(e.to)) return false;
+      const a = by[e.from], b = by[e.to];
+      if (!a || !b) return false;
+      if (a.ring === 0 || b.ring === 0) return true;
+      if (e.type === "spouse") return true;
+      if ((a.ring === 1 && b.ring === 2) || (a.ring === 2 && b.ring === 1)) return true;
+      return false;
+    });
+
+    // 世有 is 世连's brother (祈汉次子). He enters this graph only as 泰全's 抚父,
+    // which anchors him among 泰全's children. Tie him to 世连 instead.
+    if (allowed.has("shi_you") && allowed.has("shi_lian")) {
+      const linked = filteredEdges.some((e) => (e.from === "shi_lian" && e.to === "shi_you") || (e.from === "shi_you" && e.to === "shi_lian"));
+      if (!linked) filteredEdges.push({ from: "shi_lian", to: "shi_you", type: "sibling" });
+      for (let i = filteredEdges.length - 1; i >= 0; i--) {
+        const e = filteredEdges[i];
+        if (e.type === "adopt" && ((e.from === "shi_you" && e.to === "tai_quan") || (e.from === "tai_quan" && e.to === "shi_you"))) filteredEdges.splice(i, 1);
+      }
+    }
 
     return { nodes, edges: filteredEdges };
   }
+
+// Continuous water-like motion. Coordinates inside the controller are screen pixels.
+function createWaterMotion() {
+  const clock = () => (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const frac = v => v - Math.floor(v);
+  const smooth = v => { const x = clamp(v, 0, 1); return x * x * (3 - 2 * x); };
+  const limit = (v, max) => {
+    const len = Math.hypot(v.x, v.y);
+    if (len > max) { v.x *= max / len; v.y *= max / len; }
+    return v;
+  };
+  let env = null, last = null, active = null;
+  let pairInfo = new Map();
+
+  function wave(f) {
+    const t = f.time;
+    const p = f.w1 * t + f.p1;
+    const q = f.w2 * t + f.p2;
+    // A further slow modulation makes the path meander instead of tracing a fixed orbit.
+    const bend = 0.32 * Math.sin(f.w2 * 0.61803398875 * t + f.p2);
+    const x1 = f.a1 * Math.cos(p);
+    const y1 = f.a1 * 0.90 * Math.sin(p) * f.side;
+    const x2 = f.a2 * Math.cos(q);
+    const y2 = f.a2 * Math.sin(q) * f.side2;
+    const a = f.angle + bend;
+    return {
+      x: x1 * Math.cos(a) - y1 * Math.sin(a) + x2 * Math.cos(f.angle2) - y2 * Math.sin(f.angle2),
+      y: x1 * Math.sin(a) + y1 * Math.cos(a) + x2 * Math.sin(f.angle2) + y2 * Math.cos(f.angle2)
+    };
+  }
+
+  function screen(n) {
+    return { x: n.x * env.s + env.tx, y: n.y * env.s + env.ty };
+  }
+
+  function init(n, i) {
+    const seed = (n._phase || 0) + i * 0.173;
+    const focus = n.ring === 0;
+    const f = {
+      time: 0,
+      w1: 0.405 + 0.105 * frac(seed * 0.61803398875 + 0.17),
+      w2: 0.247 + 0.116 * frac(seed * 0.41421356237 + 0.41),
+      a1: 9.2 + 2.6 * frac(seed * 0.7320508 + 0.29),
+      a2: 4.1 + 1.3 * frac(seed * 0.236068 + 0.63),
+      p1: seed * 1.31 + i * 0.41,
+      p2: seed * 2.17 + 1.2,
+      angle: seed * 1.71 + 0.6,
+      angle2: seed * 0.93 + 2.1,
+      side: i % 2 ? -1 : 1,
+      side2: (i % 3 === 1) ? -1 : 1,
+      vx: 0, vy: 0, cx: 0, cy: 0,
+      glide: -1, follow: false,
+      targetX: 0, targetY: 0, midX: 0, midY: 0, folX: 0, folY: 0,
+      ambient: 1,
+      tau: 0.13 + 0.045 * frac(seed * 0.73 + 0.2),
+      homeX: n.x, homeY: n.y,
+      savedX: n._baseX, savedY: n._baseY
+    };
+    if (focus) { f.a1 = 2.8; f.a2 = 0.7; }
+    const w = wave(f);
+    f.wx = w.x; f.wy = w.y;
+    f.offX = 0; f.offY = 0;
+    f.centerX = -w.x; f.centerY = -w.y;
+    const initial = screen(n);
+    f.initialX = initial.x; f.initialY = initial.y;
+    n._water = f;
+    return f;
+  }
+
+  function bounds(n) {
+    const b = env.bounds, g = env.geom(n);
+    const left = Math.min(-g.r, g.lx - g.lw / 2);
+    const right = Math.max(g.r, g.lx + g.lw / 2);
+    const top = Math.min(-g.r, g.ly - g.lh / 2);
+    const bottom = Math.max(g.r, g.ly + g.lh / 2);
+    const loX = b.left - left, hiX = b.right - right;
+    const loY = b.top - top, hiY = b.bottom - bottom;
+    return {
+      loX: Math.min(loX, hiX), hiX: Math.max(loX, hiX),
+      loY: Math.min(loY, hiY), hiY: Math.max(loY, hiY)
+    };
+  }
+
+  // Compress ambient motion near the walls without bouncing or reversing it.
+  function mapAmbient(home, off, lo, hi) {
+    if (!off) return home;
+    const dir = off > 0 ? 1 : -1;
+    const d = Math.abs(off);
+    const room = dir > 0 ? hi - home : home - lo;
+    if (room <= 0) return home;
+    const margin = Math.min(24, room);
+    const start = room - margin;
+    if (d <= start) return home + off;
+    return home + dir * (start + margin * (1 - Math.exp(-(d - start) / margin)));
+  }
+
+  function inverseHome(position, off, lo, hi) {
+    if (!off) return position;
+    if (Math.abs(mapAmbient(position - off, off, lo, hi) - position) < 0.0001) return position - off;
+    let a = position - Math.abs(off) - 1;
+    let b = position + Math.abs(off) + 1;
+    for (let i = 0; i < 26; i++) {
+      const m = (a + b) / 2;
+      if (mapAmbient(m, off, lo, hi) < position) a = m;
+      else b = m;
+    }
+    return (a + b) / 2;
+  }
+
+  function limits(n) {
+    const b = bounds(n), p = screen(n), f = n._water;
+    // Avoid a jump if the initial layout or a camera pan places a node outside.
+    const hx = f.homeX * env.s + env.tx;
+    const hy = f.homeY * env.s + env.ty;
+    return {
+      loX: Math.min(b.loX, hx), hiX: Math.max(b.hiX, hx),
+      loY: Math.min(b.loY, hy), hiY: Math.max(b.hiY, hy)
+    };
+  }
+
+  function shapeDistance(a, b, pa, pb, kind) {
+    let ax = pa.x, ay = pa.y, bx = pb.x, by = pb.y, rx, ry;
+    if (kind === 0) {
+      rx = ry = a.r + b.r + 2;
+    } else if (kind === 1) {
+      ax += a.lx; ay += a.ly; bx += b.lx; by += b.ly;
+      rx = (a.lw + b.lw) / 2 + 2;
+      ry = (a.lh + b.lh) / 2 + 1;
+    } else if (kind === 2) {
+      ax += a.lx; ay += a.ly;
+      rx = a.lw / 2 + b.r + 1;
+      ry = a.lh / 2 + b.r + 1;
+    } else {
+      bx += b.lx; by += b.ly;
+      rx = b.lw / 2 + a.r + 1;
+      ry = b.lh / 2 + a.r + 1;
+    }
+    const dx = bx - ax, dy = by - ay;
+    const nx = dx / rx, ny = dy / ry;
+    const power = kind === 0 ? 2 : 4;
+    const d = kind === 0 ? Math.hypot(nx, ny) : Math.sqrt(Math.sqrt(nx ** 4 + ny ** 4));
+    return { d, dx, dy };
+  }
+
+  function save(n) {
+    const f = n._water;
+    n._baseX = f.homeX;
+    n._baseY = f.homeY;
+    f.savedX = n._baseX;
+    f.savedY = n._baseY;
+  }
+
+  function grab(n) {
+    if (!env || !n || !n._water) return false;
+    if (active) drop();
+    const f = n._water;
+    f.vx = f.vy = 0;
+    f.glide = -1;
+    f.follow = false;
+    const neighbors = new Set();
+    env.edges.forEach(e => {
+      let id = null;
+      if (e.from === n.id) id = e.to;
+      else if (e.to === n.id) id = e.from;
+      if (id == null) return;
+      const o = env.nodes.find(q => q.id === id);
+      if (o && o !== n && o.ring !== 0 && o._water) neighbors.add(o);
+    });
+    neighbors.forEach(o => {
+      const q = o._water;
+      q.follow = true;
+      q.glide = -1;
+      q.targetX = q.targetY = q.midX = q.midY = q.folX = q.folY = 0;
+    });
+    active = { n, neighbors, dx: 0, dy: 0, vx: 0, vy: 0, moved: false, lastMove: clock() };
+    return true;
+  }
+
+  function move(dx, dy) {
+    if (!active || !env) return false;
+    const n = active.n, f = n._water;
+    const p = screen(n), b = bounds(n);
+    let sx = dx * env.s, sy = dy * env.s;
+    // Preserve an initially outlying position until the user moves it inward.
+    const nx = clamp(p.x + sx, Math.min(b.loX, p.x), Math.max(b.hiX, p.x));
+    const ny = clamp(p.y + sy, Math.min(b.loY, p.y), Math.max(b.hiY, p.y));
+    sx = nx - p.x; sy = ny - p.y;
+    n.x += sx / env.s; n.y += sy / env.s;
+    const hx = nx < b.loX || nx > b.hiX ? nx - f.offX : inverseHome(nx, f.offX, b.loX, b.hiX);
+    const hy = ny < b.loY || ny > b.hiY ? ny - f.offY : inverseHome(ny, f.offY, b.loY, b.hiY);
+    f.homeX = (hx - env.tx) / env.s;
+    f.homeY = (hy - env.ty) / env.s;
+    active.dx += sx; active.dy += sy;
+    active.moved = true;
+    active.lastMove = clock();
+    active.neighbors.forEach(o => {
+      o._water.targetX += sx * 0.22;
+      o._water.targetY += sy * 0.22;
+    });
+    save(n);
+    return true;
+  }
+
+  function track(dt) {
+    if (!active) return;
+    const k = 1 - Math.exp(-dt / 0.06);
+    active.vx += (active.dx / dt - active.vx) * k;
+    active.vy += (active.dy / dt - active.vy) * k;
+    active.dx = active.dy = 0;
+  }
+
+  function drop() {
+    if (!active) return false;
+    // Include a final pointer event even if release happens before the next frame.
+    if (active.dx || active.dy) track(1 / 60);
+    const a = active, f = a.n._water;
+    const idle = Math.max(0, clock() - a.lastMove);
+    const stale = Math.exp(-Math.max(0, idle - 80) / 70);
+    const v = limit({ x: a.vx * stale, y: a.vy * stale }, 72);
+    f.vx = a.moved ? v.x : 0;
+    f.vy = a.moved ? v.y : 0;
+    f.glide = 0;
+    a.neighbors.forEach(o => {
+      const q = o._water;
+      if (!q.follow) return;
+      q.follow = false;
+      const nv = limit({ x: q.vx, y: q.vy }, 48);
+      q.vx = nv.x; q.vy = nv.y;
+      q.glide = 0;
+    });
+    env.nodes.forEach(n => { if (n._water) save(n); });
+    active = null;
+    return true;
+  }
+
+  function step(next) {
+    const now = clock();
+    const changed = !env || env.nodes !== next.nodes;
+    env = next;
+    if (changed) {
+      active = null; pairInfo = new Map(); last = now;
+    }
+    const dt = clamp(last == null ? 1 / 60 : (now - last) / 1000, 0.001, 0.1);
+    last = now;
+    const nodes = env.nodes;
+    track(dt);
+
+    const prev = [];
+    nodes.forEach((n, i) => {
+      let f = n._water;
+      if (!f) f = init(n, i);
+      else if (f.initialized && (n._baseX !== f.savedX || n._baseY !== f.savedY)) {
+        // Only an external layout/resize operation can change these bases.
+        f = init(n, i);
+      }
+      prev.push(screen(n));
+      f.time += dt;
+      const w = wave(f);
+      let ax = w.x - f.wx, ay = w.y - f.wy;
+      f.wx = w.x; f.wy = w.y;
+
+      let mx = 0, my = 0;
+      if (active && active.n === n) {
+        f.ambient = 0;
+        ax = ay = 0;
+      } else {
+        if (f.ambient < 1) {
+          f.ambient = Math.min(1, f.ambient + dt / 0.65);
+        }
+        const ease = smooth(f.ambient);
+        ax *= ease; ay *= ease;
+
+        if (f.follow) {
+          const k = 1 - Math.exp(-dt / f.tau);
+          f.midX += (f.targetX - f.midX) * k;
+          f.midY += (f.targetY - f.midY) * k;
+          mx = (f.midX - f.folX) * k;
+          my = (f.midY - f.folY) * k;
+          f.folX += mx; f.folY += my;
+          f.vx = mx / dt; f.vy = my / dt;
+        } else if (f.glide >= 0) {
+          const lambda = -60 * Math.log(0.92);
+          const decay = Math.exp(-lambda * dt);
+          mx = f.vx * (1 - decay) / lambda;
+          my = f.vy * (1 - decay) / lambda;
+          f.vx *= decay; f.vy *= decay;
+          f.glide += dt;
+          if (f.glide >= 0.85) {
+            f.vx = f.vy = 0;
+            f.glide = -1;
+          }
+        }
+
+        mx += f.sepX || 0;
+        my += f.sepY || 0;
+        f.offX += ax;
+        f.offY += ay;
+        // Gradually center the ambient path while preserving the rendered position.
+        const lim = limits(n);
+        const recenter = 1 - Math.exp(-dt / 10);
+        ["X", "Y"].forEach(axis => {
+          const home = "home" + axis, off = "off" + axis, center = "center" + axis;
+          const shift = (f[off] - f[center]) * recenter;
+          const trans = axis === "X" ? env.tx : env.ty;
+          const lo = axis === "X" ? lim.loX : lim.loY;
+          const hi = axis === "X" ? lim.hiX : lim.hiY;
+          const hp = f[home] * env.s + trans;
+          const before = mapAmbient(hp, f[off], lo, hi);
+          const nextOff = f[off] - shift;
+          const nextHome = hp + shift;
+          if (Math.abs(before - (hp + f[off])) < 0.001 &&
+              nextHome >= lo && nextHome <= hi &&
+              Math.abs(mapAmbient(nextHome, nextOff, lo, hi) - before) < 0.001) {
+            f[off] = nextOff;
+            f[center] += shift;
+            f[home] = (nextHome - trans) / env.s;
+          }
+        });
+        const b = limits(n);
+        f.homeX += mx / env.s;
+        f.homeY += my / env.s;
+        let hx = f.homeX * env.s + env.tx;
+        let hy = f.homeY * env.s + env.ty;
+        if (hx < b.loX || hx > b.hiX) {
+          hx = clamp(hx, b.loX, b.hiX);
+          f.vx = 0;
+        }
+        if (hy < b.loY || hy > b.hiY) {
+          hy = clamp(hy, b.loY, b.hiY);
+          f.vy = 0;
+        }
+        f.homeX = (hx - env.tx) / env.s;
+        f.homeY = (hy - env.ty) / env.s;
+        const x = mapAmbient(hx, f.offX, b.loX, b.hiX);
+        const y = mapAmbient(hy, f.offY, b.loY, b.hiY);
+        n.x = (x - env.tx) / env.s;
+        n.y = (y - env.ty) / env.s;
+      }
+    });
+
+    // Gradual avoidance based only on the visible dots and names.
+    const geom = nodes.map(n => env.geom(n));
+    const pos = nodes.map(n => screen(n));
+    const force = nodes.map(() => ({ x: 0, y: 0 }));
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const key = i * 10000 + j;
+        let info = pairInfo.get(key);
+        if (!info) {
+          info = [];
+          for (let k = 0; k < 4; k++) {
+            const initial = shapeDistance(geom[i], geom[j], prev[i], prev[j], k).d;
+            info.push(Math.min(1.08, initial * 0.94));
+          }
+          pairInfo.set(key, info);
+        }
+        if (Math.abs(pos[j].x - pos[i].x) > 100 || Math.abs(pos[j].y - pos[i].y) > 120) continue;
+        let worst = 0, ux = 0, uy = 0;
+        for (let k = 0; k < 4; k++) {
+          const sh = shapeDistance(geom[i], geom[j], pos[i], pos[j], k);
+          if (info[k] < 1.08 && sh.d > info[k]) {
+            info[k] = Math.min(1.08, info[k] + dt * 0.15, sh.d);
+          }
+          const threshold = info[k];
+          if (threshold <= 0.01) continue;
+          if (sh.d >= threshold) continue;
+          const penetration = (threshold - sh.d) / threshold;
+          if (penetration > worst) {
+            const len = Math.hypot(sh.dx, sh.dy) || 1;
+            worst = penetration;
+            ux = sh.dx / len; uy = sh.dy / len;
+          }
+        }
+        // Fall back to the normal visible spacing after a node has been dragged away.
+        if (!worst) continue;
+        const a = nodes[i], b = nodes[j];
+        const aFixed = active && active.n === a;
+        const bFixed = active && active.n === b;
+        const wa = aFixed ? 0 : bFixed ? 1 : a.ring === 0 ? 0.08 : b.ring === 0 ? 0.92 : 0.5;
+        const wb = bFixed ? 0 : 1 - wa;
+        const speed = 32 * smooth(worst * 3);
+        force[i].x -= ux * speed * wa;
+        force[i].y -= uy * speed * wa;
+        force[j].x += ux * speed * wb;
+        force[j].y += uy * speed * wb;
+      }
+    }
+
+    const blend = 1 - Math.exp(-dt / 0.22);
+    nodes.forEach((n, i) => {
+      const f = n._water, v = limit(force[i], 24);
+      f.avx = (f.avx || 0) + (v.x - (f.avx || 0)) * blend;
+      f.avy = (f.avy || 0) + (v.y - (f.avy || 0)) * blend;
+      if (active && active.n === n) {
+        f.avx = f.avy = 0;
+      }
+      f.sepX = f.avx * dt;
+      f.sepY = f.avy * dt;
+      n.vx = f.vx; n.vy = f.vy;
+      save(n);
+      f.initialized = true;
+    });
+  }
+
+  return {
+    step, grab, move, drop,
+    get active() { return active; },
+    get scale() { return env ? env.s : 1; },
+    reset() { env = null; last = null; active = null; pairInfo = new Map(); }
+  };
+}
 
   function mountObsidianGraph(svgEl, centerId, isPhone) {
     if (graphAnimFrame) cancelAnimationFrame(graphAnimFrame);
@@ -5915,9 +6511,10 @@ button { cursor: pointer; background: none; border: none; }
       });
     };
 
-    nodes.forEach((n) => {
+    nodes.forEach((n, i) => {
+      if (n._phase == null) n._phase = (i * 1.7) % (Math.PI * 2);
       if (n.ring === 0) {
-        n.x = cx; n.y = cy; n.vx = 0; n.vy = 0; if (n._phase == null) n._phase = (nodes.indexOf(n) * 1.7) % (Math.PI * 2); n._baseA = 0; n._baseR = 0;
+        n.x = cx; n.y = cy; n.vx = 0; n.vy = 0; n._baseA = 0; n._baseR = 0;
       }
     });
 
@@ -5980,45 +6577,53 @@ button { cursor: pointer; background: none; border: none; }
       });
     });
 
-    // Phone: radial layout around the focused person (roughly circular), no vertical stretch.
-    if (isPhone) {
-      const put = (n, a, r) => {
-        n.x = cx + Math.cos(a) * r; n.y = cy + Math.sin(a) * r * 2.0; n.vx = 0; n.vy = 0;
-        n._baseA = a; n._baseR = r;
-      };
-      const base = Math.min(W, H);
+    // Elliptical local-graph seed: use tall canvas; dots stay circular (no axis stretch of glyphs).
+    {
       const r1 = nodes.filter((n) => n.ring === 1);
       const N1 = Math.max(1, r1.length);
-      // ring-1 evenly around the circle, starting at the top
-      const order = [...parents, ...spouses, ...siblings, ...children, ...otherR1].filter((n, i, arr) => r1.includes(n) && arr.indexOf(n) === i);
-      r1.forEach((n) => { if (!order.includes(n)) order.push(n); });
-      order.forEach((n, i) => put(n, -Math.PI / 2 + (i / N1) * Math.PI * 2, base * 0.30));
-      const groups = new Map();
-      ring2.forEach((n) => {
-        const link = edges.find((e) => (e.from === n.id || e.to === n.id) && (nodeById[e.from]?.ring === 1 || nodeById[e.to]?.ring === 1));
-        const anchor = link ? (nodeById[link.from]?.ring === 1 ? nodeById[link.from] : nodeById[link.to]) : null;
-        const key = anchor ? anchor.id : "_";
-        if (!groups.has(key)) groups.set(key, { anchor, list: [] });
-        groups.get(key).list.push(n);
-      });
-      const glist = [...groups.values()].sort((g1, g2) => (g1.anchor ? g1.anchor._baseA : 0) - (g2.anchor ? g2.anchor._baseA : 0));
-      glist.forEach((grp) => {
-        const baseA = grp.anchor ? grp.anchor._baseA : Math.PI / 2;
-        const list = grp.list;
-        const sector = (Math.PI * 2) / N1;
-        list.forEach((n, i) => {
-          const t = list.length === 1 ? 0 : (i / (list.length - 1) - 0.5);
-          const a = baseA + t * sector * 0.9;
-          const r = base * (0.50 + (i % 2) * 0.05);
-          put(n, a, r);
+      if (N1 >= 3) {
+        const order = [...parents, ...spouses, ...siblings, ...children, ...otherR1]
+          .filter((n, i, arr) => r1.includes(n) && arr.indexOf(n) === i);
+        r1.forEach((n) => { if (!order.includes(n)) order.push(n); });
+        const Rx1 = Math.min(W, H) * (isPhone ? 0.24 : 0.26);
+        const Ry1 = Math.max(Rx1, H * (isPhone ? 0.28 : 0.30));
+        const Rx2 = Math.min(W, H) * (isPhone ? 0.38 : 0.40);
+        const Ry2 = Math.max(Rx2, H * (isPhone ? 0.40 : 0.42));
+        order.forEach((n, i) => {
+          const jitter = ((i * 2.618) % 1 - 0.5) * 0.08;
+          const a = -Math.PI / 2 + (i / N1) * Math.PI * 2 + jitter;
+          const k = 1 + ((i % 3) - 1) * 0.04;
+          n.x = cx + Math.cos(a) * Rx1 * k;
+          n.y = cy + Math.sin(a) * Ry1 * k;
+          n._baseA = a; n._baseR = Rx1 * k;
+          n._baseX = n.x; n._baseY = n.y;
+          n.vx = 0; n.vy = 0;
         });
+        const r2 = nodes.filter((n) => n.ring === 2);
+        r2.forEach((n, i) => {
+          const link = edges.find((e) => (e.from === n.id || e.to === n.id) && (nodeById[e.from]?.ring === 1 || nodeById[e.to]?.ring === 1));
+          const anchor = link ? (nodeById[link.from]?.ring === 1 ? nodeById[link.from] : nodeById[link.to]) : null;
+          const a0 = anchor ? (anchor._baseA || 0) : (i / Math.max(1, r2.length)) * Math.PI * 2;
+          const a = a0 + ((i % 5) - 2) * 0.20;
+          const k = 1 + ((i % 4) - 1.5) * 0.03;
+          n.x = cx + Math.cos(a) * Rx2 * k;
+          n.y = cy + Math.sin(a) * Ry2 * k;
+          n._baseA = a; n._baseR = Rx2 * k;
+          n._baseX = n.x; n._baseY = n.y;
+          n.vx = 0; n.vy = 0;
+        });
+      }
+      nodes.forEach((n) => {
+        if (n.ring === 0) { n.x = cx; n.y = cy; n._baseX = cx; n._baseY = cy; n._baseA = 0; n._baseR = 0; }
+        else if (n._baseX == null) { n._baseX = n.x; n._baseY = n.y; }
       });
     }
 
     const edgeColor = (type) => {
-      if (type === "spouse") return "#D9534F";
-      if (type === "adopt" || type === "sibling") return "#6CA698";
-      return "#D5B06C";
+      // r47: quiet neutral threads; type still tinted, gold spokes no longer dominate.
+      if (type === "spouse") return "#B57A76";
+      if (type === "adopt" || type === "sibling") return "#7A9A92";
+      return "#8C867C";
     };
 
     svgEl.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -6052,6 +6657,51 @@ button { cursor: pointer; background: none; border: none; }
     svgEl.addEventListener("dragstart", (e) => e.preventDefault());
 
     const graphCam = { tx: 0, ty: 0, s: 1, fitS: 1 };
+    // Double-click / double-tap on a node opens that person's attribute page.
+    // A plain click must wait briefly: an immediate render() tears down the node DOM
+    // before the browser can deliver the second click of a double-click.
+    const NODE_DBL_MS = 300;
+    let pendingNodeTap = null;
+    const clearPendingNodeTap = () => {
+      if (pendingNodeTap && pendingNodeTap.timer) clearTimeout(pendingNodeTap.timer);
+      pendingNodeTap = null;
+    };
+    const openNodeAttr = (id) => {
+      state.selectedId = id;
+      state.view = "attr";
+      state.editing = false;
+      render();
+    };
+    const switchNodeWiki = (id) => {
+      state.selectedId = id;
+      render();
+    };
+    const handleNodeTap = (id) => {
+      if (id === state.selectedId) {
+        clearPendingNodeTap();
+        openNodeAttr(id);
+        return;
+      }
+      const now = performance.now();
+      if (pendingNodeTap && pendingNodeTap.id === id && (now - pendingNodeTap.at) < NODE_DBL_MS) {
+        clearPendingNodeTap();
+        openNodeAttr(id);
+        return;
+      }
+      clearPendingNodeTap();
+      pendingNodeTap = {
+        id,
+        at: now,
+        timer: setTimeout(() => {
+          pendingNodeTap = null;
+          switchNodeWiki(id);
+        }, NODE_DBL_MS),
+      };
+    };
+    // wiki-center: once the designed cloud is settled, the camera frames the focused person
+    // at the centre of the visible graph area. Node positions are untouched; only tx/ty move.
+    let focusCamActive = false;
+    let userMovedCam = false;
     const svgPx = () => {
       const b = svgEl.getBoundingClientRect();
       const bw = Math.max(1, b.width), bh = Math.max(1, b.height);
@@ -6059,40 +6709,41 @@ button { cursor: pointer; background: none; border: none; }
     };
     const applyCam = () => {
       camLayer.setAttribute("transform", "translate(" + graphCam.tx.toFixed(1) + " " + graphCam.ty.toFixed(1) + ") scale(" + graphCam.s.toFixed(4) + ")");
-    };
-
-    // Force content bbox aspect toward the canvas so uniform scale fills BOTH axes.
-    const reshapeToCanvasAspect = () => {
-      const pts = nodes.filter((n) => n.ring !== 0);
-      if (pts.length < 2) return;
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      pts.forEach((n) => {
-        minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
-        minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
-      });
-      const bw = Math.max(40, maxX - minX);
-      const bh = Math.max(40, maxY - minY);
-      const midX = (minX + maxX) / 2;
-      const midY = (minY + maxY) / 2;
-      // Mild aspect nudge only — do NOT stretch into sparse pin-dots.
-      const target = (W * 0.88) / (H * 0.72);
-      const cur = bw / bh;
-      if (cur > target * 1.03) {
-        const kY = cur / target;
-        pts.forEach((n) => {
-          n.y = midY + (n.y - midY) * kY;
-          n._baseR = Math.hypot(n.x - cx, n.y - cy);
-          n._baseA = Math.atan2(n.y - cy, n.x - cx);
+      // r52: keep node circles at a substantial screen size even when the camera shrinks the graph.
+      {
+        const cs = graphCam.s || 1;
+        nodes.forEach((n) => {
+          if (!n._g) return;
+          const d2s = nodes.some((q) => q.ring === 2);
+          const screenR = n.ring === 0 ? (d2s ? (isPhone ? 8.6 : 10.4) : (isPhone ? 11.4 : 12.6)) : n.ring === 1 ? (d2s ? (isPhone ? 6.2 : 7.8) : (isPhone ? 8.6 : 9.4)) : (d2s ? (isPhone ? 5.2 : 6.6) : (isPhone ? 6.4 : 7.0));
+          const rr = screenR / cs;
+          n._g.querySelectorAll("circle").forEach((c) => {
+            if (!c._r0) c._r0 = Number(c.getAttribute("r"));
+          });
+          const circles = [...n._g.querySelectorAll("circle")];
+          // circles: optional halos, body, core, optional soft ring. Scale each from its screen radius.
+          circles.forEach((c) => {
+            const base = c._screenR != null ? c._screenR : Number(c.getAttribute("r"));
+            if (c._screenR == null) c._screenR = base;
+            c.setAttribute("r", (c._screenR / cs).toFixed(2));
+          });
         });
-      } else if (cur < target * 0.9) {
-        const kX = target / cur;
-        pts.forEach((n) => {
-          n.x = midX + (n.x - midX) * kX;
-          n._baseR = Math.hypot(n.x - cx, n.y - cy);
-          n._baseA = Math.atan2(n.y - cy, n.x - cx);
+      }
+      // r41 desktop: keep star-map names at a readable screen size even when the camera is below 1.
+      // Labels are counter-scaled; dots stay circular.
+      if (!isPhone) {
+        const cs = graphCam.s || 1;
+        nodes.forEach((n) => {
+          if (!n._text) return;
+          // r46: desktop names as readable as mini-program.
+          const want = n.ring === 0 ? 11.6 : n.ring === 1 ? 9.6 : 9.0;
+          n._text.setAttribute("font-size", (want / cs).toFixed(2));
         });
       }
     };
+
+    // Never reshape/stretch node positions to fill the canvas — circles and glyphs stay uniform.
+    const reshapeToCanvasAspect = () => {};
 
     // Fit all nodes (+ label room) into view with padding — keeps focus + relations on screen.
     const fitAllNodes = (padRatio) => {
@@ -6115,21 +6766,35 @@ button { cursor: pointer; background: none; border: none; }
       const bw = Math.max(80, maxX - minX);
       const bh = Math.max(80, maxY - minY);
       const pad = Math.min(W, H) * (padRatio != null ? padRatio : 0.06);
-      const s = Math.min((W - pad * 2) / bw, (H - pad * 2) / bh, isPhone ? 1.8 : 2.2);
+      const topPad = pad;
+      const botPad = pad + (isPhone ? 0 : 52); // desktop legend/hint footer
+      const s = Math.min((W - pad * 2) / bw, (H - topPad - botPad) / bh, isPhone ? 1.8 : 2.2);
       const midX = (minX + maxX) / 2;
       const midY = (minY + maxY) / 2;
       // Phone: keep names readable — never open at pin-dot scale after a force blow-up.
-      const floor = isPhone ? 0.95 : 0.7;
+      const floor = isPhone ? 0.95 : 0.92;
       graphCam.s = Math.max(floor, Math.min(2.8, s));
       graphCam.fitS = graphCam.s;
       graphCam.tx = W / 2 - midX * graphCam.s;
-      graphCam.ty = H / 2 - midY * graphCam.s;
+      graphCam.ty = topPad + (H - topPad - botPad) / 2 - midY * graphCam.s;
       // Phone: keep the graph vertically centred (ty already centres midY).
       applyCam();
     };
 
     // Soft clamp: keep the *content bbox center* near view; never allow empty canvas.
     const softClampGraph = (hard) => {
+      // wiki-center: the focus-only clamp applies only while the opening centre holds;
+      // once the user pans or zooms, the previous whole-graph clamp below runs unchanged.
+      if (focusCamActive && !userMovedCam) {
+        const f = nodes.find((n) => n.ring === 0);
+        if (!f) return;
+        const s = graphCam.s || 1;
+        const fx = f.x * s + graphCam.tx, fy = f.y * s + graphCam.ty;
+        const m = 48;
+        if (fx < m) graphCam.tx += m - fx; else if (fx > W - m) graphCam.tx += (W - m) - fx;
+        if (fy < m) graphCam.ty += m - fy; else if (fy > H - m) graphCam.ty += (H - m) - fy;
+        return;
+      }
       // Keep ALL nodes + labels inside the padded viewport. If zoom makes the
       // group larger than the view, shrink toward fitS so nobody stays cropped.
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -6145,16 +6810,17 @@ button { cursor: pointer; background: none; border: none; }
       });
       if (!isFinite(minX)) { minX = maxX = cx; minY = maxY = cy; }
       const mX = hard ? 28 : 18;
-      const mY = hard ? 32 : 22;
+      const mTop = hard ? 32 : 22;
+      const mBot = hard ? (isPhone ? 32 : 62) : (isPhone ? 22 : 50);
       const bw = Math.max(40, maxX - minX);
       const bh = Math.max(40, maxY - minY);
-      const needS = Math.min((W - mX * 2) / bw, (H - mY * 2) / bh);
+      const needS = Math.min((W - mX * 2) / bw, (H - mTop - mBot) / bh);
       if (hard && graphCam.s > needS + 0.001) {
         const midX = (minX + maxX) / 2, midY = (minY + maxY) / 2;
-        const floor = isPhone ? 0.9 : 0.55;
+        const floor = isPhone ? 0.92 : 0.95;
         const nextS = Math.max(floor, needS);
         graphCam.tx = W / 2 - midX * nextS;
-        graphCam.ty = H / 2 - midY * nextS;
+        graphCam.ty = mTop + (H - mTop - mBot) / 2 - midY * nextS;
         graphCam.s = nextS;
         panVx = 0; panVy = 0;
         return;
@@ -6170,10 +6836,10 @@ button { cursor: pointer; background: none; border: none; }
         if (left > mX) dtx += mX - left;
         if (right < W - mX) dtx += (W - mX) - right;
       }
-      if (bottom - top <= H - mY * 2) dty = H / 2 - (top + bottom) / 2;
+      if (bottom - top <= H - mTop - mBot) dty = mTop + (H - mTop - mBot) / 2 - (top + bottom) / 2;
       else {
-        if (top > mY) dty += mY - top;
-        if (bottom < H - mY) dty += (H - mY) - bottom;
+        if (top > mTop) dty += mTop - top;
+        if (bottom < H - mBot) dty += (H - mBot) - bottom;
       }
       if (hard) { graphCam.tx += dtx; graphCam.ty += dty; panVx = 0; panVy = 0; }
       else { graphCam.tx += dtx * 0.65; graphCam.ty += dty * 0.65; if (dtx || dty) { panVx *= 0.35; panVy *= 0.35; } }
@@ -6182,51 +6848,111 @@ button { cursor: pointer; background: none; border: none; }
     const edgesLayer = svgEl.querySelector(".edges-layer");
     const nodesLayer = svgEl.querySelector(".nodes-layer");
 
+    const edgeBaseOpacity = (e) => {
+      const a = nodeById[e.from], b = nodeById[e.to];
+      const far = Math.max((a && a.ring) || 0, (b && b.ring) || 0);
+      // r47: thin quiet links; far fainter but followable.
+      if (!isPhone && far === 1 && !nodes.some((q) => q.ring === 2)) return 0.62;
+      return far >= 2 ? 0.36 : far === 1 ? 0.48 : 0.52;
+    };
     const edgeEls = edges.map((e) => {
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
       path.setAttribute("fill", "none");
       path.setAttribute("stroke", edgeColor(e.type));
-      path.setAttribute("stroke-width", e.type === "spouse" ? "1.6" : "1.25");
-      path.setAttribute("stroke-opacity", "0.55");
-      if (e.type === "adopt" || e.type === "sibling") path.setAttribute("stroke-dasharray", "4 4");
+      path.setAttribute("stroke-width", e.type === "spouse" ? "0.85" : "0.72");
+      path.setAttribute("vector-effect", "non-scaling-stroke");
+      path.setAttribute("stroke-opacity", String(edgeBaseOpacity(e)));
+      // r37: quiet solid links
       edgesLayer.appendChild(path);
       return { e, path };
     });
 
     let hoveredId = null;
     let dragNode = null;
+    let thisLastDrag = null;
     let dragMoved = false;
+    const water = createWaterMotion();
+    let waterPointer = null;
+    nodes.forEach(n => { delete n._water; });
 
     const nodeEls = nodes.map((n) => {
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("data-node-id", n.id);
       g.style.cursor = "pointer";
       // Obsidian-like depth: focus large/bright, ring-1 clear, ring-2 smaller/softer
-      const radius = n.ring === 0 ? (isPhone ? 14.5 : 22) : n.ring === 1 ? (isPhone ? 7.8 : 9.2) : (isPhone ? 3.6 : 3.8);
+      // r47: larger ring-1 so depth-1 nodes have presence; far stays clearly circular.
+      const d2 = nodes.some((q) => q.ring === 2);
+      const radius = n.ring === 0 ? (d2 ? (isPhone ? 8.6 : 9.6) : (isPhone ? 11.4 : 12.6)) : n.ring === 1 ? (d2 ? (isPhone ? 6.2 : 7.0) : (isPhone ? 8.6 : 9.4)) : (d2 ? (isPhone ? 5.2 : 5.8) : (isPhone ? 6.4 : 7.0));
 
       if (n.ring === 0) {
         const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        halo.setAttribute("r", String(radius + (isPhone ? 8 : 11)));
-        halo.setAttribute("fill", "rgba(213,176,108,0.22)");
+        halo.setAttribute("r", String(radius + (isPhone ? 12 : 14)));
+        halo.setAttribute("fill", "rgba(213,176,108,0.10)");
         halo.setAttribute("stroke", "none");
         g.appendChild(halo);
         const halo2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        halo2.setAttribute("r", String(radius + (isPhone ? 14 : 18)));
-        halo2.setAttribute("fill", "rgba(213,176,108,0.08)");
+        halo2.setAttribute("r", String(radius + (isPhone ? 8 : 9)));
+        halo2.setAttribute("fill", "rgba(232,196,120,0.08)");
         halo2.setAttribute("stroke", "none");
         g.appendChild(halo2);
       }
 
       const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
       circle.setAttribute("r", String(radius));
-      const fill = n.ring === 0 ? "#D5B06C"
-        : (n.person.kind === "inlaw" ? (n.ring === 2 ? "#B85A57" : "#D9534F")
-        : (n.ring === 2 ? "#8A8074" : "#C8BDA8"));
+      // r57: small filled center, dark gap, one thin luminous ring.
+      const inlaw = n.person.kind === "inlaw";
+      if (n.ring === 2) {
+        const glow = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        glow.setAttribute("r", String(radius + 5.2));
+        glow.setAttribute("fill", inlaw ? "rgba(232, 176, 164, 0.16)" : "rgba(255, 214, 140, 0.18)");
+        glow.setAttribute("stroke", "none");
+        g.appendChild(glow);
+      }
+      const fill = n.ring === 0 ? "#A8620A"
+        : inlaw ? (n.ring === 2 ? "#F1D2C8" : "#D2604F")
+        : (n.ring === 2 ? "#F7E8C4" : "#E3A51E");
       circle.setAttribute("fill", fill);
-      circle.setAttribute("stroke", n.ring === 0 ? "#F5E6C8" : "none");
-      circle.setAttribute("stroke-width", n.ring === 0 ? "1.6" : "0");
-      if (n.ring === 0) circle.setAttribute("filter", "url(#glow-gold)");
+      circle.setAttribute("stroke", "none");
       g.appendChild(circle);
-      g.setAttribute("opacity", n.ring === 0 ? "1" : n.ring === 1 ? "0.97" : (isPhone ? "0.86" : "0.74"));
+      const core = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      core.setAttribute("r", "0");
+      core.setAttribute("fill", "none");
+      core.setAttribute("stroke", "none");
+      g.appendChild(core);
+      {
+        const outer = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        const gap = d2 ? (n.ring === 0 ? 2.6 : n.ring === 1 ? 2.2 : 2.0) : (n.ring === 0 ? 2.4 : n.ring === 1 ? 2.1 : 1.9);
+        outer.setAttribute("r", String(radius + gap));
+        outer.setAttribute("fill", "none");
+        outer.setAttribute("stroke", n.ring === 0 ? "rgba(255, 226, 120, 1)"
+          : inlaw
+            ? (n.ring === 2 ? "rgba(246, 214, 204, 0.9)" : "rgba(232, 146, 128, 0.95)")
+            : (n.ring === 2 ? "rgba(255, 240, 206, 0.95)" : "rgba(255, 214, 96, 1)"));
+        outer.setAttribute("stroke-width", n.ring === 0 ? "1.15" : n.ring === 1 ? "0.95" : "0.8");
+        outer.setAttribute("vector-effect", "non-scaling-stroke");
+        g.appendChild(outer);
+      }
+      if (!d2 && n.ring === 1) {
+        const dbl = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dbl.setAttribute("r", String(radius + (isPhone ? 4.2 : 4.6)));
+        dbl.setAttribute("fill", "none");
+        dbl.setAttribute("stroke", "rgba(232, 196, 110, 0.55)");
+        dbl.setAttribute("stroke-width", "0.8");
+        dbl.setAttribute("vector-effect", "non-scaling-stroke");
+        g.appendChild(dbl);
+      }
+      if (n.ring === 0) {
+        const soft = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        soft.setAttribute("r", String(radius + (isPhone ? 6.2 : 7.0)));
+        soft.setAttribute("fill", "none");
+        soft.setAttribute("stroke", "rgba(214, 150, 236, 0.95)");
+        soft.setAttribute("stroke-width", "1.7");
+        soft.setAttribute("vector-effect", "non-scaling-stroke");
+        g.appendChild(soft);
+      }
+      n._baseOpacity = 1; // hier3: distance is shown by the node color itself
+      n._labelOpacity = n.ring === 0 ? 0.92 : n.ring === 1 ? 0.86 : (isPhone ? 0.78 : 0.92);
+      g.setAttribute("opacity", String(n._baseOpacity));
 
       // Label group — position updated each tick to sit radially outward, with collision nudge
       const lg = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -6234,40 +6960,33 @@ button { cursor: pointer; background: none; border: none; }
       lg.style.pointerEvents = "none";
       lg.style.userSelect = "none";
 
-      if (n.relLabel && n.ring !== 0) {
-        const rel = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        rel.setAttribute("text-anchor", "middle");
-        rel.setAttribute("y", n.ring === 2 ? "-9" : "-11");
-        rel.setAttribute("fill", n.person.kind === "inlaw" ? (n.ring === 2 ? (isPhone ? "#E08A86" : "#D98A86") : "#E58B88") : (n.ring === 2 ? (isPhone ? "rgba(213,176,108,0.82)" : "rgba(213,176,108,0.80)") : "rgba(213,176,108,0.85)"));
-        rel.setAttribute("font-size", n.ring === 2 ? (isPhone ? "7" : "8") : (isPhone ? "8.5" : "9.5"));
-        rel.setAttribute("font-family", "PingFang SC, sans-serif");
-        rel.textContent = n.relLabel.slice(0, 3);
-        lg.appendChild(rel);
-      }
+      // No relationship captions on the graph — names only, attached to dots.
       const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
       text.setAttribute("text-anchor", "middle");
-      text.setAttribute("y", n.relLabel && n.ring !== 0 ? "4" : "0.35em");
-      text.setAttribute("fill", n.ring === 0 ? "#F5E6C8" : n.ring === 2 ? (isPhone ? "#DDD5C8" : "#D2C9BA") : "#E8E0D2");
-      text.setAttribute("font-size", n.ring === 0 ? (isPhone ? "20" : "24") : n.ring === 1 ? (isPhone ? "14" : "15") : (isPhone ? "10.5" : "11"));
-      text.setAttribute("font-weight", n.ring === 0 ? "600" : n.ring === 1 ? "500" : "400");
+      text.setAttribute("y", "0.35em");
+      text.setAttribute("fill", n.ring === 0 ? "#D8C89A" : n.ring === 2 ? "#D2C6AE" : "#CBBF9E");
+      text.setAttribute("font-size", n.ring === 0 ? (isPhone ? "10.0" : "10.8") : n.ring === 1 ? (isPhone ? "7.8" : "8.6") : (isPhone ? "7.2" : "8.0"));
+      n._text = text;
+      text.setAttribute("font-weight", n.ring === 0 ? "500" : "400");
       text.setAttribute("font-family", "PingFang SC, Noto Sans CJK SC, sans-serif");
       text.setAttribute("paint-order", "stroke");
       text.setAttribute("stroke", "#11100E");
-      text.setAttribute("stroke-width", n.ring === 2 ? "2.0" : n.ring === 0 ? "3.6" : "3.0");
+      text.setAttribute("stroke-width", n.ring === 2 ? "2.2" : n.ring === 0 ? "3.6" : "3.0");
       text.setAttribute("stroke-linejoin", "round");
       text.textContent = n.person.name;
       lg.appendChild(text);
       g.appendChild(lg);
       if (n.ring === 0) {
-        // 焦点名：深色柔光衬底随字形扩张，填住笔画间空隙，关系线在字边即止；整组稍后移到最上层
         lg.setAttribute("class", "node-label focus-label");
         text.setAttribute("filter", "url(#focus-name-halo)");
         n._focusLabel = true;
       }
       n._g = g;
       n._lg = lg;
-      n._labelW = (n.person.name.length + (n.relLabel ? 1 : 0)) * (isPhone ? 9.5 : 11.2);
-      n._labelH = n.relLabel && n.ring !== 0 ? 28 : 16;
+      // Desktop labels are counter-scaled to a fixed screen size, so their graph-space
+      // boxes must be the screen size divided by the camera (about 0.84).
+      n._labelW = Math.max(1, n.person.name.length) * (n.ring === 0 ? (isPhone ? 16 : 26) : n.ring === 1 ? (isPhone ? 13 : 19) : (isPhone ? 12 : 18)) + 4;
+      n._labelH = n.ring === 2 ? (isPhone ? 14 : 19) : (isPhone ? 16 : 21);
       n._lox = 0; n._loy = 0;
 
       const hit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -6281,33 +7000,33 @@ button { cursor: pointer; background: none; border: none; }
       g.addEventListener("pointerdown", (ev) => {
         ev.stopPropagation();
         ev.preventDefault();
+        if (ev.pointerType !== "mouse") {
+          hoveredId = n.id;
+          updateHighlight();
+        }
         dragNode = n;
         dragMoved = false;
+        waterPointer = { x: ev.clientX, y: ev.clientY };
+        water.grab(n);
         try { svgEl.setPointerCapture(ev.pointerId); } catch (_) {}
         svgEl.style.cursor = "grabbing";
       });
       g.addEventListener("click", (ev) => {
+        // Selection / double-open are handled on pointerup. Click is often suppressed
+        // after preventDefault on pointerdown; keep this only to stop bubbling.
         ev.stopPropagation();
-        if (dragMoved) return;
-        if (n.id === state.selectedId) {
-          state.view = "attr";
-          state.editing = false;
-          render();
-        } else {
-          state.selectedId = n.id;
-          render();
-        }
       });
       g.addEventListener("dblclick", (ev) => {
         ev.stopPropagation();
-        state.selectedId = n.id;
-        state.view = "attr";
-        state.editing = false;
-        render();
+        if (typeof ev.preventDefault === "function") ev.preventDefault();
+        clearPendingNodeTap();
+        openNodeAttr(n.id);
       });
 
       nodesLayer.appendChild(g);
-      if (n._focusLabel) {
+      // Promote every name into an independent label layer so far dots can stay
+      // soft while names keep a readable _labelOpacity (distance gradient without mud).
+      {
         let top = svgEl.querySelector(".cam-layer > .focus-label-layer");
         if (!top) {
           top = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -6316,7 +7035,8 @@ button { cursor: pointer; background: none; border: none; }
           svgEl.querySelector(".cam-layer").appendChild(top);
         }
         const hold = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        hold.setAttribute("class", "focus-label-hold");
+        hold.setAttribute("class", n._focusLabel ? "focus-label-hold" : "node-label-hold");
+        hold.setAttribute("opacity", String(n._labelOpacity != null ? n._labelOpacity : 1));
         top.appendChild(hold);
         hold.appendChild(lg);
         n._lgHold = hold;
@@ -6346,6 +7066,14 @@ button { cursor: pointer; background: none; border: none; }
     });
     svgEl.addEventListener("pointermove", (ev) => {
       if (dragNode) {
+        if (water.active && water.active.n === dragNode) {
+          const { sx, sy } = svgPx();
+          const last = waterPointer || { x: ev.clientX, y: ev.clientY };
+          water.move((ev.clientX - last.x) * sx / graphCam.s, (ev.clientY - last.y) * sy / graphCam.s);
+          waterPointer = { x: ev.clientX, y: ev.clientY };
+          dragMoved = true;
+          return;
+        }
         const { b, sx, sy } = svgPx();
         const x = ((ev.clientX - b.left) * sx - graphCam.tx) / graphCam.s;
         const y = ((ev.clientY - b.top) * sy - graphCam.ty) / graphCam.s;
@@ -6360,8 +7088,11 @@ button { cursor: pointer; background: none; border: none; }
           if (e.from === dragNode.id) other = nodeById[e.to];
           else if (e.to === dragNode.id) other = nodeById[e.from];
           if (other && other.ring !== 0) {
-            other.vx += dx * 0.35;
-            other.vy += dy * 0.35;
+            // Gently carry linked neighbours; their new spot becomes their resting place (no snap back).
+            other.x += dx * 0.18;
+            other.y += dy * 0.18;
+            other._baseX = other.x; other._baseY = other.y;
+            other.vx = 0; other.vy = 0;
           }
         });
         dragMoved = true;
@@ -6376,6 +7107,7 @@ button { cursor: pointer; background: none; border: none; }
       panVx = dx * (16 / dt); panVy = dy * (16 / dt);
       graphCam.tx += dx;
       graphCam.ty += dy;
+      if (dx || dy) userMovedCam = true;
       panLast = { x: ev.clientX, y: ev.clientY };
       panLastT = now;
       softClampGraph(false);
@@ -6383,6 +7115,10 @@ button { cursor: pointer; background: none; border: none; }
     });
     const endPan = () => {
       const wasDragging = !!dragNode;
+      if (dragNode && water.active && water.active.n === dragNode) {
+        thisLastDrag = dragNode.id;
+        water.drop();
+      } else if (dragNode) { dragNode._baseX = dragNode.x; dragNode._baseY = dragNode.y; dragNode.vx = 0; dragNode.vy = 0; thisLastDrag = dragNode.id; nodes.forEach((o) => { o._baseX = o.x; o._baseY = o.y; }); }
       panning = false; panLast = null; dragNode = null;
       svgEl.style.cursor = "grab";
       if (wasDragging) setTimeout(() => { dragMoved = false; }, 0);
@@ -6390,8 +7126,23 @@ button { cursor: pointer; background: none; border: none; }
       if (!wasDragging && Math.hypot(panVx, panVy) > 0.4) panInertia = requestAnimationFrame(tickPanInertia);
       else if (!wasDragging) { resolveLabelOffsets(); softClampGraph(true); applyCam(); }
     };
-    svgEl.addEventListener("pointerup", endPan);
-    svgEl.addEventListener("pointercancel", endPan);
+    const endPanAndHighlight = (ev) => {
+      const wasNode = !!dragNode;
+      const nodeId = dragNode ? dragNode.id : null;
+      const moved = dragMoved;
+      endPan();
+      if (ev && ev.pointerType && ev.pointerType !== "mouse" && hoveredId) {
+        hoveredId = null;
+        updateHighlight();
+      }
+      // All pointers: activate on pointerup. preventDefault on pointerdown can suppress click,
+      // so double-click / double-tap detection must live here, not only on click.
+      if (wasNode && !moved && nodeId) {
+        handleNodeTap(nodeId);
+      }
+    };
+    svgEl.addEventListener("pointerup", endPanAndHighlight);
+    svgEl.addEventListener("pointercancel", endPanAndHighlight);
     svgEl.addEventListener("wheel", (ev) => {
       ev.preventDefault();
       stopPanInertia();
@@ -6408,30 +7159,52 @@ button { cursor: pointer; background: none; border: none; }
       graphCam.tx = mx - (mx - graphCam.tx) * k;
       graphCam.ty = my - (my - graphCam.ty) * k;
       graphCam.s = ns;
+      userMovedCam = true;
       resolveLabelOffsets();
       softClampGraph(true);
       applyCam();
     }, { passive: false });
 
     function updateHighlight() {
-      const connected = new Set();
-      if (hoveredId) {
-        connected.add(hoveredId);
-        edges.forEach((e) => {
-          if (e.from === hoveredId) connected.add(e.to);
-          if (e.to === hoveredId) connected.add(e.from);
-        });
-      }
+      // The focused person is the selection until another node is hovered or pressed.
+      // That node and the people directly linked to it keep their color.
+      // Indirect and unrelated nodes dim. Links from the selected node turn highlight gold.
+      // Default open view is not a strong-dimming selection. Distance colors stay visible.
+      // Strong dimming starts only when a node is hovered or explicitly pressed.
+      const strong = !!hoveredId;
+      const activeId = hoveredId || centerId;
+      const connected = new Set([activeId]);
+      edges.forEach((e) => {
+        if (e.from === activeId) connected.add(e.to);
+        if (e.to === activeId) connected.add(e.from);
+      });
       edgeEls.forEach(({ e, path }) => {
-        const active = !hoveredId || e.from === hoveredId || e.to === hoveredId;
-        path.setAttribute("stroke-opacity", active ? (hoveredId ? "0.95" : "0.55") : "0.10");
-        path.setAttribute("stroke-width", active && hoveredId ? "2.1" : e.type === "spouse" ? "1.6" : "1.25");
+        const active = e.from === activeId || e.to === activeId;
+        if (active) {
+          path.setAttribute("stroke", "#F6D36A");
+          path.setAttribute("stroke-opacity", "0.96");
+          path.setAttribute("stroke-width", "1.55");
+        } else if (!strong) {
+          const a = nodeById[e.from], b = nodeById[e.to];
+          const far = Math.max((a && a.ring) || 0, (b && b.ring) || 0);
+          path.setAttribute("stroke", far >= 2 ? "#D8CCB0" : edgeColor(e.type));
+          path.setAttribute("stroke-opacity", far >= 2 ? "0.42" : "0.55");
+          path.setAttribute("stroke-width", e.type === "spouse" ? "0.85" : "0.72");
+        } else {
+          path.setAttribute("stroke", edgeColor(e.type));
+          path.setAttribute("stroke-opacity", "0.12");
+          path.setAttribute("stroke-width", e.type === "spouse" ? "0.85" : "0.72");
+        }
       });
       nodeEls.forEach(({ n, g }) => {
-        const active = !hoveredId || connected.has(n.id);
-        g.setAttribute("opacity", active ? "1" : "0.24");
+        const active = !strong || connected.has(n.id);
+        const base = n._baseOpacity != null ? n._baseOpacity : 1;
+        const lop = n._labelOpacity != null ? n._labelOpacity : base;
+        g.setAttribute("opacity", active ? String(base) : String(Math.max(0.22, base * 0.32)));
+        if (n._lgHold) n._lgHold.setAttribute("opacity", active ? String(lop) : String(Math.max(0.48, lop * 0.62)));
       });
     }
+    updateHighlight();
 
     // Phone: choose each label's slot (below / above / sides / diagonals) so names
     // do not sit on other names, relation words, or node dots. Screen-space boxes.
@@ -6456,16 +7229,18 @@ button { cursor: pointer; background: none; border: none; }
         const add = (dx, dy, pri) => cands.push({ dx, dy, pri });
         const below = R + gap + h / 2 - (n.relLabel && n.ring !== 0 ? 8 : 0);
         const above = -(R + gap + h / 2 + (n.relLabel && n.ring !== 0 ? 0 : 0));
-        [0, 1, 2].forEach((k) => {
-          const extra = k * 14;
+        [0, 1, 2, 3, 4, 5].forEach((k) => {
+          const extra = k * 16;
           add(0, below + extra, k * 2);
           add(0, above - extra, k * 2 + 0.5);
-          add(R + gap + w / 2 + extra * 0.6, 2, 1 + k * 2);
-          add(-(R + gap + w / 2 + extra * 0.6), 2, 1.2 + k * 2);
-          add((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5, below * 0.85 + extra * 0.5, 1.5 + k * 2);
-          add(-((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5), below * 0.85 + extra * 0.5, 1.6 + k * 2);
-          add((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5, above * 0.85 - extra * 0.5, 1.7 + k * 2);
-          add(-((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.5), above * 0.85 - extra * 0.5, 1.8 + k * 2);
+          add(R + gap + w / 2 + extra * 0.7, 2, 1 + k * 2);
+          add(-(R + gap + w / 2 + extra * 0.7), 2, 1.2 + k * 2);
+          add((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.55, below * 0.85 + extra * 0.55, 1.5 + k * 2);
+          add(-((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.55), below * 0.85 + extra * 0.55, 1.6 + k * 2);
+          add((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.55, above * 0.85 - extra * 0.55, 1.7 + k * 2);
+          add(-((R + gap) * 0.8 + w / 2 * 0.7 + extra * 0.55), above * 0.85 - extra * 0.55, 1.8 + k * 2);
+          add(R + gap + w / 2 + extra * 0.45, below + extra * 0.35, 2.1 + k * 2);
+          add(-(R + gap + w / 2 + extra * 0.45), above - extra * 0.35, 2.2 + k * 2);
         });
         if (n.ring === 0) { cands.length = 0; add(0, (14.5 + 14) * s + 6 + 12, 0); } // 焦点名固定在金点与外光晕下方
         let best = null;
@@ -6486,70 +7261,291 @@ button { cursor: pointer; background: none; border: none; }
         n._lox = best.c.dx / s;
         n._loy = best.c.dy / s;
       });
+      // Spouse labels on opposite sides (fixes 世连/马氏 stack on phone web).
+      edges.forEach((e) => {
+        if (e.type !== "spouse") return;
+        const a = nodeById[e.from], b = nodeById[e.to];
+        if (!a || !b || a.ring === 0 || b.ring === 0) return;
+        const left = a.x <= b.x ? a : b;
+        const right = left === a ? b : a;
+        const { w: lw } = size(left), { w: rw } = size(right);
+        const lift = (rad(left) + 18);
+        left._lox = -Math.max(22, lw * 0.35) / s;
+        left._loy = -lift / s;
+        right._lox = Math.max(22, rw * 0.35) / s;
+        right._loy = -lift / s;
+      });
     }
 
-    function resolveLabelOffsets() {
-      // Phone: park label just below/above the node (not along the spoke = edge).
-      // Desktop: short radial lift. Then separate overlaps and clamp on-screen.
-      nodes.forEach((n) => {
-        if (n.ring === 0) {
-          n._lox = 0; n._loy = isPhone ? -22 : 70; // 桌面焦点名放在金点与外光晕（r=40）下方，留出间隙
-        } else if (isPhone) {
-          const preferBelow = n.y < H * 0.70;
-          n._lox = (n.x >= cx ? 1 : -1) * Math.min(10, n._labelW * 0.12);
-          n._loy = preferBelow ? (12 + Math.min(10, n._labelH * 0.35)) : -(12 + Math.min(10, n._labelH * 0.35));
-        } else {
-          const ang = Math.atan2(n.y - cy, n.x - cx);
-          const lift = 18 + Math.min(10, n._labelW * 0.06);
-          n._lox = Math.cos(ang) * lift;
-          n._loy = Math.sin(ang) * lift;
-          const maxLift = 34;
-          const d = Math.hypot(n._lox, n._loy) || 1;
-          if (d > maxLift) { n._lox *= maxLift / d; n._loy *= maxLift / d; }
+    let pairNudged = false;
+    let kinRegrouped = false;
+    let designedCloud = false;
+    let nodesSeparated = false;
+    let labelLock = null;
+    function labelSize(n) {
+      const w = n._labelW || 40;
+      const h = n._labelH || 18;
+      return { w, h };
+    }
+    function nodeRadius(n) {
+      const body = n.ring === 0 ? (isPhone ? 17 : 18.5) : n.ring === 1 ? (isPhone ? 12 : 12.5) : (isPhone ? 9 : 9.5);
+      const halo = n.ring === 0 ? (isPhone ? 8 : 9) : (isPhone ? 3.2 : 3.6);
+      return (body + halo) / (graphCam.s || 1);
+    }
+    function localSlots(n) {
+      const cs = graphCam.s || 1;
+      const { w, h } = labelSize(n);
+      const Wd = w / cs, Hd = h / cs;
+      const R = nodeRadius(n);
+      if (n.ring === 0) return [{ dx: 0, dy: R + (8 + h / 2) / cs, pri: 0, w: Wd, h: Hd }];
+      const below = R + (4 + h / 2) / cs;
+      const side = R + (4 + w / 2) / cs;
+      const slots = [{ dx: 0, dy: below, pri: 0, w: Wd, h: Hd }];
+      // r54: name stays directly under its own node.
+      return slots;
+    }
+    function chooseAttachedLabels() {
+      const hit = (A, B) => A.x0 < B.x1 && A.x1 > B.x0 && A.y0 < B.y1 && A.y1 > B.y0;
+      const placed = [];
+      const score = (n, c, placed) => {
+        const cxL = n.x + c.dx, cyL = n.y + c.dy;
+        const box = { x0: cxL - c.w / 2, x1: cxL + c.w / 2, y0: cyL - c.h / 2, y1: cyL + c.h / 2 };
+        let cost = c.pri;
+        placed.forEach((b) => { if (hit(box, b)) cost += 80; });
+        const lcx = (box.x0 + box.x1) / 2, lcy = (box.y0 + box.y1) / 2;
+        const ownD = Math.hypot(lcx - n.x, lcy - n.y);
+        nodes.forEach((o) => {
+          if (o.id === n.id) return;
+          const qx = Math.max(box.x0, Math.min(o.x, box.x1));
+          const qy = Math.max(box.y0, Math.min(o.y, box.y1));
+          if (Math.hypot(qx - o.x, qy - o.y) < nodeRadius(o) + 2 / (graphCam.s || 1)) cost += 240;
+          const od = Math.hypot(lcx - o.x, lcy - o.y);
+          if (od + 2 < ownD) cost += 70;
+        });
+        return { c, box, cost };
+      };
+      nodes.slice().sort((a, b) => a.ring - b.ring).forEach((n) => {
+        let best = null;
+        const slots = localSlots(n);
+        slots.forEach((c) => {
+          const cand = score(n, c, placed);
+          if (!best || cand.cost < best.cost) best = cand;
+        });
+        if (n._slotPref) {
+          const same = slots.find((c) => Math.abs(c.dx - n._slotPref.dx) < 0.4 && Math.abs(c.dy - n._slotPref.dy) < 0.4);
+          if (same) {
+            const cand = score(n, same, placed);
+            if (cand.cost < 40 && cand.cost <= best.cost + 0.4) best = cand;
+          }
         }
+        n._lox = best.c.dx;
+        n._loy = best.c.dy;
+        n._slotPref = { dx: best.c.dx, dy: best.c.dy };
+        placed.push(best.box);
       });
-      const passes = isPhone ? 8 : 5;
-      for (let pass = 0; pass < passes; pass++) {
+    }
+    function separateNodesForLabels() {
+      for (let pass = 0; pass < 70; pass++) {
+        chooseAttachedLabels();
+        let moved = 0;
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
             const a = nodes[i], b = nodes[j];
+            const aw = a._labelW || 40, ah = a._labelH || 18;
+            const bw = b._labelW || 40, bh = b._labelH || 18;
             const ax = a.x + a._lox, ay = a.y + a._loy;
             const bx = b.x + b._lox, by = b.y + b._loy;
-            const dx = bx - ax, dy = by - ay;
-            const minDx = (a._labelW + b._labelW) * (isPhone ? 0.6 : 0.55) + (isPhone ? 4 : 0);
-            const minDy = (a._labelH + b._labelH) * (isPhone ? 0.85 : 0.7) + (isPhone ? 3 : 0);
-            if (Math.abs(dx) < minDx && Math.abs(dy) < minDy) {
-              const pushX = (minDx - Math.abs(dx)) * (dx < 0 ? -1 : 1) * 0.4;
-              const pushY = (minDy - Math.abs(dy)) * (dy < 0 ? -1 : 1) * (isPhone ? 0.55 : 0.45);
-              if (a.ring !== 0) { a._lox -= pushX; a._loy -= pushY; }
-              if (b.ring !== 0) { b._lox += pushX; b._loy += pushY; }
+            const abox = { x0: ax - aw / 2, x1: ax + aw / 2, y0: ay - ah / 2, y1: ay + ah / 2 };
+            const bbox = { x0: bx - bw / 2, x1: bx + bw / 2, y0: by - bh / 2, y1: by + bh / 2 };
+            const labelHit = abox.x0 < bbox.x1 && abox.x1 > bbox.x0 && abox.y0 < bbox.y1 && abox.y1 > bbox.y0;
+            const ddx = b.x - a.x, ddy = b.y - a.y;
+            const dist = Math.hypot(ddx, ddy) || 0.01;
+            const minDot = nodeRadius(a) + nodeRadius(b) + 30;
+            const lcx = (abox.x0 + abox.x1) / 2, lcy = (abox.y0 + abox.y1) / 2;
+            const rcx = (bbox.x0 + bbox.x1) / 2, rcy = (bbox.y0 + bbox.y1) / 2;
+            const stolen = Math.hypot(lcx - b.x, lcy - b.y) + 1 < Math.hypot(lcx - a.x, lcy - a.y)
+              || Math.hypot(rcx - a.x, rcy - a.y) + 1 < Math.hypot(rcx - b.x, rcy - b.y);
+            if (!labelHit && dist >= minDot && !stolen) continue;
+            let px = 0, py = 0;
+            if (labelHit) {
+              const overlapX = Math.min(abox.x1, bbox.x1) - Math.max(abox.x0, bbox.x0);
+              const overlapY = Math.min(abox.y1, bbox.y1) - Math.max(abox.y0, bbox.y0);
+              if (overlapX < overlapY) px = (overlapX + 4) * (ddx < 0 ? -1 : 1);
+              else py = (overlapY + 4) * (ddy < 0 ? -1 : 1);
             }
+            if (dist < minDot) {
+              const need = (minDot - dist) * 0.55;
+              px += (ddx / dist) * need;
+              py += (ddy / dist) * need;
+            }
+            px *= 0.45; py *= 0.45;
+            const aMove = a.ring === 0 ? 0 : (b.ring === 0 ? 1 : 0.5);
+            const bMove = b.ring === 0 ? 0 : (a.ring === 0 ? 1 : 0.5);
+            if (aMove) { a.x -= px * aMove; a.y -= py * aMove; moved++; }
+            if (bMove) { b.x += px * bMove; b.y += py * bMove; moved++; }
           }
         }
+        if (!moved) break;
       }
-      // Re-cap after separation so labels stay near their nodes
       nodes.forEach((n) => {
-        if (n.ring === 0) return;
-        const maxLift = isPhone ? 32 : 36;
-        const d = Math.hypot(n._lox, n._loy) || 1;
-        if (d > maxLift) { n._lox *= maxLift / d; n._loy *= maxLift / d; }
+        if (n.ring === 0) { n.x = cx; n.y = cy; }
+        n._baseX = n.x; n._baseY = n.y;
       });
-      if (isPhone) {
-        nodes.forEach((n) => {
-          const lx = n.x + n._lox, ly = n.y + n._loy;
-          const halfW = (n._labelW || 40) * 0.5;
-          const pad = 10;
-          if (lx - halfW < pad) n._lox += pad - (lx - halfW);
-          if (lx + halfW > W - pad) n._lox -= (lx + halfW) - (W - pad);
-          if (ly - 8 < pad) n._loy += pad - (ly - 8);
-          if (ly + 8 > H - pad) n._loy -= (ly + 8) - (H - pad);
-          // Keep label near its node after clamp
-          const maxLift = 36;
-          const d = Math.hypot(n._lox, n._loy) || 1;
-          if (n.ring !== 0 && d > maxLift) { n._lox *= maxLift / d; n._loy *= maxLift / d; }
-        });
+      chooseAttachedLabels();
+    }
+
+    function resolveLabelOffsets() {
+      // Names stay immediately below or beside their own dot. Never park a label on another person.
+      if (!nodesSeparated && didFit) {
+        separateNodesForLabels();
+        nodesSeparated = true;
+        fitAllNodes(isPhone ? 0.06 : 0.04);
+        if (!isPhone && graphCam.s < 1.35) {
+          const midX = cx, midY = cy;
+          const ns = Math.min(1.35, graphCam.s * 1.28);
+          const k = ns / graphCam.s;
+          graphCam.tx = W / 2 - (W / 2 - graphCam.tx) * k;
+          graphCam.ty = H / 2 - (H / 2 - graphCam.ty) * k;
+          graphCam.s = ns;
+        }
+        softClampGraph(true);
+        applyCam();
+        chooseAttachedLabels();
+      } else {
+        chooseAttachedLabels();
       }
-      if (isPhone) placePhoneLabels();
+      // Local fix only: separate 唐氏 (tang_taifu) and 光秋 beside 泰福 by a small amount.
+      if (nodesSeparated && didFit && !pairNudged) {
+        const tang = nodeById["tang_taifu"];
+        const qiu = nodeById["guang_qiu"];
+        if (tang && qiu) {
+          tang.x -= 3; tang.y += 5;
+          qiu.x += 5; qiu.y -= 6;
+          tang._baseX = tang.x; tang._baseY = tang.y;
+          qiu._baseX = qiu.x; qiu._baseY = qiu.y;
+        }
+        const hai = nodeById["guang_hai"];
+        const xiu = nodeById["guang_xiu"];
+        if (hai && xiu) {
+          hai.x -= 8; hai.y += 6;
+          xiu.x += 10; xiu.y -= 8;
+          hai._baseX = hai.x; hai._baseY = hai.y;
+          xiu._baseX = xiu.x; xiu._baseY = xiu.y;
+        }
+        pairNudged = true;
+        chooseAttachedLabels();
+      }
+      // r41: put 世有 beside 世连, and pull 刘氏 and 光棋 back beside their own relative.
+      // Positions move; dots stay circular and text is not stretched.
+      if (nodesSeparated && didFit && !kinRegrouped) {
+        kinRegrouped = true;
+        const sc = graphCam.s || 1;
+        const move = (id, anchorId, dx, dy) => {
+          const n = nodeById[id], a = nodeById[anchorId];
+          if (!n || !a) return;
+          n.x = a.x + dx / sc;
+          n.y = a.y + dy / sc;
+          n._baseX = n.x; n._baseY = n.y;
+        };
+        move("shi_you", "shi_lian", isPhone ? 74 : 86, isPhone ? -32 : -36);
+        move("liu_taiquan", "tai_quan", isPhone ? 62 : 72, 16);
+        move("guang_qiqi", "tai_qiao", isPhone ? -64 : -76, 22);
+        chooseAttachedLabels();
+      }
+      // wiki-surround: relatives must sit around the focused person.
+      // The old absolute clan-map cloud put leaf people (光棋/光秋) on the bottom edge;
+      // centering the camera then left the whole cloud piled above. Camera alone cannot
+      // fix a one-sided layout — node positions have to surround the focus.
+      if (nodesSeparated && didFit && !designedCloud) {
+        designedCloud = true;
+        {
+          const foc = nodes.find((n) => n.ring === 0);
+          if (foc) {
+            foc.x = cx; foc.y = cy; foc._baseX = cx; foc._baseY = cy;
+            foc._baseA = 0; foc._baseR = 0; foc.vx = 0; foc.vy = 0;
+          }
+          const parents = nodes.filter((n) => n.ring === 1 && /父|母|抚/.test(n.relLabel || ""));
+          const spouses = nodes.filter((n) => n.ring === 1 && /娶|配|继|侧|妻|夫/.test(n.relLabel || ""));
+          const children = nodes.filter((n) => n.ring === 1 && /子女|抚嗣|生/.test(n.relLabel || ""));
+          const siblings = nodes.filter((n) => n.ring === 1 && /同胞/.test(n.relLabel || ""));
+          const used = new Set([foc && foc.id, ...parents, ...spouses, ...children, ...siblings]
+            .map((n) => (typeof n === "string" ? n : n && n.id)).filter(Boolean));
+          const otherR1 = nodes.filter((n) => n.ring === 1 && !used.has(n.id));
+          const order = [...parents, ...spouses, ...siblings, ...children, ...otherR1]
+            .filter((n, i, arr) => n && arr.indexOf(n) === i);
+          nodes.filter((n) => n.ring === 1).forEach((n) => { if (!order.includes(n)) order.push(n); });
+          const N1 = Math.max(1, order.length);
+          const Rx1 = Math.min(W, H) * (isPhone ? 0.26 : 0.28);
+          const Ry1 = Math.max(Rx1, H * (isPhone ? 0.30 : 0.32));
+          const Rx2 = Math.min(W, H) * (isPhone ? 0.40 : 0.42);
+          const Ry2 = Math.max(Rx2, H * (isPhone ? 0.42 : 0.44));
+          order.forEach((n, i) => {
+            const jitter = ((i * 2.618) % 1 - 0.5) * 0.08;
+            const a = -Math.PI / 2 + (i / N1) * Math.PI * 2 + jitter;
+            const k = 1 + ((i % 3) - 1) * 0.04;
+            n.x = cx + Math.cos(a) * Rx1 * k;
+            n.y = cy + Math.sin(a) * Ry1 * k;
+            n._baseA = a;
+            n._baseR = Math.hypot(n.x - cx, n.y - cy);
+            n._baseX = n.x; n._baseY = n.y;
+            n.vx = 0; n.vy = 0;
+          });
+          const r2 = nodes.filter((n) => n.ring === 2);
+          // Spread ring-2 around the full outer ellipse. Anchoring every ring-2 near its
+          // ring-1 person piles grandparents/in-laws above the focus whenever parents sit on top.
+          const r2Ordered = r2.slice().sort((a, b) => {
+            const linkOf = (n) => edges.find((e) => (e.from === n.id || e.to === n.id) && (nodeById[e.from]?.ring === 1 || nodeById[e.to]?.ring === 1));
+            const ang = (n) => {
+              const link = linkOf(n);
+              const anchor = link ? (nodeById[link.from]?.ring === 1 ? nodeById[link.from] : nodeById[link.to]) : null;
+              return anchor && anchor._baseA != null ? anchor._baseA : 0;
+            };
+            return ang(a) - ang(b);
+          });
+          const N2 = Math.max(1, r2Ordered.length);
+          r2Ordered.forEach((n, i) => {
+            const jitter = ((i * 1.973) % 1 - 0.5) * 0.1;
+            const a = -Math.PI / 2 + (i / N2) * Math.PI * 2 + jitter;
+            const k = 1 + ((i % 4) - 1.5) * 0.03;
+            n.x = cx + Math.cos(a) * Rx2 * k;
+            n.y = cy + Math.sin(a) * Ry2 * k;
+            n._baseA = a;
+            n._baseR = Math.hypot(n.x - cx, n.y - cy);
+            n._baseX = n.x; n._baseY = n.y;
+            n.vx = 0; n.vy = 0;
+          });
+          nodes.forEach((n) => {
+            if (n.ring === 0) { n.x = cx; n.y = cy; n._baseX = cx; n._baseY = cy; n._baseA = 0; n._baseR = 0; }
+            else if (n._baseX == null) { n._baseX = n.x; n._baseY = n.y; }
+          });
+          // Open scale about the focus (already at cx,cy). Do not frame the cloud midpoint —
+          // that was part of the old lean. centerFocusCam refines after float settles.
+          graphCam.s = isPhone ? 1.0 : 1.22;
+          graphCam.tx = W / 2 - cx * graphCam.s;
+          graphCam.ty = H / 2 - cy * graphCam.s;
+          applyCam();
+        }
+        chooseAttachedLabels();
+      }
+      // r37: after settling, keep every name on its slot unless that slot truly collides,
+      // so the drift never makes labels hop between sides.
+      if (nodesSeparated && didFit) {
+        if (!labelLock) {
+          labelLock = {};
+          nodes.forEach((n) => { labelLock[n.id] = { dx: n._lox, dy: n._loy }; });
+        } else {
+          const fresh = {};
+          nodes.forEach((n) => { fresh[n.id] = { dx: n._lox, dy: n._loy }; });
+          // r53: do not freeze slots. A frozen below-slot can land on another node after drag or drift.
+          nodes.forEach((n) => { const L = labelLock[n.id]; if (L && false) { n._lox = L.dx; n._loy = L.dy; } });
+          const box = (n) => ({ x0: n.x + n._lox - (n._labelW || 40) / 2, x1: n.x + n._lox + (n._labelW || 40) / 2, y0: n.y + n._loy - 9, y1: n.y + n._loy + 9 });
+          const hits = (A, B) => A.x0 < B.x1 && A.x1 > B.x0 && A.y0 < B.y1 && A.y1 > B.y0;
+          nodes.forEach((n) => {
+            const bad = nodes.some((o) => o !== n && hits(box(n), box(o)));
+            // r37: slots stay frozen after settling.
+          });
+        }
+      }
       nodes.forEach((n) => {
         if (n._lg) n._lg.setAttribute("transform", "translate(" + n._lox.toFixed(1) + "," + n._loy.toFixed(1) + ")");
         if (n._lgHold && n._lgHold.parentNode) {
@@ -6558,12 +7554,13 @@ button { cursor: pointer; background: none; border: none; }
           if (host) n._lgHold.setAttribute("data-base", base);
           n._lgHold.setAttribute("transform", base);
           if (host) {
-            const op = host.getAttribute("opacity");
-            if (op != null) n._lgHold.setAttribute("opacity", op); else n._lgHold.removeAttribute("opacity");
+            const lop = n._labelOpacity != null ? n._labelOpacity : (n._baseOpacity != null ? n._baseOpacity : 1);
+            n._lgHold.setAttribute("opacity", String(lop));
             n._lgHold.style.visibility = host.style.visibility || "";
           }
         }
       });
+      if (typeof updateHighlight === "function") updateHighlight();
     }
 
     // Phone initial view: every node dot and every name must sit fully inside the
@@ -6611,110 +7608,273 @@ button { cursor: pointer; background: none; border: none; }
       }
     };
 
-    // Force layout: strong charge so names stay apart; springs by relation type
+    // r37 desktop: every dot and name must sit clear of the title card, the HUD buttons and the footer.
+    const keepClearOfDesktopHud = () => {
+      if (isPhone) return;
+      const sr = svgEl.getBoundingClientRect();
+      if (sr.width < 10) return;
+      const wrap = svgEl.parentElement || svgEl;
+      const boxes = [];
+      [".hud-title-block", ".hud-controls"].forEach((sel) => {
+        const el = wrap.querySelector(sel);
+        if (el) { const b = el.getBoundingClientRect(); boxes.push({ x0: b.left - 8, x1: b.right + 8, y0: b.top - 6, y1: b.bottom + 10 }); }
+      });
+      let footTop = sr.bottom - 8;
+      [".graph-hint", ".graph-legend"].forEach((sel) => {
+        const el = wrap.querySelector(sel);
+        if (el) { const b = el.getBoundingClientRect(); if (b.height > 0) footTop = Math.min(footTop, b.top - 8); }
+      });
+      const { sx, sy } = svgPx();
+      for (let iter = 0; iter < 12; iter++) {
+        const items = [];
+        svgEl.querySelectorAll(".nodes-layer > g, .focus-label-layer > g").forEach((el) => {
+          const b = el.getBoundingClientRect();
+          if (b.width < 1 || b.height < 1) return;
+          items.push({ x0: b.left, x1: b.right, y0: b.top, y1: b.bottom });
+        });
+        if (!items.length) return;
+        let x0 = Math.min(...items.map((i) => i.x0)), x1 = Math.max(...items.map((i) => i.x1));
+        let y0 = Math.min(...items.map((i) => i.y0)), y1 = Math.max(...items.map((i) => i.y1));
+        const hudBottom = boxes.length ? Math.max(...boxes.map((b) => b.y1)) : sr.top + 8;
+        const overHud = items.some((i) => boxes.some((b) => i.x0 < b.x1 && i.x1 > b.x0 && i.y0 < b.y1 && i.y1 > b.y0));
+        const out = x0 < sr.left + 8 || x1 > sr.right - 8 || y1 > footTop || y0 < sr.top + 6;
+        if (!overHud && !out) return;
+        const top = Math.max(sr.top + 8, hudBottom);
+        const availH = footTop - top, availW = sr.width - 16;
+        const k = Math.min(1, availW / (x1 - x0), availH / (y1 - y0));
+        if (k < 0.999) {
+          const ns = Math.max(0.6, graphCam.s * k * 0.98);
+          const kk = ns / graphCam.s;
+          const ccx = ((x0 + x1) / 2 - sr.left) * sx, ccy = ((y0 + y1) / 2 - sr.top) * sy;
+          graphCam.tx = ccx - (ccx - graphCam.tx) * kk;
+          graphCam.ty = ccy - (ccy - graphCam.ty) * kk;
+          graphCam.s = ns;
+          applyCam();
+          continue;
+        }
+        const tcx = sr.left + sr.width / 2, tcy = top + availH / 2;
+        graphCam.tx += (tcx - (x0 + x1) / 2) * sx;
+        graphCam.ty += (tcy - (y0 + y1) / 2) * sy;
+        applyCam();
+      }
+    };
+
+    // Ethereal float only — no charge / no springs (those read as 弹簧).
     let ticks = 0;
     let didFit = false;
-    let phoneKy = 1;
-    const charge = isPhone ? 5600 : 12000;
+    let floatT = 0, floatLast = null;
     function tick() {
       ticks++;
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i], b = nodes[j];
-          let dx = b.x - a.x, dy = b.y - a.y;
-          let dist2 = dx * dx + dy * dy;
-          if (dist2 < 36) { dist2 = 36; if (!dx && !dy) { dx = 0.01; dy = 0.01; } }
-          const dist = Math.sqrt(dist2);
-          // Extra separation when labels would overlap
-          const minDist = 36 + (a._labelW + b._labelW) * 0.15;
-          const force = charge / dist2 + (dist < minDist ? (minDist - dist) * 0.08 : 0);
-          const fx = (dx / dist) * force, fy = (dy / dist) * force;
-          if (a !== dragNode && a.ring !== 0) { a.vx -= fx; a.vy -= fy; }
-          if (b !== dragNode && b.ring !== 0) { b.vx += fx; b.vy += fy; }
+      const nowMs = performance.now();
+      if (floatLast == null) floatLast = nowMs;
+      floatT += Math.min(64, nowMs - floatLast);
+      floatLast = nowMs;
+      const t = ticks;
+      const waterActive = designedCloud && didFit && ticks > 30;
+      if (waterActive) {
+        const info = svgPx(), sr = info.b;
+        const kx = info.bw / W, ky = info.bh / H;
+        const bound = { left: 10, right: info.bw - 10, top: 10, bottom: info.bh - 10 };
+        if (!isPhone) {
+          const wrapEl = svgEl.parentElement || svgEl;
+          [".hud-title-block", ".hud-controls"].forEach(sel => {
+            const el = wrapEl.querySelector(sel);
+            if (el) {
+              const r = el.getBoundingClientRect();
+              if (r.height > 0) bound.top = Math.max(bound.top, r.bottom - sr.top + 9);
+            }
+          });
+          [".graph-hint", ".graph-legend"].forEach(sel => {
+            const el = wrapEl.querySelector(sel);
+            if (el) {
+              const r = el.getBoundingClientRect();
+              if (r.height > 0) bound.bottom = Math.min(bound.bottom, r.top - sr.top - 9);
+            }
+          });
         }
-      }
-      edges.forEach((e) => {
-        const a = nodeById[e.from], b = nodeById[e.to];
-        if (!a || !b) return;
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const dist = Math.max(1, Math.hypot(dx, dy));
-        const base = Math.min(W, H);
-        const rest = e.type === "spouse" ? base * (isPhone ? 0.22 : 0.20) : e.type === "sibling" ? base * (isPhone ? 0.24 : 0.22) : base * (isPhone ? 0.30 : 0.27);
-        const k = e.type === "spouse" ? 0.045 : 0.028;
-        const f = (dist - rest) * k;
-        const fx = (dx / dist) * f, fy = (dy / dist) * f;
-        if (a !== dragNode && a.ring !== 0) { a.vx += fx; a.vy += fy; }
-        if (b !== dragNode && b.ring !== 0) { b.vx -= fx; b.vy -= fy; }
-      });
+        const geometry = new Map();
+        nodeEls.forEach(({ n, g }) => {
+          const c = [...g.querySelectorAll("circle")].find(el => el.getAttribute("fill") !== "transparent");
+          const cr = c && c.getBoundingClientRect();
+          const lr = n._text && n._text.getBoundingClientRect();
+          geometry.set(n.id, {
+            r: Math.max(n.ring === 0 ? 18 : n.ring === 1 ? 11 : 10, cr ? cr.width / 2 : 0),
+            lx: (n._lox || 0) * (graphCam.s || 1) * kx,
+            ly: (n._loy || 0) * (graphCam.s || 1) * ky,
+            lw: lr && lr.width ? lr.width : Math.max(1, n.person.name.length) * 10,
+            lh: lr && lr.height ? lr.height : 14
+          });
+        });
+        water.step({
+          nodes, edges,
+          s: (graphCam.s || 1) * kx,
+          tx: graphCam.tx * kx,
+          ty: graphCam.ty * ky,
+          bounds: bound,
+          geom: n => geometry.get(n.id)
+        });
+      } else {
       for (const n of nodes) {
         if (n === dragNode) continue;
-        // Soft pull + ethereal drift (飘渺): slow float, never hard-snaps
-        if (n.ring !== 0 && n._baseR) {
-          const phase = n._phase != null ? n._phase : 0;
-          const ang = n._baseA + Math.sin(ticks * 0.0075 + phase) * 0.020;
-          const rr = n._baseR * (1 + Math.sin(ticks * 0.0055 + phase * 1.7) * 0.007);
-          const tx = cx + Math.cos(ang) * rr;
-          const ty = cy + Math.sin(ang) * rr * (isPhone ? 2.0 : 1);
-          n.vx += (tx - n.x) * (isPhone ? 0.030 : 0.010);
-          n.vy += (ty - n.y) * (isPhone ? 0.055 : 0.010);
+        if (n.ring === 0 && !designedCloud) {
+          n.x = cx; n.y = cy; n.vx = 0; n.vy = 0;
+          continue;
         }
-        if (n.ring === 0) { n.vx += (cx - n.x) * 0.04; n.vy += (cy - n.y) * 0.04; }
-        n.vx *= 0.94;
-        n.vy *= 0.94;
-        n.x += n.vx;
-        n.y += n.vy;
-        // Hard orbit cap — prevents phone force blow-ups that shrink the camera to pin-dots.
-        if (n.ring !== 0) {
-          const dx = n.x - cx, dy = n.y - cy;
-          if (isPhone) {
-            const rx = Math.min(W, H) * 0.56, ry = rx * 2.0;
-            const k = Math.hypot(dx / rx, dy / ry);
-            if (k > 1) {
-              const tx = cx + dx / k, ty = cy + dy / k;
-              n.x += (tx - n.x) * 0.35;
-              n.y += (ty - n.y) * 0.35;
-              n.vx *= 0.75; n.vy *= 0.75;
-            }
-          } else {
-            const maxR = Math.min(W, H) * 0.55;
-            const dist = Math.hypot(dx, dy) || 1;
-            if (dist > maxR) {
-              const pull = 0.35;
-              n.x = n.x + (cx + (dx / dist) * maxR - n.x) * pull;
-              n.y = n.y + (cy + (dy / dist) * maxR - n.y) * pull;
-              n.vx *= 0.75; n.vy *= 0.75;
+        // r37: slow suspended drift (period ~9–14 s), ~13–15 screen px, different phase per node.
+        // r64: independent slow curves. Different heading, turn side, and speed per node.
+      const phase = n._phase != null ? n._phase : 0;
+      const sCam = graphCam.s || 1;
+      const bx = n._baseX != null ? n._baseX : n.x;
+      const by = n._baseY != null ? n._baseY : n.y;
+      const tt = floatT / 1000;
+      if (n._floatHomeX !== bx || n._floatHomeY !== by || n._arcT0 == null) {
+        n._arcT0 = tt;
+        n._floatHomeX = bx; n._floatHomeY = by;
+        // r67: start each drift heading away from the focus so release does not crowd it.
+        {
+          const foc = nodes.find((q) => q.ring === 0);
+          const side0 = (Math.floor(phase * 10) % 2 === 0) ? 1 : -1;
+          n._orbitSide = side0;
+          n._orbitPhase = phase;
+          if (foc && n !== foc && n.ring !== 0) {
+            const fx = foc._baseX != null ? foc._baseX : foc.x;
+            const fy = foc._baseY != null ? foc._baseY : foc.y;
+            let ox = bx - fx, oy = by - fy;
+            const ol = Math.hypot(ox, oy) || 1;
+            ox /= ol; oy /= ol;
+            // r68: pick phase so the primary term's initial velocity points outward.
+            n._orbitPhase = Math.atan2(oy, ox);
+          }
+        }
+      }
+      const elapsed = Math.max(0, tt - n._arcT0);
+      // r68: irregular continuous drift — two slow motions, different periods, no short closed loop.
+      const oph = n._orbitPhase != null ? n._orbitPhase : phase;
+      const side = (n._orbitSide != null) ? n._orbitSide : ((Math.floor(phase * 10) % 2 === 0) ? 1 : -1);
+      const scale = n.ring === 0 ? 0.38 : 1;
+      const ax = (7.2 + (phase % 1.6)) * scale;
+      const ay = (6.2 + ((phase * 1.37) % 1.4)) * scale;
+      const cx2 = (3.4 + (phase % 1.0)) * scale;
+      const cy2 = (3.0 + ((phase * 0.71) % 0.9)) * scale;
+      const w1 = 0.074 + (phase % 0.028);           // ~61–85 s
+      const w2 = 0.121 + ((phase * 1.19) % 0.036);  // ~40–53 s
+      const p1 = oph;
+      const p2 = oph * 1.618 + 1.05 + (phase % 0.4);
+      const s2 = ((Math.floor(phase * 7) % 2 === 0) ? 1 : -1) * side;
+      n._hx = ax * (Math.sin(w1 * elapsed + p1) - Math.sin(p1))
+            + cx2 * (Math.sin(w2 * elapsed + p2) - Math.sin(p2));
+      n._hy = ay * (Math.cos(p1) - Math.cos(w1 * elapsed + p1)) * side
+            + cy2 * (Math.cos(p2) - Math.cos(w2 * elapsed + p2)) * s2;
+      n.x = bx + n._hx / sCam;
+        n.y = by + n._hy / sCam;
+        n.vx = 0; n.vy = 0;
+      }
+      // r54: names stay under their own nodes. If that space is occupied, move nodes apart.
+      // Shift base by the same delta so the float does not spring back.
+      if (designedCloud) {
+        const cs = graphCam.s || 1;
+        const pinned = dragNode ? dragNode.id : thisLastDrag;
+        const lab = (n) => {
+          const w = n._labelW || 40, h = n._labelH || 16;
+          const loy = (n._loy != null && n._loy > 0) ? n._loy : (nodeRadius(n) + 14 / cs);
+          const cx = n.x, cy = n.y + loy;
+          return { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2, cx, cy };
+        };
+        const dot = (n) => ({ x: n.x, y: n.y, r: nodeRadius(n) + (n.ring === 0 ? 16 / cs : 6 / cs) });
+        const hitsBox = (A, B) => A.x0 < B.x1 && A.x1 > B.x0 && A.y0 < B.y1 && A.y1 > B.y0;
+        const hitsDot = (box, d) => {
+          const qx = Math.max(box.x0, Math.min(d.x, box.x1));
+          const qy = Math.max(box.y0, Math.min(d.y, box.y1));
+          return Math.hypot(qx - d.x, qy - d.y) < d.r + 2 / cs;
+        };
+        const nudge = (n, dx, dy) => {
+          if (!n || n === dragNode || n.ring === 0) return;
+          n.x += dx; n.y += dy;
+          // r56: idle separation must not drag the home position.
+        };
+        for (let pass = 0; pass < 3; pass++) {
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = 0; j < nodes.length; j++) {
+              if (i === j) continue;
+              const a = nodes[i], b = nodes[j];
+              const A = lab(a), B = lab(b), da = dot(a), db = dot(b);
+              const labelLabel = hitsBox(A, B);
+              const labelOnB = hitsDot(A, db);
+              const stolen = Math.hypot(A.cx - db.x, A.cy - db.y) < Math.hypot(A.cx - da.x, A.cy - da.y) + 10 / cs;
+              if (!labelLabel && !labelOnB && !stolen) continue;
+              let dx = b.x - a.x, dy = b.y - a.y;
+              if (Math.abs(dx) < 0.4 && Math.abs(dy) < 0.4) { dx = 1; dy = 1; }
+              const len = Math.hypot(dx, dy) || 1;
+              const step = 1.6 / cs;
+              let px = (dx / len) * step, py = (dy / len) * step;
+              if ((labelOnB || stolen) && db.y >= da.y) py = Math.max(py, step);
+              const aPinned = a.id === pinned;
+              const bPinned = b.id === pinned;
+              if (aPinned && !bPinned) nudge(b, px * 2, py * 2);
+              else if (bPinned && !aPinned) nudge(a, -px * 2, -py * 2);
+              else { nudge(a, -px, -py); nudge(b, px, py); }
             }
           }
         }
+      }
+      // r45: soft label/dot separation while drifting; never re-anchor bases here.
+      if (designedCloud) {
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i], b = nodes[j];
+            if (a === dragNode || b === dragNode) continue;
+            const ddx = b.x - a.x, ddy = b.y - a.y;
+            const dist = Math.hypot(ddx, ddy) || 0.01;
+            const minDot = nodeRadius(a) + nodeRadius(b) + 26;
+            const aw = a._labelW || 40, ah = a._labelH || 16;
+            const bw = b._labelW || 40, bh = b._labelH || 16;
+            const ax = a.x + (a._lox || 0), ay = a.y + (a._loy || 0);
+            const bx = b.x + (b._lox || 0), by = b.y + (b._loy || 0);
+            const abox = { x0: ax - aw / 2, x1: ax + aw / 2, y0: ay - ah / 2, y1: ay + ah / 2 };
+            const bbox = { x0: bx - bw / 2, x1: bx + bw / 2, y0: by - bh / 2, y1: by + bh / 2 };
+            const labelHit = abox.x0 < bbox.x1 && abox.x1 > bbox.x0 && abox.y0 < bbox.y1 && abox.y1 > bbox.y0;
+            if (!labelHit && dist >= minDot) continue;
+            const overlapPx = Math.max(0, minDot - dist);
+            let px = (ddx / dist) * Math.max(0.4, overlapPx * 0.22), py = (ddy / dist) * Math.max(0.4, overlapPx * 0.22);
+            if (labelHit) {
+              const ox = Math.min(abox.x1, bbox.x1) - Math.max(abox.x0, bbox.x0);
+              const oy = Math.min(abox.y1, bbox.y1) - Math.max(abox.y0, bbox.y0);
+              if (ox < oy) px += (ox + 2) * 0.05 * (ddx < 0 ? -1 : 1);
+              else py += (oy + 2) * 0.05 * (ddy < 0 ? -1 : 1);
+            }
+            const aMove = a.ring === 0 ? 0 : (b.ring === 0 ? 1 : 0.5);
+            const bMove = b.ring === 0 ? 0 : (a.ring === 0 ? 1 : 0.5);
+            if (aMove) { a.x -= px * aMove; a.y -= py * aMove; }
+            if (bMove) { b.x += px * bMove; b.y += py * bMove; }
+          }
+        }
+      }
+
       }
 
       edgeEls.forEach(({ e, path }) => {
         const a = nodeById[e.from], b = nodeById[e.to];
         if (!a || !b) return;
-        const mx = (a.x + b.x) / 2;
-        const my = (a.y + b.y) / 2;
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const bend = e.type === "spouse" ? 0.06 : 0.12;
-        const qx = mx - dy * bend;
-        const qy = my + dx * bend;
-        path.setAttribute("d", `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
+        path.setAttribute("d", `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} L ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
       });
 
       nodeEls.forEach(({ n, g }) => {
-        g.setAttribute("transform", `translate(${n.x.toFixed(1)}, ${n.y.toFixed(1)})`);
+        const transform = "translate(" + n.x.toFixed(2) + ", " + n.y.toFixed(2) + ")";
+        g.setAttribute("transform", transform);
+        if (waterActive && n._lgHold && n._lgHold.parentNode) {
+          n._lgHold.setAttribute("data-base", transform);
+          n._lgHold.setAttribute("transform", transform);
+        }
       });
       if (ticks % 2 === 0) resolveLabelOffsets();
 
-      // One gentle early fit only — repeated refits at 120/210 looked like jumps.
-      if (!didFit && ticks === 36) {
+      if (!didFit && ticks === 10) {
         fitAllNodes(isPhone ? 0.08 : 0.09);
         softClampGraph(true);
         applyCam();
         resolveLabelOffsets();
         if (isPhone) containPhoneGraph();
         if (isPhone) {
-          // Centre the settled graph (dots + names) vertically so spare room is split
-          // above and below instead of one large empty band.
           const sr = svgEl.getBoundingClientRect();
           if (sr.height > 10) {
             const { sy } = svgPx();
@@ -6731,9 +7891,139 @@ button { cursor: pointer; background: none; border: none; }
             }
           }
         }
+        if (!isPhone) keepClearOfDesktopHud();
+        if (!isPhone && designedCloud) {
+          graphCam.s = Math.min(2.2, graphCam.s * 1.32);
+          const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+          const midX = (Math.min(...xs) + Math.max(...xs)) / 2;
+          const midY = (Math.min(...ys) + Math.max(...ys)) / 2;
+          graphCam.tx = W / 2 - midX * graphCam.s;
+          graphCam.ty = H / 2 - midY * graphCam.s + 18;
+          applyCam();
+          keepClearOfDesktopHud();
+        }
+        if (isPhone) containPhoneGraph();
+        nodes.forEach((n) => { n._baseX = n.x; n._baseY = n.y; });
         didFit = true;
       }
+      // r45: do not re-anchor bases at 16/30 — that snapped drift distance to near zero.
+      if (didFit && (ticks === 16 || ticks === 30)) {
+        if (!isPhone) keepClearOfDesktopHud(); else containPhoneGraph();
+      }
+      if (!isPhone && designedCloud && !window.__r64fill) {
+        window.__r64fill = true;
+        graphCam.s = Math.min(2.2, graphCam.s * 1.38);
+        const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+        const midX = (Math.min(...xs) + Math.max(...xs)) / 2;
+        const midY = (Math.min(...ys) + Math.max(...ys)) / 2;
+        graphCam.tx = W / 2 - midX * graphCam.s;
+        graphCam.ty = H / 2 - midY * graphCam.s + 22;
+        applyCam();
+        keepClearOfDesktopHud();
+      }
+      // r54: keep every node and its name inside the graph panel, including after a drag.
+      // Move the camera, not the dropped node, so the drop does not spring back.
+      if (designedCloud && !dragNode && !(focusCamActive && !userMovedCam)) {
+        const sr = svgEl.getBoundingClientRect();
+        if (sr.width > 10 && sr.height > 10) {
+          const { sx, sy } = svgPx();
+          const pad = 10;
+          let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+          // r57: ignore the transparent hit circle, which is much larger than the visible ring.
+          const addBox = (b) => {
+            if (!b || b.width < 1 || b.height < 1) return;
+            x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top);
+            x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom);
+          };
+          svgEl.querySelectorAll(".nodes-layer > g").forEach((g) => {
+            g.querySelectorAll("circle").forEach((c) => {
+              if (c.getAttribute("fill") === "transparent") return;
+              addBox(c.getBoundingClientRect());
+            });
+          });
+          svgEl.querySelectorAll(".focus-label-layer > g, .node-label").forEach((el) => addBox(el.getBoundingClientRect()));
+          if (isFinite(x0)) {
+            let L = sr.left + pad, R = sr.right - pad, T = sr.top + pad, B = sr.bottom - pad;
+            if (!isPhone) {
+              const wrap = svgEl.parentElement || svgEl;
+              [".hud-title-block", ".hud-controls"].forEach((sel) => {
+                const el = wrap.querySelector(sel);
+                if (!el) return;
+                const b = el.getBoundingClientRect();
+                if (b.height > 0) T = Math.max(T, b.bottom + 8);
+              });
+              [".graph-hint", ".graph-legend"].forEach((sel) => {
+                const el = wrap.querySelector(sel);
+                if (!el) return;
+                const b = el.getBoundingClientRect();
+                if (b.height > 0) B = Math.min(B, b.top - 8);
+              });
+            }
+            let dx = 0, dy = 0;
+            if (x0 < L) dx = L - x0;
+            else if (x1 > R) dx = R - x1;
+            if (y0 < T) dy = T - y0;
+            else if (y1 > B) dy = B - y1;
+            const tooWide = (x1 - x0) > (R - L) + 1;
+            const tooTall = (y1 - y0) > (B - T) + 1;
+            if (tooWide || tooTall) {
+              const k = Math.min(1, (R - L) / Math.max(1, x1 - x0), (B - T) / Math.max(1, y1 - y0));
+              const ns = Math.max(0.55, graphCam.s * k);
+              const kk = ns / graphCam.s;
+              const ccx = ((x0 + x1) / 2 - sr.left) * sx, ccy = ((y0 + y1) / 2 - sr.top) * sy;
+              graphCam.tx = ccx - (ccx - graphCam.tx) * kk;
+              graphCam.ty = ccy - (ccy - graphCam.ty) * kk;
+              graphCam.s = ns;
+              applyCam();
+            } else if (dx || dy) {
+              graphCam.tx += dx * sx;
+              graphCam.ty += dy * sy;
+              applyCam();
+            }
+          }
+        }
+      }
+      // wiki-center: keep the focused person at the centre of the visible graph area on open,
+      // and follow its gentle float until the user pans or zooms.
+      if (designedCloud && didFit && ticks > 30) {
+        if (!focusCamActive) { focusCamActive = true; userMovedCam = false; }
+        if (!userMovedCam && !dragNode) centerFocusCam();
+      }
       graphAnimFrame = requestAnimationFrame(tick);
+    }
+    function centerFocusCam() {
+      const f = nodes.find((n) => n.ring === 0);
+      if (!f) return;
+      const sr = svgEl.getBoundingClientRect();
+      if (sr.width < 10 || sr.height < 10) return;
+      let top = sr.top + 8, bot = sr.bottom - 8;
+      if (!isPhone) {
+        const wrap = svgEl.parentElement || svgEl;
+        [".hud-title-block", ".hud-controls"].forEach((sel) => {
+          const el = wrap.querySelector(sel);
+          if (!el) return;
+          const b = el.getBoundingClientRect();
+          if (b.height > 0) top = Math.max(top, b.bottom + 8);
+        });
+        [".graph-hint", ".graph-legend"].forEach((sel) => {
+          const el = wrap.querySelector(sel);
+          if (!el) return;
+          const b = el.getBoundingClientRect();
+          if (b.height > 0) bot = Math.min(bot, b.top - 8);
+        });
+      }
+      const { sx, sy } = svgPx();
+      const tcx = sr.width / 2;
+      const tcy = ((top + bot) / 2 - sr.top);
+      const s = graphCam.s || 1;
+      // include the focused person's own name so the dot+name group reads as centred
+      const ly = ((f._loy != null && f._loy > 0) ? f._loy : 24 / s) * s / 2;
+      const ntx = tcx * sx - f.x * s;
+      const nty = tcy * sy - ly - f.y * s;
+      if (Math.abs(ntx - graphCam.tx) > 0.05 || Math.abs(nty - graphCam.ty) > 0.05) {
+        graphCam.tx = ntx; graphCam.ty = nty;
+        applyCam();
+      }
     }
     tick();
   }
@@ -7036,16 +8326,18 @@ button { cursor: pointer; background: none; border: none; }
         inLin && !isSel ? "lineage" : "", selId && !inLin ? "muted" : "",
         gf !== "all" && String(p.gen || 1) !== String(gf) ? "offgen" : "",
         q ? (hit ? "hit" : "dim") : ""].filter(Boolean).join(" ");
-      const rx = kindCls === "f" || kindCls === "outer" ? n.w / 2 : 2;
+      const rx = n.isRoot ? 3.5 : 3;
       const blockH = (n.chars.length - 1) * n.step;
-      const startY = n.h / 2 - blockH / 2 + (D.compact ? 4.2 : 5);
+      const textStep = n.chars.length >= 3 ? Math.min(n.step, (n.h - 32) / (n.chars.length - 1)) : n.step;
+      const startY = n.chars.length >= 3 ? 25 : n.h / 2 - blockH / 2 + (D.compact ? 4.2 : 5);
       let txt = '<text class="dt-name" text-anchor="middle">';
-      n.chars.forEach((ch, i) => { txt += '<tspan x="' + (n.w / 2) + '" y="' + (startY + i * n.step).toFixed(1) + '">' + esc(ch) + '</tspan>'; });
+      n.chars.forEach((ch, i) => { txt += '<tspan x="' + (n.w / 2) + '" y="' + (startY + i * textStep).toFixed(1) + '">' + esc(ch) + '</tspan>'; });
       txt += '</text>';
       const seal = D.adoptedChildIds.has(p.id)
         ? '<g class="dt-seal" transform="translate(' + (n.w - 5) + ' -5)"><rect width="11" height="11" rx="2"/><text x="5.5" y="8.4" text-anchor="middle">继</text></g>' : "";
       body += '<g class="' + cls + '" data-dt-node="' + esc(p.id) + '" data-dt-root="' + (n.isRoot ? '1' : '0') + '" transform="translate(' + n.x.toFixed(1) + ' ' + n.y.toFixed(1) + ')">' +
-        '<rect class="dt-plaque" width="' + n.w + '" height="' + n.h + '" rx="' + rx + '"/>' + txt + seal +
+        '<rect class="dt-plaque" width="' + n.w + '" height="' + n.h + '" rx="' + rx + '"/>' +
+        '<circle class="dt-mark" cx="' + (n.w / 2) + '" cy="5.2" r="1.9"/>' + txt + seal +
         '<title>' + esc(p.name + (p.genLabel ? " · " + p.genLabel : "")) + '</title></g>';
     });
     const W = D.width + 30;
@@ -7454,6 +8746,36 @@ button { cursor: pointer; background: none; border: none; }
     };
   }
 
+  let dtCamCtrl = null;
+  let dtSearchCentered = "";
+  // 搜索后把最佳命中的牌位平移到谱图可视区正中，保持当前缩放。
+  function centerDesktopSearchHit(q) {
+    q = (q || "").trim();
+    if (!q) { dtSearchCentered = ""; return; }
+    const stage = document.getElementById("dt-stage");
+    if (!stage || !dtCamCtrl || !state.dtTree) return;
+    const best = searchBestMatch(state.dtTree.list, q);
+    if (!best) return;
+    const key = q + "|" + best.id;
+    if (key === dtSearchCentered) return;
+    const g = stage.querySelector('[data-dt-node="' + CSS.escape(best.id) + '"]');
+    if (!g) return;
+    const sr = stage.getBoundingClientRect();
+    const cam = dtCamCtrl.cam;
+    // 不够凸显时放大到标准可读尺寸（牌位高约 60px，周围仍见亲属）；已经更大则保持，绝不缩小。
+    // 默认打开约 0.64 时整图可见、名字仍小，也要放大。
+    const DT_SEARCH_STD = 0.92;
+    if (cam.s < DT_SEARCH_STD - 0.001) {
+      cam.s = DT_SEARCH_STD;
+      dtCamCtrl.apply();
+    }
+    const r = g.getBoundingClientRect();
+    cam.tx += (sr.left + sr.width / 2) - (r.left + r.width / 2);
+    cam.ty += (sr.top + sr.height / 2) - (r.top + r.height / 2);
+    dtCamCtrl.apply();
+    dtSearchCentered = key;
+  }
+
   function mountDesktopTree() {
     const stage = document.getElementById("dt-stage");
     const inner = document.getElementById("dt-inner");
@@ -7517,6 +8839,7 @@ button { cursor: pointer; background: none; border: none; }
     const ft = minY * s0 + ty0;
     if (ft < padY) ty0 += padY - ft;
 
+    dtCamCtrl = null;
     const camCtrl = createAdvancedCamera({
       stage,
       softPad: 36,
@@ -7533,6 +8856,7 @@ button { cursor: pointer; background: none; border: none; }
           "translate(" + cam.tx.toFixed(2) + "px," + cam.ty.toFixed(2) + "px) scale(" + cam.s.toFixed(4) + ")";
       },
     });
+    dtCamCtrl = camCtrl;
     camCtrl.softClamp(true);
     camCtrl.apply();
     const OPEN_FLOOR = 0.52;
@@ -8325,8 +9649,8 @@ button { cursor: pointer; background: none; border: none; }
     `;
 
     bindEvents();
-    if (viewDevice() === "phone" && state.view === "tree" && !lrIsComplete()) mountFiveGenCanvas();
-    else if (lrIsComplete() && viewDevice() === "phone" && state.view === "tree") mountLRCanvas();
+    if (viewDevice() === "phone" && state.view === "tree" && !lrIsComplete()) { mountFiveGenCanvas(); centerPhoneSearchHit(); }
+    else if (lrIsComplete() && viewDevice() === "phone" && state.view === "tree") { mountLRCanvas(); centerPhoneSearchHit(); }
     else if (state.loggedIn && viewDevice() === "desktop" && state.view === "tree") mountDesktopTree();
     else mountPagodaCanvas();
 
@@ -8464,6 +9788,8 @@ button { cursor: pointer; background: none; border: none; }
               render();
             });
           });
+
+          centerDesktopSearchHit(state.searchQuery);
         }
         const treeEl = document.querySelector(".sidebar-tree");
         if (treeEl) {
